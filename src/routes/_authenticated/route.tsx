@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet, redirect, useNavigate, useRouterState } 
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import {
-  BarChart3, Briefcase, Building2, DollarSign, FileCheck, FileText, History, Layers, LayoutDashboard, LogOut, Menu, Target, UserCheck, Users, X,
+  BarChart3, Briefcase, ClipboardCheck, CreditCard, FolderKanban, KeyRound, LifeBuoy, ListTodo, Home, Building2, DollarSign, FileCheck, FileText, History, Layers, LayoutDashboard, LogOut, Menu, Target, UserCheck, Users, X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -26,22 +26,33 @@ export const Route = createFileRoute("/_authenticated")({
 
 type NavItem = { to: string; label: string; icon: typeof LayoutDashboard; area?: Area; staffOnly?: boolean };
 const NAV: { group: string; items: NavItem[] }[] = [
-  { group: "", items: [{ to: "/dashboard", label: "Dashboard Executivo", icon: LayoutDashboard }] },
+  { group: "", items: [{ to: "/dashboard", label: "Dashboard Executivo", icon: LayoutDashboard }, { to: "/minha-area", label: "Minha área", icon: Home, area: "portal" }] },
   {
     group: "NER Business",
     items: [
       { to: "/crm", label: "CRM & Leads", icon: Briefcase, area: "crm" },
       { to: "/pipeline", label: "Pipeline Comercial", icon: Target, area: "crm" },
+      { to: "/qualificacao", label: "Qualificação & Planos", icon: ClipboardCheck, area: "crm" },
       { to: "/planos", label: "Planos Digital Studio", icon: Layers, staffOnly: true },
       { to: "/propostas", label: "Propostas", icon: FileText },
       { to: "/contratos", label: "Contratos", icon: FileCheck },
       { to: "/financeiro", label: "Financeiro & P&L", icon: DollarSign, area: "finance" },
+      { to: "/pagamentos", label: "Cobranças & Pagamentos", icon: CreditCard, area: "finance" },
+    ],
+  },
+  {
+    group: "Operações",
+    items: [
+      { to: "/projetos", label: "Projetos", icon: FolderKanban, area: "ops" },
+      { to: "/tarefas", label: "Tarefas", icon: ListTodo, area: "ops" },
+      { to: "/chamados", label: "Chamados", icon: LifeBuoy, area: "ops" },
     ],
   },
   {
     group: "Cliente & Governança",
     items: [
       { to: "/clientes", label: "Gestão de Clientes", icon: UserCheck, area: "clients" },
+      { to: "/clientes-internos", label: "Clientes internos & acesso", icon: KeyRound, area: "clients" },
       { to: "/equipe", label: "Usuários & Perfis", icon: Users, area: "team" },
       { to: "/auditoria", label: "Logs de Auditoria", icon: History, area: "audit" },
     ],

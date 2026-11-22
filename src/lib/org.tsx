@@ -21,7 +21,7 @@ type OrgCtx = {
   loading: boolean;
 };
 
-export type Area = "crm" | "finance" | "finance.write" | "team" | "audit" | "plans.write" | "clients";
+export type Area = "crm" | "finance" | "finance.write" | "team" | "audit" | "plans.write" | "clients" | "ops" | "approve" | "clients.admin" | "portal";
 
 const FINANCE_READ: AppRole[] = ["Super Admin", "Administrador", "Financeiro", "Comercial"];
 const FINANCE_WRITE: AppRole[] = ["Super Admin", "Administrador", "Financeiro"];
@@ -32,8 +32,11 @@ export function roleCan(role: AppRole | null, superAdmin: boolean, area: Area): 
   if (superAdmin) return true;
   if (!role) return false;
   switch (area) {
+    case "portal":
+      return role === "Cliente";
     case "crm":
     case "clients":
+    case "ops":
       return role !== "Cliente";
     case "finance":
       return FINANCE_READ.includes(role);
@@ -41,6 +44,8 @@ export function roleCan(role: AppRole | null, superAdmin: boolean, area: Area): 
       return FINANCE_WRITE.includes(role);
     case "team":
     case "audit":
+    case "approve":
+    case "clients.admin":
       return ADMIN.includes(role);
     case "plans.write":
       return false;

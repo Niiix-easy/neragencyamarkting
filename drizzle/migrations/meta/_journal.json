@@ -22,6 +22,13 @@
       "when": 1795379505282,
       "tag": "0002_lead_notes_ai",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795379764263,
+      "tag": "0003_ops_payments_qualification",
+      "breakpoints": true
     }
   ]
 }

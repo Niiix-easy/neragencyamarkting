@@ -34,6 +34,8 @@ const STATUS_TONE: Record<string, keyof typeof TONES> = {
   Ativo: "success", Pago: "success", Aceita: "success", Ganho: "success", Excelente: "success", Disponível: "success", Qualificado: "primary",
   Pendente: "warning", Enviada: "primary", Negociação: "warning", Atenção: "warning", Bom: "primary", Novo: "muted", Rascunho: "muted",
   Atrasado: "destructive", Cancelado: "destructive", Recusada: "destructive", Perdido: "destructive", Crítico: "destructive", Inativo: "muted",
+  Parcial: "primary", Vencido: "destructive", Concluído: "success", Concluída: "success", Resolvido: "success", Fechado: "muted", Aprovado: "success", Reprovado: "destructive",
+  "Em revisão": "warning", "Em andamento": "primary", "Em atendimento": "primary", "A fazer": "muted", Aberto: "warning", Alta: "destructive", Urgente: "destructive", Média: "warning", Baixa: "muted", "Sem plano": "muted", Atrasada: "destructive",
 };
 export function StatusBadge({ value }: { value: string | null | undefined }) {
   if (!value) return <span className="text-muted-foreground">—</span>;

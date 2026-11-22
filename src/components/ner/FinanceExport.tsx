@@ -38,6 +38,7 @@ export function FinanceExport() {
         supabase.from("commissions").select("*").in("organization_id", ids).order("created_at"),
         supabase.from("clients").select("id, name").in("organization_id", ids),
       ]);
+      const pm = await supabase.from("payments").select("*").in("organization_id", ids).order("paid_at");
       if (r.error) throw r.error;
       const cname = (id: string | null) => cl.data?.find((x) => x.id === id)?.name ?? "—";
       const data: ExportData = {
@@ -46,6 +47,7 @@ export function FinanceExport() {
         receivables: (r.data ?? []).filter((x) => inPeriod(x.due_date, from, to)).map((x) => ({ ...x, client_name: cname(x.client_id) })),
         payables: (p.data ?? []).filter((x) => inPeriod(x.due_date, from, to)),
         commissions: (c.data ?? []).filter((x) => inPeriod(x.created_at, from, to)),
+        payments: (pm.data ?? []).filter((x) => inPeriod(x.paid_at, from, to)).map((x) => ({ ...x, charge: r.data?.find((y) => y.id === x.receivable_id)?.description ?? "—" })),
       };
       const name = `financeiro-${orgId === "all" ? "todas" : orgId}-${from || "inicio"}_${to || "hoje"}`;
       const pdf = await buildPdf(data);
@@ -122,5 +124,8 @@ async function buildPdf(d: ExportData): Promise<Blob> {
     body: d.payables.map((p) => [p.supplier, p.category ?? "—", org(p.organization_id), dt(p.due_date), brl(p.amount), p.status]) });
   autoTable(doc, { startY: next(), head: [["Comissões", "Cliente", "Org.", "Data", "Valor", "Status"]], headStyles: head, styles: { fontSize: 8 },
     body: d.commissions.map((c) => [c.responsible, c.client_name ?? "—", org(c.organization_id), dt(c.created_at), brl(c.commission_value), c.status]) });
+  const pays = d.payments ?? [];
+  autoTable(doc, { startY: next(), head: [["Pagamentos recebidos", "Org.", "Data", "Forma", "Valor"]], headStyles: head, styles: { fontSize: 8 },
+    body: [...pays.map((p) => [p.charge, org(p.organization_id), dt(p.paid_at), p.method ?? "—", brl(p.amount)]), ["Total", "", "", "", brl(pays.reduce((t, p) => t + Number(p.amount || 0), 0))]] });
   return doc.output("blob");
 }

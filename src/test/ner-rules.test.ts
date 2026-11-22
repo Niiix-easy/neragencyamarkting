@@ -52,3 +52,31 @@ describe("exportação financeira", () => {
     expect(csv).toContain("Resultado realizado;12500,00");
   });
 });
+
+import { chargeStatus, deadlineToDate, displayChargeStatus, planToTasks } from "@/lib/ops";
+
+describe("cobranças", () => {
+  it("payment covering the full amount marks the charge Pago", () => {
+    expect(chargeStatus(1000, 1000)).toBe("Pago");
+  });
+  it("partial payment marks Parcial", () => {
+    expect(chargeStatus(1000, 400)).toBe("Parcial");
+  });
+  it("open charge past its due date shows Vencido", () => {
+    expect(displayChargeStatus("Pendente", "2026-11-01", "2026-11-22")).toBe("Vencido");
+  });
+  it("paid charge never shows Vencido", () => {
+    expect(displayChargeStatus("Pago", "2026-11-01", "2026-11-22")).toBe("Pago");
+  });
+});
+
+describe("plano aprovado vira tarefas", () => {
+  it("converts '3 dias' into a due date 3 days later", () => {
+    expect(deadlineToDate("3 dias", new Date("2026-11-22T12:00:00Z"))).toBe("2026-11-25");
+  });
+  it("creates one task per step linked to the lead", () => {
+    const t = planToTasks([{ action: "Ligar para o CMO", owner: "Ana", deadline: "1 semana" }, { action: " ", owner: "", deadline: "" }], { id: "L1", organization_id: "O1" }, new Date("2026-11-22T12:00:00Z"));
+    expect(t).toHaveLength(1);
+    expect(t[0]).toMatchObject({ lead_id: "L1", organization_id: "O1", responsible: "Ana", due_date: "2026-11-29" });
+  });
+});

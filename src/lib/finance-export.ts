@@ -3,7 +3,8 @@ import { financeSummary } from "./finance";
 export type ExportRec = { organization_id: string; description: string; client_name: string; due_date: string | null; amount: number | string; paid_amount: number | string; status: string };
 export type ExportPay = { organization_id: string; supplier: string; category: string | null; due_date: string | null; amount: number | string; status: string };
 export type ExportCom = { organization_id: string; responsible: string; client_name: string | null; created_at: string; commission_value: number | string; status: string };
-export type ExportData = { orgNames: Record<string, string>; from: string; to: string; receivables: ExportRec[]; payables: ExportPay[]; commissions: ExportCom[] };
+export type ExportPayment = { organization_id: string; charge: string; paid_at: string; method: string | null; reference: string | null; amount: number | string };
+export type ExportData = { orgNames: Record<string, string>; from: string; to: string; receivables: ExportRec[]; payables: ExportPay[]; commissions: ExportCom[]; payments?: ExportPayment[] };
 
 /** Período inclusivo; lançamentos sem data ficam fora quando há filtro. */
 export function inPeriod(date: string | null, from: string, to: string) {
@@ -40,6 +41,10 @@ export function buildCsv(d: ExportData): string {
     [],
     ["Comissões"], ["Organização", "Responsável", "Cliente", "Data", "Valor", "Status"],
     ...d.commissions.map((c) => [org(c.organization_id), c.responsible, c.client_name ?? "", c.created_at.slice(0, 10), money(c.commission_value), c.status]),
+    [],
+    ["Pagamentos recebidos no período"], ["Organização", "Cobrança", "Data", "Forma", "Referência", "Valor"],
+    ...(d.payments ?? []).map((p) => [org(p.organization_id), p.charge, p.paid_at, p.method ?? "", p.reference ?? "", money(p.amount)]),
+    ["Total de pagamentos", "", "", "", "", money((d.payments ?? []).reduce((t, p) => t + Number(p.amount || 0), 0))],
   ];
   return "\uFEFF" + lines.map((l) => l.map((v) => cell(String(v))).join(";")).join("\r\n");
 }

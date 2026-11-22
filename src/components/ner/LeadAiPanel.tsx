@@ -10,6 +10,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 import { assessLead, type LeadAssessment } from "@/lib/lead-ai.functions";
 import { useOrg } from "@/lib/org";
 import type { Row } from "@/lib/db";
+import { QualificationReview } from "./QualificationReview";
 
 export function LeadAiPanel({ lead, onClose }: { lead: Row<"leads"> | null; onClose: () => void }) {
   const { userId, fullName } = useOrg();
@@ -103,6 +104,7 @@ export function LeadAiPanel({ lead, onClose }: { lead: Row<"leads"> | null; onCl
               </div>
             )}
           </section>
+          {lead && <QualificationReview key={`${lead.id}-${lead.ai_assessed_at ?? ""}`} lead={lead} />}
         </div>
       </SheetContent>
     </Sheet>
