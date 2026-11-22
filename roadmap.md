@@ -1,4 +1,7 @@
 # Roadmap — migração NER AGENCY OS
+- [x] Caixa mensal: tela dedicada com saldo, entradas, saídas e previsão por unidade; gráfico compartilhado com home, navegação e celular conferidos.
+- [x] Recebimento temporário 123 e pagamento 23 no navegador: home e Caixa mensal Matriz 32.590 → 32.713 → 32.690 sem recarregar; gráfico mudou, previsão não duplicou obrigações pagas, P&L e KPIs conferidos. Lançamentos temporários removidos; dados anteriores preservados. 59 testes passam.
+- [x] Usuário autorizou repetir metas em todos os meses de 2026: R$ 1.000 em ambas, Matriz 5 leads/20 tarefas, Filial 3 leads/10 tarefas; 24 metas salvas e relidas no navegador. Metas não são cobranças nem alteram caixa previsto.
 - [x] Metas por unidade: orçamento, entregas e pendências dos projetos em Metas e P&L, preservando regras de receita e alertas; telas conferidas no navegador.
 - [x] Painel de caixa: gráfico e saldos mensais realizados versus projeção das obrigações em aberto, filtros ano/unidade, computador/celular. Novembro consolidado: realizado 41.240 / previsto 60.440; dezembro previsto 77.290. Sem previsão histórica inventada.
 - [x] Usuário confirmou R$ 1.000 por unidade em novembro. Salvas e relidas no navegador; alteração temporária nas duas unidades atualizou KPIs, alertas e P&L sem recarregar ou importar planilha, depois metas confirmadas restauradas. Lançamentos de teste preservados; 57 testes passam.

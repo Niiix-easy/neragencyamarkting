@@ -16,6 +16,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAlertasRouteImport } from './routes/_authenticated/alertas'
 import { Route as AuthenticatedAuditoriaRouteImport } from './routes/_authenticated/auditoria'
 import { Route as AuthenticatedBriefingsRouteImport } from './routes/_authenticated/briefings'
+import { Route as AuthenticatedCaixaMensalRouteImport } from './routes/_authenticated/caixa-mensal'
 import { Route as AuthenticatedChamadosRouteImport } from './routes/_authenticated/chamados'
 import { Route as AuthenticatedClientesRouteImport } from './routes/_authenticated/clientes'
 import { Route as AuthenticatedClientesInternosRouteImport } from './routes/_authenticated/clientes-internos'
@@ -84,6 +85,12 @@ const AuthenticatedBriefingsRoute = AuthenticatedBriefingsRouteImport.update({
   path: '/briefings',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedCaixaMensalRoute =
+  AuthenticatedCaixaMensalRouteImport.update({
+    id: '/caixa-mensal',
+    path: '/caixa-mensal',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedChamadosRoute = AuthenticatedChamadosRouteImport.update({
   id: '/chamados',
   path: '/chamados',
@@ -268,6 +275,7 @@ export interface FileRoutesByFullPath {
   '/alertas': typeof AuthenticatedAlertasRoute
   '/auditoria': typeof AuthenticatedAuditoriaRoute
   '/briefings': typeof AuthenticatedBriefingsRoute
+  '/caixa-mensal': typeof AuthenticatedCaixaMensalRoute
   '/chamados': typeof AuthenticatedChamadosRoute
   '/clientes': typeof AuthenticatedClientesRoute
   '/clientes-internos': typeof AuthenticatedClientesInternosRoute
@@ -309,6 +317,7 @@ export interface FileRoutesByTo {
   '/alertas': typeof AuthenticatedAlertasRoute
   '/auditoria': typeof AuthenticatedAuditoriaRoute
   '/briefings': typeof AuthenticatedBriefingsRoute
+  '/caixa-mensal': typeof AuthenticatedCaixaMensalRoute
   '/chamados': typeof AuthenticatedChamadosRoute
   '/clientes': typeof AuthenticatedClientesRoute
   '/clientes-internos': typeof AuthenticatedClientesInternosRoute
@@ -352,6 +361,7 @@ export interface FileRoutesById {
   '/_authenticated/alertas': typeof AuthenticatedAlertasRoute
   '/_authenticated/auditoria': typeof AuthenticatedAuditoriaRoute
   '/_authenticated/briefings': typeof AuthenticatedBriefingsRoute
+  '/_authenticated/caixa-mensal': typeof AuthenticatedCaixaMensalRoute
   '/_authenticated/chamados': typeof AuthenticatedChamadosRoute
   '/_authenticated/clientes': typeof AuthenticatedClientesRoute
   '/_authenticated/clientes-internos': typeof AuthenticatedClientesInternosRoute
@@ -395,6 +405,7 @@ export interface FileRouteTypes {
     | '/alertas'
     | '/auditoria'
     | '/briefings'
+    | '/caixa-mensal'
     | '/chamados'
     | '/clientes'
     | '/clientes-internos'
@@ -436,6 +447,7 @@ export interface FileRouteTypes {
     | '/alertas'
     | '/auditoria'
     | '/briefings'
+    | '/caixa-mensal'
     | '/chamados'
     | '/clientes'
     | '/clientes-internos'
@@ -478,6 +490,7 @@ export interface FileRouteTypes {
     | '/_authenticated/alertas'
     | '/_authenticated/auditoria'
     | '/_authenticated/briefings'
+    | '/_authenticated/caixa-mensal'
     | '/_authenticated/chamados'
     | '/_authenticated/clientes'
     | '/_authenticated/clientes-internos'
@@ -569,6 +582,13 @@ declare module '@tanstack/react-router' {
       path: '/briefings'
       fullPath: '/briefings'
       preLoaderRoute: typeof AuthenticatedBriefingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/caixa-mensal': {
+      id: '/_authenticated/caixa-mensal'
+      path: '/caixa-mensal'
+      fullPath: '/caixa-mensal'
+      preLoaderRoute: typeof AuthenticatedCaixaMensalRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/chamados': {
@@ -809,6 +829,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAlertasRoute: typeof AuthenticatedAlertasRoute
   AuthenticatedAuditoriaRoute: typeof AuthenticatedAuditoriaRoute
   AuthenticatedBriefingsRoute: typeof AuthenticatedBriefingsRoute
+  AuthenticatedCaixaMensalRoute: typeof AuthenticatedCaixaMensalRoute
   AuthenticatedChamadosRoute: typeof AuthenticatedChamadosRoute
   AuthenticatedClientesRoute: typeof AuthenticatedClientesRoute
   AuthenticatedClientesInternosRoute: typeof AuthenticatedClientesInternosRoute
@@ -848,6 +869,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAlertasRoute: AuthenticatedAlertasRoute,
   AuthenticatedAuditoriaRoute: AuthenticatedAuditoriaRoute,
   AuthenticatedBriefingsRoute: AuthenticatedBriefingsRoute,
+  AuthenticatedCaixaMensalRoute: AuthenticatedCaixaMensalRoute,
   AuthenticatedChamadosRoute: AuthenticatedChamadosRoute,
   AuthenticatedClientesRoute: AuthenticatedClientesRoute,
   AuthenticatedClientesInternosRoute: AuthenticatedClientesInternosRoute,

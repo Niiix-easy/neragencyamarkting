@@ -4,6 +4,17 @@ import { openExpenses } from "@/lib/cash-obligations";
 import { cashFlow, emptyUnitData, monthlyPnl } from "@/lib/unit-report";
 
 describe("metas e despesas", () => {
+  it("metas anuais confirmadas de R$ 1.000 em cada unidade ficam independentes em todos os 12 meses", () => {
+    const units = [{ id: "matriz", name: "Matriz" }, { id: "filial", name: "Filial" }];
+    const goals = units.flatMap(u => Array.from({ length: 12 }, (_, i) => ({ organization_id: u.id, month: `2026-${String(i + 1).padStart(2, "0")}`, revenue_target: 1000 })));
+    const payments = goals.map((g, i) => ({ organization_id: g.organization_id, paid_at: `${g.month}-20`, amount: 100 + i }));
+    const report = monthlyPnl("2026", units, payments, [], goals);
+    expect(report).toHaveLength(12);
+    for (const [i, row] of report.entries()) {
+      expect(row.comparisons[0]).toMatchObject({ id: "matriz", target: 1000, deviation: 100 + i - 1000 });
+      expect(row.comparisons[1]).toMatchObject({ id: "filial", target: 1000, deviation: 112 + i - 1000 });
+    }
+  });
   it("meta confirmada de R$ 1.000 em novembro é independente por unidade e só altera o desvio", () => {
     const units = [{ id: "matriz", name: "Matriz" }, { id: "filial", name: "Filial" }];
     const goals = units.map(u => ({ organization_id: u.id, month: "2026-11", revenue_target: 1000 }));

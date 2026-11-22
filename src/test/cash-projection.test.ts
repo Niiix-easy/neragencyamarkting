@@ -26,4 +26,11 @@ describe("caixa realizado versus previsto", () => {
     const result = cashProjection("2026", ["matriz"], [...inflows, { organization_id: "matriz", amount: 700, paid_at: "2026-11-30" }], outflows, [], [], "2026-11-22");
     expect(result[10]?.actual).toBe(900);
   });
+  it("despesa paga aumenta saídas e reduz saldo real sem descontar duas vezes na previsão", () => {
+    const expense = { ...obligation, amount: 300, paid_amount: 200, due_date: "2026-11-22" };
+    const before = cashProjection("2026", ["matriz"], inflows, outflows, [], [expense], "2026-11-22");
+    const after = cashProjection("2026", ["matriz"], inflows, [...outflows, { organization_id: "matriz", amount: 100, paid_at: "2026-11-22" }], [], [{ ...expense, paid_amount: 300 }], "2026-11-22");
+    expect(before[10]).toMatchObject({ actual: 900, projected: 800, outflow: 200 });
+    expect(after[10]).toMatchObject({ actual: 800, projected: 800, outflow: 300 });
+  });
 });
