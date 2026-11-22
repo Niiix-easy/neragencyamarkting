@@ -8,11 +8,18 @@ export type UnitData = {
   tasks: Row<"tasks">[]; projects: Row<"projects">[]; time_entries: Row<"time_entries">[];
 };
 export const emptyUnitData: UnitData = { payments: [], receivables: [], payables: [], commissions: [], goals: [], leads: [], tasks: [], projects: [], time_entries: [] };
-export function monthlyRevenue(year: string, units: { id: string; name: string }[], payments: Pick<Row<"payments">, "organization_id" | "paid_at" | "amount">[]) {
+export function monthlyRevenue(year: string, units: { id: string; name: string }[], payments: Pick<Row<"payments">, "organization_id" | "paid_at" | "amount">[], goals: Pick<Row<"goals">, "organization_id" | "month" | "revenue_target">[] = []) {
   return Array.from({ length: 12 }, (_, i) => {
     const month = `${year}-${String(i + 1).padStart(2, "0")}`;
     const values = Object.fromEntries(units.map(u => [u.id, payments.filter(p => p.organization_id === u.id && p.paid_at.slice(0, 7) === month).reduce((s, p) => s + Number(p.amount), 0)]));
-    return { month, label: new Date(`${month}-01T12:00:00Z`).toLocaleDateString("pt-BR", { month: "short", timeZone: "UTC" }), values, total: Object.values(values).reduce((a,b) => a+b, 0) };
+    const comparisons = units.map(u => {
+      const goal = goals.find(g => g.organization_id === u.id && g.month === month);
+      const target = goal ? Number(goal.revenue_target) : null;
+      const revenue = values[u.id] ?? 0;
+      return { id: u.id, name: u.name, revenue, target, deviation: target === null ? null : revenue - target, deviationPct: target !== null && target > 0 ? Math.round(((revenue - target) / target) * 10000) / 100 : null };
+    });
+    const targets = Object.fromEntries(comparisons.map(c => [`target_${c.id}`, c.target]));
+    return { month, label: new Date(`${month}-01T12:00:00Z`).toLocaleDateString("pt-BR", { month: "short", timeZone: "UTC" }), values, targets, comparisons, total: Object.values(values).reduce((a,b) => a+b, 0) };
   });
 }
 export function unitReport(id: string, month: string, data: UnitData) {

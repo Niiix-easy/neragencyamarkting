@@ -19,6 +19,17 @@ describe("receita mensal por unidade", () => {
   it("unit filter excludes the other unit from consolidated revenue", () => {
     expect(monthlyRevenue("2026", units.filter(u => u.id === "org-2"), payments).find(r => r.month === "2026-11")?.total).toBe(500);
   });
+  it("compares each unit with its own monthly target using signed deviations", () => {
+    const goals = [{organization_id:"org-1", month:"2026-11", revenue_target:2000}, {organization_id:"org-2", month:"2026-11", revenue_target:400}];
+    const row = monthlyRevenue("2026", units, payments, goals).find(r => r.month === "2026-11");
+    expect(row?.comparisons.find(c => c.id === "org-1")).toMatchObject({revenue:1000,target:2000,deviation:-1000,deviationPct:-50});
+    expect(row?.comparisons.find(c => c.id === "org-2")).toMatchObject({revenue:500,target:400,deviation:100,deviationPct:25});
+  });
+  it("missing and zero targets never produce fabricated or infinite percentages", () => {
+    const row = monthlyRevenue("2026", units, payments, [{organization_id:"org-1",month:"2026-11",revenue_target:0}]).find(r => r.month === "2026-11");
+    expect(row?.comparisons.find(c => c.id === "org-1")).toMatchObject({target:0,deviation:1000,deviationPct:null});
+    expect(row?.comparisons.find(c => c.id === "org-2")).toMatchObject({target:null,deviation:null,deviationPct:null});
+  });
   it("client role has no staff revenue or manager access", () => {
     expect(roleCan("Cliente", false, "finance")).toBe(false);
     expect(roleCan("Cliente", false, "approve")).toBe(false);

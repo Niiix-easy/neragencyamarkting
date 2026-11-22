@@ -1,4 +1,6 @@
 # Roadmap — migração NER AGENCY OS
+- [x] Pedido de dados reais alterado pelo usuário para testes: reutilizar lançamentos, metas e projetos existentes da Matriz e Filial SP sem duplicação e sem apresentá-los como reais
+- [x] Comparação receita/metas por unidade: linhas de meta no gráfico e tabela de desvios em R$/%. Testes e navegador conferidos: novembro Matriz +23.100 (+2.310%), Filial +7.000 (+700%), usando os dados de teste existentes
 - [x] Novo pedido de projetos reais alterado pelo usuário para testes: reutilizados Campanha de verão Lumina (Matriz) e Cardápio digital Bella Vista (Filial), sem duplicação; saldos reconfirmados em 10.200 / 4.200
 - [x] Pedido de metas reais alterado para testes: reutilizadas metas existentes de novembro/2026, sem duplicação. Matriz: receita 1.000 / leads quentes 5 / tarefas 20; Filial SP: receita 1.000 / leads quentes 3 / tarefas 10. Progresso por mês conferido no navegador no painel do gestor
 - [ ] Alertas automáticos de metas e P&L para clientes — aguardando configuração de domínio próprio e definição dos eventos/destinatários permitidos
