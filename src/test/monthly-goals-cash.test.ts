@@ -4,6 +4,14 @@ import { openExpenses } from "@/lib/cash-obligations";
 import { cashFlow, emptyUnitData, monthlyPnl } from "@/lib/unit-report";
 
 describe("metas e despesas", () => {
+  it("meta confirmada de R$ 1.000 em novembro é independente por unidade e só altera o desvio", () => {
+    const units = [{ id: "matriz", name: "Matriz" }, { id: "filial", name: "Filial" }];
+    const goals = units.map(u => ({ organization_id: u.id, month: "2026-11", revenue_target: 1000 }));
+    const income = [{ organization_id: "matriz", paid_at: "2026-11-22", amount: 800 }, { organization_id: "filial", paid_at: "2026-11-22", amount: 1200 }];
+    const nov = monthlyPnl("2026", units, income, [], goals).find(r => r.month === "2026-11");
+    expect(nov?.comparisons).toEqual([expect.objectContaining({ id: "matriz", target: 1000, deviation: -200, result: 800 }), expect.objectContaining({ id: "filial", target: 1000, deviation: 200, result: 1200 })]);
+    expect(monthlyPnl("2026", units, income, [], goals).find(r => r.month === "2026-10")?.comparisons[0]?.target).toBeNull();
+  });
   it("metas monetárias aceitam zero e centavos; quantidades são inteiras não negativas", () => {
     expect(goalValue("1000,50")).toBe(1000.5);
     expect(goalValue("0", true)).toBe(0);

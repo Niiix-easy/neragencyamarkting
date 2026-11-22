@@ -1,4 +1,7 @@
 # Roadmap — migração NER AGENCY OS
+- [x] Metas por unidade: orçamento, entregas e pendências dos projetos em Metas e P&L, preservando regras de receita e alertas; telas conferidas no navegador.
+- [x] Painel de caixa: gráfico e saldos mensais realizados versus projeção das obrigações em aberto, filtros ano/unidade, computador/celular. Novembro consolidado: realizado 41.240 / previsto 60.440; dezembro previsto 77.290. Sem previsão histórica inventada.
+- [x] Usuário confirmou R$ 1.000 por unidade em novembro. Salvas e relidas no navegador; alteração temporária nas duas unidades atualizou KPIs, alertas e P&L sem recarregar ou importar planilha, depois metas confirmadas restauradas. Lançamentos de teste preservados; 57 testes passam.
 - [x] Metas mensais por unidade e projeto: edição, tarefas/entregas, progresso nos KPIs e alertas. Meta temporária de receita 35.000 mudou KPIs, alertas e desvio do P&L sem recarregar; meta original 1.000 restaurada. Meta temporária de projeto conferida em KPIs e alertas e removida; filtros e celular conferidos
 - [x] Caixa: despesas em aberto Matriz 9.650 / Filial 1.800; saídas pagas no mês 5.433 / 3.850 e saldo 41.240 conferidos no gráfico existente. Celular sem overflow, 51 testes passam, acesso temporário removido
 - [x] Clientes: orçamento, prazo, entregas concluídas e pendências por projeto; metas mensais da unidade preservadas. Conclusão temporária de entregável lida ao vivo e restaurada; filtro de mês e celular conferidos

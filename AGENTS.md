@@ -30,6 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## NER AGENCY OS (migrated from github.com/Niiix-easy/Ner-agencia)
+- Cash projections anchor to actual payments through today's UTC date and add non-canceled unpaid obligations by due month, carrying overdue items into the current outlook; past forecasts and future actuals are null. Why: never fabricate a historical budget or count obligations as paid cash.
+- UnitProjectDelivery shares project budgets and completed/pending deliverables between goals and monthly P&L without monetizing delivery percentages. Why: operational progress is not realized revenue.
 - Monthly project goals are admin-written staff-readable organization-scoped project_goals; task progress uses completion month and delivered-item progress uses due month with Concluído status. Why: operational targets must not fabricate project revenue or change unit goal semantics.
 - Cash-panel open expenses are unpaid non-canceled balances per organization; paid outflows continue to come exclusively from payable_payments. Why: obligations are not cash movements.
 - Client project delivery reads organization-scoped deliverables; only Concluído is delivered and canceled items are excluded, without changing task/revenue goal semantics. Why: approval is not delivery and existing goals remain comparable.

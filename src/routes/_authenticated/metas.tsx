@@ -14,6 +14,7 @@ import { useLiveTables } from "@/lib/live";
 import { monthKpis } from "@/lib/ops";
 import { GoalCards } from "@/components/ner/GoalCards";
 import { ProjectGoalProgress } from "@/components/ner/ProjectGoalProgress";
+import { UnitProjectDelivery } from "@/components/ner/UnitProjectDelivery";
 import { useUnitReport } from "@/lib/unit-report-query";
 import { goalValue } from "@/lib/monthly-project-goals";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -77,6 +78,7 @@ function Page() {
         </form>
       )}
       {projectData.isError ? <p role="alert" className="mt-8 text-destructive">Não foi possível carregar as metas dos projetos.</p> : projectData.isLoading ? <p role="status" className="mt-8">Carregando projetos…</p> : <>
+        <UnitProjectDelivery data={projectData.data} units={org ? [{ id: org.id, name: org.name }] : []}/>
         <ProjectGoalProgress data={projectData.data} month={month} unitIds={org ? [org.id] : []}/>
         {admin && <div className="mt-4 flex flex-wrap gap-2"><Button variant="outline" disabled={!projects.length} onClick={() => { const project = projects[0]?.id ?? ""; const g = projectData.data.project_goals.find(g => g.project_id === project && g.organization_id === org?.id && g.month === month); setProjectEdit({ project, tasks: String(g?.tasks_done_target ?? 0), deliveries: String(g?.deliverables_target ?? 0) }); }}><Target/> Definir metas de projeto</Button>{projectData.data.project_goals.filter(g => g.organization_id === org?.id && g.month === month).map(g => <Button key={g.id} variant="outline" className="h-auto whitespace-normal py-2 text-left" onClick={() => setProjectEdit({ project: g.project_id, tasks: String(g.tasks_done_target), deliveries: String(g.deliverables_target) })}>Editar · {projects.find(p => p.id === g.project_id)?.name ?? "Projeto"}</Button>)}</div>}
       </>}

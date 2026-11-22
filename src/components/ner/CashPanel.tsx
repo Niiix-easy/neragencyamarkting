@@ -4,6 +4,7 @@ import { useUnitReport } from "@/lib/unit-report-query";
 import { cashFlow } from "@/lib/unit-report";
 import { openExpenses } from "@/lib/cash-obligations";
 import { brl } from "@/lib/format";
+import { MonthlyCashComparison } from "./MonthlyCashComparison";
 
 /** Painel de caixa: saldo atual e entradas/saídas do mês por unidade (Realtime via useUnitReport). */
 export function CashPanel() {
@@ -18,5 +19,6 @@ export function CashPanel() {
     <div className="mb-4 flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-semibold">Caixa agora</h2><div className="flex gap-3 text-sm"><Link className="text-primary hover:underline" to="/fluxo-de-caixa">Fluxo de caixa</Link><Link className="text-primary hover:underline" to="/cobrancas-em-aberto">Cobranças em aberto</Link></div></div>
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"><StatCard label="Saldo atual em caixa" value={brl(total)} tone={total >= 0 ? "success" : "destructive"}/><StatCard label="A receber em aberto" value={brl(open)} tone="warning"/><StatCard label="Despesas em aberto" value={brl(per.reduce((s, u) => s + u.expenses, 0))} tone="warning"/></div>
     <div className="mt-4 grid gap-4 lg:grid-cols-2">{per.map(u => <article key={u.id} aria-label={`Caixa ${u.name}`} className="min-w-0 rounded-md border p-4"><h3 className="font-medium">{u.name}</h3><dl className="mt-2 grid grid-cols-2 gap-4 text-sm"><div><dt className="text-muted-foreground">Entradas no mês</dt><dd className="break-words font-mono text-success">{brl(u.row?.inflow ?? 0)}</dd></div><div><dt className="text-muted-foreground">Saídas pagas no mês</dt><dd className="break-words font-mono text-destructive">{brl(u.row?.outflow ?? 0)}</dd></div><div><dt className="text-muted-foreground">Saldo</dt><dd className="break-words font-mono font-semibold">{brl(u.row?.closing ?? 0)}</dd></div><div><dt className="text-muted-foreground">Despesas em aberto</dt><dd className="break-words font-mono text-warning">{brl(u.expenses)}</dd></div></dl></article>)}</div>
+    <MonthlyCashComparison data={q.data} units={q.units}/>
   </section>;
 }
