@@ -39,6 +39,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { to: "/financeiro", label: "Financeiro & P&L", icon: DollarSign, area: "finance" },
       { to: "/lancamentos", label: "Lançamentos", icon: Receipt, area: "finance" },
       { to: "/receita", label: "Receita & P&L mensal", icon: BarChart3, area: "finance" },
+      { to: "/kpis-mensais", label: "KPIs mensais", icon: Gauge, area: "finance" },
       { to: "/pagamentos", label: "Cobranças & Pagamentos", icon: CreditCard, area: "finance" },
       { to: "/contas-a-pagar", label: "Contas a pagar", icon: Receipt, area: "finance" },
       { to: "/metas", label: "Metas por unidade", icon: Gauge, area: "ops" },
@@ -49,6 +50,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
     items: [
       { to: "/projetos", label: "Projetos", icon: FolderKanban, area: "ops" },
       { to: "/tarefas", label: "Tarefas", icon: ListTodo, area: "ops" },
+      { to: "/desempenho", label: "Desempenho por unidade", icon: Target, area: "ops" },
       { to: "/chamados", label: "Chamados", icon: LifeBuoy, area: "ops" },
       { to: "/briefings", label: "Briefings", icon: FileEdit, area: "ops" },
       { to: "/entregaveis", label: "Entregáveis", icon: Package, area: "ops" },

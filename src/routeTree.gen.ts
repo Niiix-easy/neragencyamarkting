@@ -22,11 +22,13 @@ import { Route as AuthenticatedContasAPagarRouteImport } from './routes/_authent
 import { Route as AuthenticatedContratosRouteImport } from './routes/_authenticated/contratos'
 import { Route as AuthenticatedCrmRouteImport } from './routes/_authenticated/crm'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedDesempenhoRouteImport } from './routes/_authenticated/desempenho'
 import { Route as AuthenticatedEntregaveisRouteImport } from './routes/_authenticated/entregaveis'
 import { Route as AuthenticatedEquipeRouteImport } from './routes/_authenticated/equipe'
 import { Route as AuthenticatedFinanceiroRouteImport } from './routes/_authenticated/financeiro'
 import { Route as AuthenticatedGestorRouteImport } from './routes/_authenticated/gestor'
 import { Route as AuthenticatedHorasRouteImport } from './routes/_authenticated/horas'
+import { Route as AuthenticatedKpisMensaisRouteImport } from './routes/_authenticated/kpis-mensais'
 import { Route as AuthenticatedLancamentosRouteImport } from './routes/_authenticated/lancamentos'
 import { Route as AuthenticatedMetasRouteImport } from './routes/_authenticated/metas'
 import { Route as AuthenticatedMinhaAreaRouteImport } from './routes/_authenticated/minha-area'
@@ -108,6 +110,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedDesempenhoRoute = AuthenticatedDesempenhoRouteImport.update({
+  id: '/desempenho',
+  path: '/desempenho',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedEntregaveisRoute =
   AuthenticatedEntregaveisRouteImport.update({
     id: '/entregaveis',
@@ -134,6 +141,12 @@ const AuthenticatedHorasRoute = AuthenticatedHorasRouteImport.update({
   path: '/horas',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedKpisMensaisRoute =
+  AuthenticatedKpisMensaisRouteImport.update({
+    id: '/kpis-mensais',
+    path: '/kpis-mensais',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedLancamentosRoute =
   AuthenticatedLancamentosRouteImport.update({
     id: '/lancamentos',
@@ -221,11 +234,13 @@ export interface FileRoutesByFullPath {
   '/contratos': typeof AuthenticatedContratosRoute
   '/crm': typeof AuthenticatedCrmRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/desempenho': typeof AuthenticatedDesempenhoRoute
   '/entregaveis': typeof AuthenticatedEntregaveisRoute
   '/equipe': typeof AuthenticatedEquipeRoute
   '/financeiro': typeof AuthenticatedFinanceiroRoute
   '/gestor': typeof AuthenticatedGestorRoute
   '/horas': typeof AuthenticatedHorasRoute
+  '/kpis-mensais': typeof AuthenticatedKpisMensaisRoute
   '/lancamentos': typeof AuthenticatedLancamentosRoute
   '/metas': typeof AuthenticatedMetasRoute
   '/minha-area': typeof AuthenticatedMinhaAreaRoute
@@ -254,11 +269,13 @@ export interface FileRoutesByTo {
   '/contratos': typeof AuthenticatedContratosRoute
   '/crm': typeof AuthenticatedCrmRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/desempenho': typeof AuthenticatedDesempenhoRoute
   '/entregaveis': typeof AuthenticatedEntregaveisRoute
   '/equipe': typeof AuthenticatedEquipeRoute
   '/financeiro': typeof AuthenticatedFinanceiroRoute
   '/gestor': typeof AuthenticatedGestorRoute
   '/horas': typeof AuthenticatedHorasRoute
+  '/kpis-mensais': typeof AuthenticatedKpisMensaisRoute
   '/lancamentos': typeof AuthenticatedLancamentosRoute
   '/metas': typeof AuthenticatedMetasRoute
   '/minha-area': typeof AuthenticatedMinhaAreaRoute
@@ -289,11 +306,13 @@ export interface FileRoutesById {
   '/_authenticated/contratos': typeof AuthenticatedContratosRoute
   '/_authenticated/crm': typeof AuthenticatedCrmRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/desempenho': typeof AuthenticatedDesempenhoRoute
   '/_authenticated/entregaveis': typeof AuthenticatedEntregaveisRoute
   '/_authenticated/equipe': typeof AuthenticatedEquipeRoute
   '/_authenticated/financeiro': typeof AuthenticatedFinanceiroRoute
   '/_authenticated/gestor': typeof AuthenticatedGestorRoute
   '/_authenticated/horas': typeof AuthenticatedHorasRoute
+  '/_authenticated/kpis-mensais': typeof AuthenticatedKpisMensaisRoute
   '/_authenticated/lancamentos': typeof AuthenticatedLancamentosRoute
   '/_authenticated/metas': typeof AuthenticatedMetasRoute
   '/_authenticated/minha-area': typeof AuthenticatedMinhaAreaRoute
@@ -324,11 +343,13 @@ export interface FileRouteTypes {
     | '/contratos'
     | '/crm'
     | '/dashboard'
+    | '/desempenho'
     | '/entregaveis'
     | '/equipe'
     | '/financeiro'
     | '/gestor'
     | '/horas'
+    | '/kpis-mensais'
     | '/lancamentos'
     | '/metas'
     | '/minha-area'
@@ -357,11 +378,13 @@ export interface FileRouteTypes {
     | '/contratos'
     | '/crm'
     | '/dashboard'
+    | '/desempenho'
     | '/entregaveis'
     | '/equipe'
     | '/financeiro'
     | '/gestor'
     | '/horas'
+    | '/kpis-mensais'
     | '/lancamentos'
     | '/metas'
     | '/minha-area'
@@ -391,11 +414,13 @@ export interface FileRouteTypes {
     | '/_authenticated/contratos'
     | '/_authenticated/crm'
     | '/_authenticated/dashboard'
+    | '/_authenticated/desempenho'
     | '/_authenticated/entregaveis'
     | '/_authenticated/equipe'
     | '/_authenticated/financeiro'
     | '/_authenticated/gestor'
     | '/_authenticated/horas'
+    | '/_authenticated/kpis-mensais'
     | '/_authenticated/lancamentos'
     | '/_authenticated/metas'
     | '/_authenticated/minha-area'
@@ -512,6 +537,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/desempenho': {
+      id: '/_authenticated/desempenho'
+      path: '/desempenho'
+      fullPath: '/desempenho'
+      preLoaderRoute: typeof AuthenticatedDesempenhoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/entregaveis': {
       id: '/_authenticated/entregaveis'
       path: '/entregaveis'
@@ -545,6 +577,13 @@ declare module '@tanstack/react-router' {
       path: '/horas'
       fullPath: '/horas'
       preLoaderRoute: typeof AuthenticatedHorasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/kpis-mensais': {
+      id: '/_authenticated/kpis-mensais'
+      path: '/kpis-mensais'
+      fullPath: '/kpis-mensais'
+      preLoaderRoute: typeof AuthenticatedKpisMensaisRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/lancamentos': {
@@ -658,11 +697,13 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedContratosRoute: typeof AuthenticatedContratosRoute
   AuthenticatedCrmRoute: typeof AuthenticatedCrmRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedDesempenhoRoute: typeof AuthenticatedDesempenhoRoute
   AuthenticatedEntregaveisRoute: typeof AuthenticatedEntregaveisRoute
   AuthenticatedEquipeRoute: typeof AuthenticatedEquipeRoute
   AuthenticatedFinanceiroRoute: typeof AuthenticatedFinanceiroRoute
   AuthenticatedGestorRoute: typeof AuthenticatedGestorRoute
   AuthenticatedHorasRoute: typeof AuthenticatedHorasRoute
+  AuthenticatedKpisMensaisRoute: typeof AuthenticatedKpisMensaisRoute
   AuthenticatedLancamentosRoute: typeof AuthenticatedLancamentosRoute
   AuthenticatedMetasRoute: typeof AuthenticatedMetasRoute
   AuthenticatedMinhaAreaRoute: typeof AuthenticatedMinhaAreaRoute
@@ -689,11 +730,13 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedContratosRoute: AuthenticatedContratosRoute,
   AuthenticatedCrmRoute: AuthenticatedCrmRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedDesempenhoRoute: AuthenticatedDesempenhoRoute,
   AuthenticatedEntregaveisRoute: AuthenticatedEntregaveisRoute,
   AuthenticatedEquipeRoute: AuthenticatedEquipeRoute,
   AuthenticatedFinanceiroRoute: AuthenticatedFinanceiroRoute,
   AuthenticatedGestorRoute: AuthenticatedGestorRoute,
   AuthenticatedHorasRoute: AuthenticatedHorasRoute,
+  AuthenticatedKpisMensaisRoute: AuthenticatedKpisMensaisRoute,
   AuthenticatedLancamentosRoute: AuthenticatedLancamentosRoute,
   AuthenticatedMetasRoute: AuthenticatedMetasRoute,
   AuthenticatedMinhaAreaRoute: AuthenticatedMinhaAreaRoute,

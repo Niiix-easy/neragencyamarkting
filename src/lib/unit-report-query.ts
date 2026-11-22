@@ -5,9 +5,9 @@ import { roleCan, useOrg } from "./org";
 import type { Row } from "./db";
 import { emptyUnitData, type UnitData } from "./unit-report";
 
-export function useUnitReport(manager = false) {
+export function useUnitReport(manager = false, operations = false) {
   const o = useOrg();
-  const units = o.orgs.filter(u => roleCan(u.role, o.isSuperAdmin, manager ? "approve" : "finance"));
+  const units = o.orgs.filter(u => roleCan(u.role, o.isSuperAdmin, operations ? "ops" : manager ? "approve" : "finance"));
   const ids = units.map(u => u.id).sort();
   const qc = useQueryClient();
   const unitKey = ids.join(",");
@@ -15,15 +15,15 @@ export function useUnitReport(manager = false) {
     if (!unitKey) return;
     const channel = supabase.channel(`unit-report-${Math.random().toString(36).slice(2)}`);
     for (const id of unitKey.split(",")) {
-      for (const table of ["payments", "payable_payments", "receivables", "payables", "goals", "leads", "tasks", "projects", "time_entries"]) {
+      for (const table of (operations ? ["goals", "leads", "tasks"] : ["payments", "payable_payments", "receivables", "payables", "goals", "leads", "tasks", "projects", "time_entries"])) {
         channel.on("postgres_changes", { event: "*", schema: "public", table, filter: `organization_id=eq.${id}` }, () => { void qc.invalidateQueries({ queryKey: ["unit-report"] }); });
       }
     }
     channel.subscribe();
     return () => { void supabase.removeChannel(channel); };
-  }, [unitKey, qc]);
+  }, [unitKey, qc, operations]);
   const query = useQuery({
-    queryKey: ["unit-report", o.userId, manager, ...ids], enabled: ids.length > 0,
+    queryKey: ["unit-report", o.userId, manager, operations, ...ids], enabled: ids.length > 0,
     refetchInterval: 15000,
     queryFn: async (): Promise<UnitData> => {
       async function read<T extends keyof UnitData>(table: T): Promise<Row<T>[]> {
@@ -35,6 +35,10 @@ export function useUnitReport(manager = false) {
           rows.push(...batch);
           if (batch.length < 1000) return rows;
         }
+      }
+      if (operations) {
+        const [goals, leads, tasks] = await Promise.all([read("goals"), read("leads"), read("tasks")]);
+        return { ...emptyUnitData, goals, leads, tasks };
       }
       const [payments, payable_payments, receivables, payables, commissions, goals, leads, tasks, projects, time_entries] = await Promise.all([
         read("payments"), read("payable_payments"), read("receivables"), read("payables"), read("commissions"), read("goals"), read("leads"), read("tasks"), read("projects"), read("time_entries"),

@@ -1,4 +1,6 @@
 # Roadmap — migração NER AGENCY OS
+- [x] KPIs mensais: receita recebida, custos pagos, lucro de caixa e desvio da receita frente à meta por unidade; filtros mês/unidade e atualização após lançamento conferidos no navegador
+- [x] Desempenho por unidade: tarefas/leads, metas e progresso mensal; abas, filtros e celular conferidos. Alteração de tarefa atualizou progresso da Matriz de 10% para 5% ao vivo; tarefa restaurada e receita temporária removida após verificação
 - [x] Tela de lançamentos: cadastro atômico de receitas/custos e pagamentos, filtros e exportação; P&L e gráficos recebem eventos ao vivo por unidade, com fallback de 15 segundos
 - [x] Pedido de planilha real alterado pelo usuário para testes: reutilizar unidades, metas, projetos e lançamentos existentes no gestor, sem duplicação nem apresentá-los como reais
 - [x] Novo cadastro conferido no navegador com receita TESTE de 123,45 e custo TESTE de 23,45 na Matriz; resultado acumulado P&L/CSV/PDF = 29.610 e mensal consolidado novembro = 24.260; 32 testes passando, registros de teste preservados conforme solicitado
