@@ -1,5 +1,5 @@
 # Roadmap — migração NER AGENCY OS
-- [ ] Substituir lançamentos de teste da Matriz por reais e conferir P&L/CSV/PDF — aguardando lista ou planilha com valores e datas
+- [x] Pedido de lançamentos reais alterado pelo usuário para testes: reutilizados os testes existentes da Matriz, sem duplicação (Lumina 6.000 / recebido 3.000; TechFlow 3.600 / recebido 3.600; Aurora 2.400 / pago 1.200); P&L/CSV/PDF já conferidos
 - [ ] Substituir projetos de exemplo/teste das duas unidades por reais e conferir saldos — aguardando projetos, prazos, orçamentos e custos
 - [ ] Definir metas reais das duas unidades e conferir progresso no mês escolhido — aguardando mês e três metas de cada unidade
 - [x] Criar lançamentos de teste da Matriz, conforme resposta do usuário, e conferir P&L/CSV/PDF: recebido 33.600, a receber 32.700, a pagar 9.650, resultado 29.510 (não são valores reais)
