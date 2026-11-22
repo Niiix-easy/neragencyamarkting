@@ -51,11 +51,11 @@ function Page() {
         subtitle={`Receita ponderada em aberto: ${brl(total)}`}
         actions={<Button variant="brand" onClick={() => setForm({ name: "", client_id: "", value: "", responsible: "" })}><Plus /> Nova oportunidade</Button>}
       />
-      <div className="grid gap-4 overflow-x-auto pb-4 md:grid-cols-3 xl:grid-cols-6">
+      <div className="flex gap-4 overflow-x-auto pb-4">
         {STAGES.map((s) => {
           const items = data.filter((o) => o.stage === s.name);
           return (
-            <div key={s.name} className="min-w-56 rounded-xl border bg-card/50 p-3">
+            <div key={s.name} className="w-64 shrink-0 rounded-xl border bg-card/50 p-3">
               <div className="mb-3 flex items-center justify-between px-1">
                 <p className="text-sm font-semibold">{s.name}</p>
                 <span className="font-mono text-xs text-muted-foreground">{items.length}</span>

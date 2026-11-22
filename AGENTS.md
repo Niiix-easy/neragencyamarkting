@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## NER AGENCY OS (migrated from github.com/Niiix-easy/Ner-agencia)
+- Multi-tenant by `organization_id` (text ids preserved from the original app); RLS helpers `is_org_staff`, `has_org_role`, `client_of` decide access — UI checks in `src/lib/org.tsx` (`roleCan`) only mirror them. Why: the database is the security boundary.
+- Global Super Admin lives in `user_roles`; per-org roles in `organization_members`. Why: avoids privilege escalation via editable rows.
+- Old-system users and pending invites live in `legacy_users`; a trigger links them on email confirmation. Why: identities migrate without copying passwords.
+- Simple CRUD pages use `src/components/ner/ResourcePage.tsx` with column/field configs; reads go straight from the browser client under RLS. Why: one consistent list/form pattern.
+- Business rules (funil, P&L) live in `src/lib/pipeline.ts` and `src/lib/finance.ts`, covered by `src/test/ner-rules.test.ts`.

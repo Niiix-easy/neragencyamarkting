@@ -78,7 +78,7 @@ export function ResourcePage({ title, subtitle, table, columns, fields, canWrite
         <Table>
           <TableHeader>
             <TableRow>
-              {columns.map((c) => <TableHead key={c.key} className={c.className}>{c.label}</TableHead>)}
+              {columns.map((c) => <TableHead key={c.key} className={c.className?.replace("font-mono", "")}>{c.label}</TableHead>)}
               {canWrite && <TableHead className="w-24 text-right">Ações</TableHead>}
             </TableRow>
           </TableHeader>
