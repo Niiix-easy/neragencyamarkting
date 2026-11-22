@@ -19,6 +19,7 @@ import { Route as AuthenticatedBriefingsRouteImport } from './routes/_authentica
 import { Route as AuthenticatedChamadosRouteImport } from './routes/_authenticated/chamados'
 import { Route as AuthenticatedClientesRouteImport } from './routes/_authenticated/clientes'
 import { Route as AuthenticatedClientesInternosRouteImport } from './routes/_authenticated/clientes-internos'
+import { Route as AuthenticatedCobrancasEmAbertoRouteImport } from './routes/_authenticated/cobrancas-em-aberto'
 import { Route as AuthenticatedContasAPagarRouteImport } from './routes/_authenticated/contas-a-pagar'
 import { Route as AuthenticatedContratosRouteImport } from './routes/_authenticated/contratos'
 import { Route as AuthenticatedCrmRouteImport } from './routes/_authenticated/crm'
@@ -94,6 +95,12 @@ const AuthenticatedClientesInternosRoute =
   AuthenticatedClientesInternosRouteImport.update({
     id: '/clientes-internos',
     path: '/clientes-internos',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCobrancasEmAbertoRoute =
+  AuthenticatedCobrancasEmAbertoRouteImport.update({
+    id: '/cobrancas-em-aberto',
+    path: '/cobrancas-em-aberto',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedContasAPagarRoute =
@@ -244,6 +251,7 @@ export interface FileRoutesByFullPath {
   '/chamados': typeof AuthenticatedChamadosRoute
   '/clientes': typeof AuthenticatedClientesRoute
   '/clientes-internos': typeof AuthenticatedClientesInternosRoute
+  '/cobrancas-em-aberto': typeof AuthenticatedCobrancasEmAbertoRoute
   '/contas-a-pagar': typeof AuthenticatedContasAPagarRoute
   '/contratos': typeof AuthenticatedContratosRoute
   '/crm': typeof AuthenticatedCrmRoute
@@ -281,6 +289,7 @@ export interface FileRoutesByTo {
   '/chamados': typeof AuthenticatedChamadosRoute
   '/clientes': typeof AuthenticatedClientesRoute
   '/clientes-internos': typeof AuthenticatedClientesInternosRoute
+  '/cobrancas-em-aberto': typeof AuthenticatedCobrancasEmAbertoRoute
   '/contas-a-pagar': typeof AuthenticatedContasAPagarRoute
   '/contratos': typeof AuthenticatedContratosRoute
   '/crm': typeof AuthenticatedCrmRoute
@@ -320,6 +329,7 @@ export interface FileRoutesById {
   '/_authenticated/chamados': typeof AuthenticatedChamadosRoute
   '/_authenticated/clientes': typeof AuthenticatedClientesRoute
   '/_authenticated/clientes-internos': typeof AuthenticatedClientesInternosRoute
+  '/_authenticated/cobrancas-em-aberto': typeof AuthenticatedCobrancasEmAbertoRoute
   '/_authenticated/contas-a-pagar': typeof AuthenticatedContasAPagarRoute
   '/_authenticated/contratos': typeof AuthenticatedContratosRoute
   '/_authenticated/crm': typeof AuthenticatedCrmRoute
@@ -359,6 +369,7 @@ export interface FileRouteTypes {
     | '/chamados'
     | '/clientes'
     | '/clientes-internos'
+    | '/cobrancas-em-aberto'
     | '/contas-a-pagar'
     | '/contratos'
     | '/crm'
@@ -396,6 +407,7 @@ export interface FileRouteTypes {
     | '/chamados'
     | '/clientes'
     | '/clientes-internos'
+    | '/cobrancas-em-aberto'
     | '/contas-a-pagar'
     | '/contratos'
     | '/crm'
@@ -434,6 +446,7 @@ export interface FileRouteTypes {
     | '/_authenticated/chamados'
     | '/_authenticated/clientes'
     | '/_authenticated/clientes-internos'
+    | '/_authenticated/cobrancas-em-aberto'
     | '/_authenticated/contas-a-pagar'
     | '/_authenticated/contratos'
     | '/_authenticated/crm'
@@ -539,6 +552,13 @@ declare module '@tanstack/react-router' {
       path: '/clientes-internos'
       fullPath: '/clientes-internos'
       preLoaderRoute: typeof AuthenticatedClientesInternosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/cobrancas-em-aberto': {
+      id: '/_authenticated/cobrancas-em-aberto'
+      path: '/cobrancas-em-aberto'
+      fullPath: '/cobrancas-em-aberto'
+      preLoaderRoute: typeof AuthenticatedCobrancasEmAbertoRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/contas-a-pagar': {
@@ -733,6 +753,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedChamadosRoute: typeof AuthenticatedChamadosRoute
   AuthenticatedClientesRoute: typeof AuthenticatedClientesRoute
   AuthenticatedClientesInternosRoute: typeof AuthenticatedClientesInternosRoute
+  AuthenticatedCobrancasEmAbertoRoute: typeof AuthenticatedCobrancasEmAbertoRoute
   AuthenticatedContasAPagarRoute: typeof AuthenticatedContasAPagarRoute
   AuthenticatedContratosRoute: typeof AuthenticatedContratosRoute
   AuthenticatedCrmRoute: typeof AuthenticatedCrmRoute
@@ -768,6 +789,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedChamadosRoute: AuthenticatedChamadosRoute,
   AuthenticatedClientesRoute: AuthenticatedClientesRoute,
   AuthenticatedClientesInternosRoute: AuthenticatedClientesInternosRoute,
+  AuthenticatedCobrancasEmAbertoRoute: AuthenticatedCobrancasEmAbertoRoute,
   AuthenticatedContasAPagarRoute: AuthenticatedContasAPagarRoute,
   AuthenticatedContratosRoute: AuthenticatedContratosRoute,
   AuthenticatedCrmRoute: AuthenticatedCrmRoute,
