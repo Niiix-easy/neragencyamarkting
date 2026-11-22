@@ -42,4 +42,17 @@ export function unitReport(id: string, month: string, data: UnitData) {
     finance: financeSummary(scoped(data.receivables), scoped(data.payables), scoped(data.commissions)),
     projects: scoped(data.projects).filter(p => !["Concluído", "Cancelado"].includes(p.status)).map(p => ({ ...p, ...projectBalance(p, tasks, scoped(data.time_entries)) })),
   };
+}type Cash = { organization_id: string; paid_at: string; amount: number | string };
+/** Fluxo de caixa mensal: entradas (payments) e saídas (payable_payments) por data de transação, com saldo acumulado desde o início. */
+export function cashFlow(year: string, unitIds: string[], inflows: Cash[], outflows: Cash[]) {
+  const ids = new Set(unitIds);
+  const sum = (rows: Cash[], test: (m: string) => boolean) => rows.filter(r => ids.has(r.organization_id) && test(r.paid_at.slice(0, 7))).reduce((s, r) => s + Number(r.amount), 0);
+  let balance = sum(inflows, m => m < `${year}-01`) - sum(outflows, m => m < `${year}-01`);
+  return Array.from({ length: 12 }, (_, i) => {
+    const month = `${year}-${String(i + 1).padStart(2, "0")}`;
+    const opening = balance;
+    const inflow = sum(inflows, m => m === month), outflow = sum(outflows, m => m === month);
+    balance = opening + inflow - outflow;
+    return { month, opening, inflow, outflow, net: inflow - outflow, closing: balance };
+  });
 }

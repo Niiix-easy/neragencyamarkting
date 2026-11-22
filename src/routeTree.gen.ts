@@ -27,6 +27,7 @@ import { Route as AuthenticatedDesempenhoRouteImport } from './routes/_authentic
 import { Route as AuthenticatedEntregaveisRouteImport } from './routes/_authenticated/entregaveis'
 import { Route as AuthenticatedEquipeRouteImport } from './routes/_authenticated/equipe'
 import { Route as AuthenticatedFinanceiroRouteImport } from './routes/_authenticated/financeiro'
+import { Route as AuthenticatedFluxoDeCaixaRouteImport } from './routes/_authenticated/fluxo-de-caixa'
 import { Route as AuthenticatedGestorRouteImport } from './routes/_authenticated/gestor'
 import { Route as AuthenticatedHorasRouteImport } from './routes/_authenticated/horas'
 import { Route as AuthenticatedKpisMensaisRouteImport } from './routes/_authenticated/kpis-mensais'
@@ -137,6 +138,12 @@ const AuthenticatedFinanceiroRoute = AuthenticatedFinanceiroRouteImport.update({
   path: '/financeiro',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedFluxoDeCaixaRoute =
+  AuthenticatedFluxoDeCaixaRouteImport.update({
+    id: '/fluxo-de-caixa',
+    path: '/fluxo-de-caixa',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedGestorRoute = AuthenticatedGestorRouteImport.update({
   id: '/gestor',
   path: '/gestor',
@@ -245,6 +252,7 @@ export interface FileRoutesByFullPath {
   '/entregaveis': typeof AuthenticatedEntregaveisRoute
   '/equipe': typeof AuthenticatedEquipeRoute
   '/financeiro': typeof AuthenticatedFinanceiroRoute
+  '/fluxo-de-caixa': typeof AuthenticatedFluxoDeCaixaRoute
   '/gestor': typeof AuthenticatedGestorRoute
   '/horas': typeof AuthenticatedHorasRoute
   '/kpis-mensais': typeof AuthenticatedKpisMensaisRoute
@@ -281,6 +289,7 @@ export interface FileRoutesByTo {
   '/entregaveis': typeof AuthenticatedEntregaveisRoute
   '/equipe': typeof AuthenticatedEquipeRoute
   '/financeiro': typeof AuthenticatedFinanceiroRoute
+  '/fluxo-de-caixa': typeof AuthenticatedFluxoDeCaixaRoute
   '/gestor': typeof AuthenticatedGestorRoute
   '/horas': typeof AuthenticatedHorasRoute
   '/kpis-mensais': typeof AuthenticatedKpisMensaisRoute
@@ -319,6 +328,7 @@ export interface FileRoutesById {
   '/_authenticated/entregaveis': typeof AuthenticatedEntregaveisRoute
   '/_authenticated/equipe': typeof AuthenticatedEquipeRoute
   '/_authenticated/financeiro': typeof AuthenticatedFinanceiroRoute
+  '/_authenticated/fluxo-de-caixa': typeof AuthenticatedFluxoDeCaixaRoute
   '/_authenticated/gestor': typeof AuthenticatedGestorRoute
   '/_authenticated/horas': typeof AuthenticatedHorasRoute
   '/_authenticated/kpis-mensais': typeof AuthenticatedKpisMensaisRoute
@@ -357,6 +367,7 @@ export interface FileRouteTypes {
     | '/entregaveis'
     | '/equipe'
     | '/financeiro'
+    | '/fluxo-de-caixa'
     | '/gestor'
     | '/horas'
     | '/kpis-mensais'
@@ -393,6 +404,7 @@ export interface FileRouteTypes {
     | '/entregaveis'
     | '/equipe'
     | '/financeiro'
+    | '/fluxo-de-caixa'
     | '/gestor'
     | '/horas'
     | '/kpis-mensais'
@@ -430,6 +442,7 @@ export interface FileRouteTypes {
     | '/_authenticated/entregaveis'
     | '/_authenticated/equipe'
     | '/_authenticated/financeiro'
+    | '/_authenticated/fluxo-de-caixa'
     | '/_authenticated/gestor'
     | '/_authenticated/horas'
     | '/_authenticated/kpis-mensais'
@@ -584,6 +597,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedFinanceiroRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/fluxo-de-caixa': {
+      id: '/_authenticated/fluxo-de-caixa'
+      path: '/fluxo-de-caixa'
+      fullPath: '/fluxo-de-caixa'
+      preLoaderRoute: typeof AuthenticatedFluxoDeCaixaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/gestor': {
       id: '/_authenticated/gestor'
       path: '/gestor'
@@ -721,6 +741,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedEntregaveisRoute: typeof AuthenticatedEntregaveisRoute
   AuthenticatedEquipeRoute: typeof AuthenticatedEquipeRoute
   AuthenticatedFinanceiroRoute: typeof AuthenticatedFinanceiroRoute
+  AuthenticatedFluxoDeCaixaRoute: typeof AuthenticatedFluxoDeCaixaRoute
   AuthenticatedGestorRoute: typeof AuthenticatedGestorRoute
   AuthenticatedHorasRoute: typeof AuthenticatedHorasRoute
   AuthenticatedKpisMensaisRoute: typeof AuthenticatedKpisMensaisRoute
@@ -755,6 +776,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedEntregaveisRoute: AuthenticatedEntregaveisRoute,
   AuthenticatedEquipeRoute: AuthenticatedEquipeRoute,
   AuthenticatedFinanceiroRoute: AuthenticatedFinanceiroRoute,
+  AuthenticatedFluxoDeCaixaRoute: AuthenticatedFluxoDeCaixaRoute,
   AuthenticatedGestorRoute: AuthenticatedGestorRoute,
   AuthenticatedHorasRoute: AuthenticatedHorasRoute,
   AuthenticatedKpisMensaisRoute: AuthenticatedKpisMensaisRoute,
