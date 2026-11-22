@@ -38,7 +38,7 @@ function Page() {
       const goal = q.data.goals.find(g => g.organization_id === c.organization_id && g.month === month);
       const byMonth = Object.entries(pays.reduce<Record<string, number>>((a, p) => { const m = p.paid_at.slice(0, 7); a[m] = (a[m] ?? 0) + Number(p.amount); return a; }, {})).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 6);
       return <article key={c.id} className="min-w-0 rounded-lg border bg-card p-5">
-        <div className="flex flex-wrap items-start justify-between gap-2"><div><h2 className="font-semibold">{c.name}</h2><p className="text-sm text-muted-foreground">{names[c.organization_id]}{c.segment ? ` · ${c.segment}` : ""}</p></div><StatusBadge status={c.status}/></div>
+        <div className="flex flex-wrap items-start justify-between gap-2"><div><h2 className="font-semibold">{c.name}</h2><p className="text-sm text-muted-foreground">{names[c.organization_id]}{c.segment ? ` · ${c.segment}` : ""}</p></div><StatusBadge value={c.status}/></div>
         <div className="mt-4 grid grid-cols-3 gap-2"><StatCard label="Recebido total" value={brl(total)} tone="success"/><StatCard label="Em aberto" value={brl(openAmt)} tone="warning"/><StatCard label="MRR" value={brl(Number(c.mrr))}/></div>
         <div className="mt-4"><p className="text-sm text-muted-foreground">{goal ? `Contribuição para a meta da unidade em ${month}: ${brl(monthRev)} de ${brl(Number(goal.revenue_target))} (${pct(monthRev, Number(goal.revenue_target))}%)` : `Sem meta da unidade para ${month} · recebido no mês ${brl(monthRev)}`}</p><Progress className="mt-2" aria-label={`Meta ${c.name}`} value={goal ? pct(monthRev, Number(goal.revenue_target)) : 0}/></div>
         <h3 className="mt-4 text-sm font-semibold">Projetos ({projects.length})</h3>
