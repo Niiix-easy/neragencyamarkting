@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet, redirect, useNavigate, useRouterState } 
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import {
-  BarChart3, Briefcase, ClipboardCheck, CreditCard, FolderKanban, KeyRound, LifeBuoy, ListTodo, Home, FileEdit, Package, Clock, BadgeCheck, AlertTriangle, Receipt, Gauge, Building2, DollarSign, FileCheck, FileText, History, Layers, LayoutDashboard, LogOut, Menu, Target, UserCheck, Users, X,
+  BarChart3, BellRing, Briefcase, ClipboardCheck, CreditCard, FolderKanban, KeyRound, LifeBuoy, ListTodo, Home, FileEdit, Package, Clock, BadgeCheck, AlertTriangle, Receipt, Gauge, Building2, DollarSign, FileCheck, FileText, History, Layers, LayoutDashboard, LogOut, Menu, Target, UserCheck, Users, X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -40,6 +40,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { to: "/lancamentos", label: "Lançamentos", icon: Receipt, area: "finance" },
       { to: "/receita", label: "Receita & P&L mensal", icon: BarChart3, area: "finance" },
       { to: "/kpis-mensais", label: "KPIs mensais", icon: Gauge, area: "finance" },
+      { to: "/alertas", label: "Alertas de metas", icon: BellRing, area: "finance" },
       { to: "/pagamentos", label: "Cobranças & Pagamentos", icon: CreditCard, area: "finance" },
       { to: "/contas-a-pagar", label: "Contas a pagar", icon: Receipt, area: "finance" },
       { to: "/metas", label: "Metas por unidade", icon: Gauge, area: "ops" },

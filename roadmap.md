@@ -34,3 +34,6 @@
 - [x] Clientes de teste da Filial SP conferidos no portal (cada um vê só o seu); lançamentos de teste da Matriz conferidos (P&L = CSV = PDF)
 - [x] Metas de exemplo definidas na Matriz e na Filial SP (out/nov); lançamentos de teste da Matriz mantidos a pedido do usuário
 - [x] Projetos de exemplo com briefings/entregáveis/tarefas/horas na Matriz e Filial SP; saldo no P&L conferido (Matriz 13.080/9.000, Filial 4.600/7.400) e painel de metas muda com o mês (out 32% / nov 44%)
+- [x] Tela Alertas de metas por unidade (aviso a partir de 80% de receita e tarefas)
+- [x] Importar planilha (.xlsx/.csv) em Lançamentos
+- [ ] Painel do gestor com dados reais — aguardando planilha real do usuário (hoje usa dados de teste)
