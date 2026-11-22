@@ -14,16 +14,804 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      audit_logs: {
+        Row: {
+          action: string
+          created_at: string
+          id: string
+          metadata: Json
+          organization_id: string | null
+          resource: string
+          resource_id: string | null
+          user_id: string | null
+        }
+        Insert: {
+          action: string
+          created_at?: string
+          id?: string
+          metadata?: Json
+          organization_id?: string | null
+          resource: string
+          resource_id?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          id?: string
+          metadata?: Json
+          organization_id?: string | null
+          resource?: string
+          resource_id?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "audit_logs_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clients: {
+        Row: {
+          category: string | null
+          created_at: string
+          document: string | null
+          email: string | null
+          health: string | null
+          id: string
+          legal_name: string | null
+          manager: string | null
+          mrr: number
+          name: string
+          organization_id: string
+          phone: string | null
+          segment: string | null
+          status: string
+          website: string | null
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string
+          document?: string | null
+          email?: string | null
+          health?: string | null
+          id?: string
+          legal_name?: string | null
+          manager?: string | null
+          mrr?: number
+          name: string
+          organization_id: string
+          phone?: string | null
+          segment?: string | null
+          status?: string
+          website?: string | null
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          document?: string | null
+          email?: string | null
+          health?: string | null
+          id?: string
+          legal_name?: string | null
+          manager?: string | null
+          mrr?: number
+          name?: string
+          organization_id?: string
+          phone?: string | null
+          segment?: string | null
+          status?: string
+          website?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clients_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      commercial_plans: {
+        Row: {
+          category: string | null
+          code: string
+          deliverables: Json
+          id: string
+          is_active: boolean
+          limits: Json
+          name: string
+          recurrence: string | null
+          recurring_price: number
+          service_template_type: string | null
+          setup_price: number
+          target_audience: string | null
+          updated_at: string
+        }
+        Insert: {
+          category?: string | null
+          code: string
+          deliverables?: Json
+          id?: string
+          is_active?: boolean
+          limits?: Json
+          name: string
+          recurrence?: string | null
+          recurring_price?: number
+          service_template_type?: string | null
+          setup_price?: number
+          target_audience?: string | null
+          updated_at?: string
+        }
+        Update: {
+          category?: string | null
+          code?: string
+          deliverables?: Json
+          id?: string
+          is_active?: boolean
+          limits?: Json
+          name?: string
+          recurrence?: string | null
+          recurring_price?: number
+          service_template_type?: string | null
+          setup_price?: number
+          target_audience?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      commissions: {
+        Row: {
+          base_amount: number
+          client_name: string | null
+          commission_value: number
+          contract_id: string | null
+          created_at: string
+          id: string
+          organization_id: string
+          percentage: number
+          responsible: string
+          status: string
+        }
+        Insert: {
+          base_amount?: number
+          client_name?: string | null
+          commission_value?: number
+          contract_id?: string | null
+          created_at?: string
+          id?: string
+          organization_id: string
+          percentage?: number
+          responsible: string
+          status?: string
+        }
+        Update: {
+          base_amount?: number
+          client_name?: string | null
+          commission_value?: number
+          contract_id?: string | null
+          created_at?: string
+          id?: string
+          organization_id?: string
+          percentage?: number
+          responsible?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "commissions_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "contracts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "commissions_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      contracts: {
+        Row: {
+          client_id: string | null
+          created_at: string
+          end_date: string | null
+          id: string
+          number: string | null
+          organization_id: string
+          plan_code: string | null
+          recurrence: string | null
+          recurring_value: number
+          service_type: string | null
+          setup_value: number
+          start_date: string | null
+          status: string
+          title: string
+          value: number
+        }
+        Insert: {
+          client_id?: string | null
+          created_at?: string
+          end_date?: string | null
+          id?: string
+          number?: string | null
+          organization_id: string
+          plan_code?: string | null
+          recurrence?: string | null
+          recurring_value?: number
+          service_type?: string | null
+          setup_value?: number
+          start_date?: string | null
+          status?: string
+          title: string
+          value?: number
+        }
+        Update: {
+          client_id?: string | null
+          created_at?: string
+          end_date?: string | null
+          id?: string
+          number?: string | null
+          organization_id?: string
+          plan_code?: string | null
+          recurrence?: string | null
+          recurring_value?: number
+          service_type?: string | null
+          setup_value?: number
+          start_date?: string | null
+          status?: string
+          title?: string
+          value?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contracts_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contracts_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      leads: {
+        Row: {
+          assigned_user_id: string | null
+          company: string | null
+          created_at: string
+          email: string | null
+          estimated_value: number
+          id: string
+          name: string
+          organization_id: string
+          phone: string | null
+          segment: string | null
+          source: string | null
+          status: string
+          utm_campaign: string | null
+        }
+        Insert: {
+          assigned_user_id?: string | null
+          company?: string | null
+          created_at?: string
+          email?: string | null
+          estimated_value?: number
+          id?: string
+          name: string
+          organization_id: string
+          phone?: string | null
+          segment?: string | null
+          source?: string | null
+          status?: string
+          utm_campaign?: string | null
+        }
+        Update: {
+          assigned_user_id?: string | null
+          company?: string | null
+          created_at?: string
+          email?: string | null
+          estimated_value?: number
+          id?: string
+          name?: string
+          organization_id?: string
+          phone?: string | null
+          segment?: string | null
+          source?: string | null
+          status?: string
+          utm_campaign?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "leads_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      legacy_users: {
+        Row: {
+          client_id: string | null
+          email: string
+          full_name: string | null
+          legacy_id: string
+          linked_user_id: string | null
+          organization_id: string | null
+          role: Database["public"]["Enums"]["app_role"]
+        }
+        Insert: {
+          client_id?: string | null
+          email: string
+          full_name?: string | null
+          legacy_id: string
+          linked_user_id?: string | null
+          organization_id?: string | null
+          role: Database["public"]["Enums"]["app_role"]
+        }
+        Update: {
+          client_id?: string | null
+          email?: string
+          full_name?: string | null
+          legacy_id?: string
+          linked_user_id?: string | null
+          organization_id?: string | null
+          role?: Database["public"]["Enums"]["app_role"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "legacy_users_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      opportunities: {
+        Row: {
+          client_id: string | null
+          created_at: string
+          expected_close: string | null
+          history: Json
+          id: string
+          lead_id: string | null
+          name: string
+          organization_id: string
+          probability: number
+          responsible: string | null
+          stage: string
+          value: number
+        }
+        Insert: {
+          client_id?: string | null
+          created_at?: string
+          expected_close?: string | null
+          history?: Json
+          id?: string
+          lead_id?: string | null
+          name: string
+          organization_id: string
+          probability?: number
+          responsible?: string | null
+          stage?: string
+          value?: number
+        }
+        Update: {
+          client_id?: string | null
+          created_at?: string
+          expected_close?: string | null
+          history?: Json
+          id?: string
+          lead_id?: string | null
+          name?: string
+          organization_id?: string
+          probability?: number
+          responsible?: string | null
+          stage?: string
+          value?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "opportunities_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "opportunities_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "opportunities_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      organization_members: {
+        Row: {
+          client_id: string | null
+          created_at: string
+          id: string
+          organization_id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          client_id?: string | null
+          created_at?: string
+          id?: string
+          organization_id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          client_id?: string | null
+          created_at?: string
+          id?: string
+          organization_id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "om_client_fk"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "organization_members_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      organizations: {
+        Row: {
+          created_at: string
+          document: string | null
+          id: string
+          legal_name: string | null
+          name: string
+          slug: string | null
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          document?: string | null
+          id?: string
+          legal_name?: string | null
+          name: string
+          slug?: string | null
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          document?: string | null
+          id?: string
+          legal_name?: string | null
+          name?: string
+          slug?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
+      payables: {
+        Row: {
+          amount: number
+          category: string | null
+          created_at: string
+          description: string | null
+          due_date: string | null
+          id: string
+          organization_id: string
+          paid_at: string | null
+          status: string
+          supplier: string
+        }
+        Insert: {
+          amount?: number
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          organization_id: string
+          paid_at?: string | null
+          status?: string
+          supplier: string
+        }
+        Update: {
+          amount?: number
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          organization_id?: string
+          paid_at?: string | null
+          status?: string
+          supplier?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payables_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+          legacy_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id: string
+          legacy_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          legacy_id?: string | null
+        }
+        Relationships: []
+      }
+      proposals: {
+        Row: {
+          accepted_at: string | null
+          accepted_by: string | null
+          client_id: string | null
+          created_at: string
+          id: string
+          number: string | null
+          organization_id: string
+          plan_code: string | null
+          recurring_value: number
+          responsible: string | null
+          setup_value: number
+          status: string
+          title: string
+          total_value: number
+          valid_until: string | null
+        }
+        Insert: {
+          accepted_at?: string | null
+          accepted_by?: string | null
+          client_id?: string | null
+          created_at?: string
+          id?: string
+          number?: string | null
+          organization_id: string
+          plan_code?: string | null
+          recurring_value?: number
+          responsible?: string | null
+          setup_value?: number
+          status?: string
+          title: string
+          total_value?: number
+          valid_until?: string | null
+        }
+        Update: {
+          accepted_at?: string | null
+          accepted_by?: string | null
+          client_id?: string | null
+          created_at?: string
+          id?: string
+          number?: string | null
+          organization_id?: string
+          plan_code?: string | null
+          recurring_value?: number
+          responsible?: string | null
+          setup_value?: number
+          status?: string
+          title?: string
+          total_value?: number
+          valid_until?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "proposals_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "proposals_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      receivables: {
+        Row: {
+          amount: number
+          client_id: string | null
+          contract_id: string | null
+          created_at: string
+          description: string
+          due_date: string | null
+          id: string
+          media_budget: number | null
+          organization_id: string
+          paid_amount: number
+          paid_at: string | null
+          payment_method: string | null
+          payment_ref: string | null
+          status: string
+        }
+        Insert: {
+          amount?: number
+          client_id?: string | null
+          contract_id?: string | null
+          created_at?: string
+          description: string
+          due_date?: string | null
+          id?: string
+          media_budget?: number | null
+          organization_id: string
+          paid_amount?: number
+          paid_at?: string | null
+          payment_method?: string | null
+          payment_ref?: string | null
+          status?: string
+        }
+        Update: {
+          amount?: number
+          client_id?: string | null
+          contract_id?: string | null
+          created_at?: string
+          description?: string
+          due_date?: string | null
+          id?: string
+          media_budget?: number | null
+          organization_id?: string
+          paid_amount?: number
+          paid_at?: string | null
+          payment_method?: string | null
+          payment_ref?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "receivables_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "receivables_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "contracts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "receivables_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      add_member_by_email: {
+        Args: {
+          _client?: string
+          _email: string
+          _org: string
+          _role: Database["public"]["Enums"]["app_role"]
+        }
+        Returns: string
+      }
+      cancel_invite: {
+        Args: { _email: string; _org: string }
+        Returns: undefined
+      }
+      client_of: { Args: { _org: string; _uid: string }; Returns: string }
+      create_organization: { Args: { _name: string }; Returns: string }
+      has_org_role: {
+        Args: {
+          _org: string
+          _roles: Database["public"]["Enums"]["app_role"][]
+          _uid: string
+        }
+        Returns: boolean
+      }
+      is_org_member: { Args: { _org: string; _uid: string }; Returns: boolean }
+      is_org_staff: { Args: { _org: string; _uid: string }; Returns: boolean }
+      is_super_admin: { Args: { _uid: string }; Returns: boolean }
+      link_legacy_user: {
+        Args: { _email: string; _uid: string }
+        Returns: undefined
+      }
+      list_org_members: {
+        Args: { _org: string }
+        Returns: {
+          client_id: string
+          email: string
+          full_name: string
+          pending: boolean
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }[]
+      }
+      org_role: {
+        Args: { _org: string; _uid: string }
+        Returns: Database["public"]["Enums"]["app_role"]
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role:
+        | "Super Admin"
+        | "Administrador"
+        | "Comercial"
+        | "Financeiro"
+        | "Gestor de Tráfego"
+        | "Operação"
+        | "Cliente"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +938,16 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: [
+        "Super Admin",
+        "Administrador",
+        "Comercial",
+        "Financeiro",
+        "Gestor de Tráfego",
+        "Operação",
+        "Cliente",
+      ],
+    },
   },
 } as const
