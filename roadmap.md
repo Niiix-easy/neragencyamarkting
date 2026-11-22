@@ -1,4 +1,8 @@
 # Roadmap — migração NER AGENCY OS
+- [ ] Substituir projetos TESTE por reais e definir três metas por unidade — aguardando dados do usuário; preservar registros até recebê-los
+- [ ] Alertas automáticos de metas e P&L para clientes — aguardando configuração de domínio próprio e definição dos eventos/destinatários permitidos
+- [x] Receita por mês: gráfico comparativo, filtros de ano/unidade e histórico; atualização a cada 15 segundos. Novembro conferido no navegador: Matriz 24.100 / Filial SP 8.000 / total 32.100
+- [x] Painel do gestor: unidades administradas, metas mensais, P&L acumulado e saldos dos projetos; computador/celular conferidos e 28 testes passando
 - [x] Pedido de lançamentos reais alterado pelo usuário para testes: reutilizados os testes existentes da Matriz, sem duplicação (Lumina 6.000 / recebido 3.000; TechFlow 3.600 / recebido 3.600; Aurora 2.400 / pago 1.200); P&L/CSV/PDF já conferidos
 - [x] Pedido de projetos reais alterado para testes: reutilizados os dois projetos TESTE existentes, sem duplicação; saldos confirmados (Matriz 10.200; Filial SP 4.200)
 - [x] Resposta “1000” aplicada como meta de receita de novembro/2026 nas duas unidades; leads/tarefas preservados. Navegador conferido: novembro 100% em ambas; outubro Matriz 32% / Filial SP 30%. Projetos TESTE no P&L: saldos 10.200 / 4.200, sem duplicação

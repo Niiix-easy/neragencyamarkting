@@ -1,0 +1,27 @@
+import type { Row } from "./db";
+import { financeSummary } from "./finance";
+import { monthKpis, projectBalance } from "./ops";
+
+export type UnitData = {
+  payments: Row<"payments">[]; receivables: Row<"receivables">[]; payables: Row<"payables">[];
+  commissions: Row<"commissions">[]; goals: Row<"goals">[]; leads: Row<"leads">[];
+  tasks: Row<"tasks">[]; projects: Row<"projects">[]; time_entries: Row<"time_entries">[];
+};
+export const emptyUnitData: UnitData = { payments: [], receivables: [], payables: [], commissions: [], goals: [], leads: [], tasks: [], projects: [], time_entries: [] };
+export function monthlyRevenue(year: string, units: { id: string; name: string }[], payments: Pick<Row<"payments">, "organization_id" | "paid_at" | "amount">[]) {
+  return Array.from({ length: 12 }, (_, i) => {
+    const month = `${year}-${String(i + 1).padStart(2, "0")}`;
+    const values = Object.fromEntries(units.map(u => [u.id, payments.filter(p => p.organization_id === u.id && p.paid_at.slice(0, 7) === month).reduce((s, p) => s + Number(p.amount), 0)]));
+    return { month, label: new Date(`${month}-01T12:00:00Z`).toLocaleDateString("pt-BR", { month: "short", timeZone: "UTC" }), values, total: Object.values(values).reduce((a,b) => a+b, 0) };
+  });
+}
+export function unitReport(id: string, month: string, data: UnitData) {
+  const scoped = <T extends { organization_id: string }>(rows: T[]) => rows.filter(r => r.organization_id === id);
+  const tasks = scoped(data.tasks);
+  return {
+    kpis: monthKpis(month, scoped(data.payments), scoped(data.leads), tasks),
+    goal: scoped(data.goals).find(g => g.month === month),
+    finance: financeSummary(scoped(data.receivables), scoped(data.payables), scoped(data.commissions)),
+    projects: scoped(data.projects).filter(p => !["Concluído", "Cancelado"].includes(p.status)).map(p => ({ ...p, ...projectBalance(p, tasks, scoped(data.time_entries)) })),
+  };
+}

@@ -25,6 +25,7 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as AuthenticatedEntregaveisRouteImport } from './routes/_authenticated/entregaveis'
 import { Route as AuthenticatedEquipeRouteImport } from './routes/_authenticated/equipe'
 import { Route as AuthenticatedFinanceiroRouteImport } from './routes/_authenticated/financeiro'
+import { Route as AuthenticatedGestorRouteImport } from './routes/_authenticated/gestor'
 import { Route as AuthenticatedHorasRouteImport } from './routes/_authenticated/horas'
 import { Route as AuthenticatedMetasRouteImport } from './routes/_authenticated/metas'
 import { Route as AuthenticatedMinhaAreaRouteImport } from './routes/_authenticated/minha-area'
@@ -36,6 +37,7 @@ import { Route as AuthenticatedProjetosRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedPropostasRouteImport } from './routes/_authenticated/propostas'
 import { Route as AuthenticatedQualidadeRouteImport } from './routes/_authenticated/qualidade'
 import { Route as AuthenticatedQualificacaoRouteImport } from './routes/_authenticated/qualificacao'
+import { Route as AuthenticatedReceitaRouteImport } from './routes/_authenticated/receita'
 import { Route as AuthenticatedRiscosRouteImport } from './routes/_authenticated/riscos'
 import { Route as AuthenticatedTarefasRouteImport } from './routes/_authenticated/tarefas'
 
@@ -121,6 +123,11 @@ const AuthenticatedFinanceiroRoute = AuthenticatedFinanceiroRouteImport.update({
   path: '/financeiro',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedGestorRoute = AuthenticatedGestorRouteImport.update({
+  id: '/gestor',
+  path: '/gestor',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedHorasRoute = AuthenticatedHorasRouteImport.update({
   id: '/horas',
   path: '/horas',
@@ -178,6 +185,11 @@ const AuthenticatedQualificacaoRoute =
     path: '/qualificacao',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedReceitaRoute = AuthenticatedReceitaRouteImport.update({
+  id: '/receita',
+  path: '/receita',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedRiscosRoute = AuthenticatedRiscosRouteImport.update({
   id: '/riscos',
   path: '/riscos',
@@ -205,6 +217,7 @@ export interface FileRoutesByFullPath {
   '/entregaveis': typeof AuthenticatedEntregaveisRoute
   '/equipe': typeof AuthenticatedEquipeRoute
   '/financeiro': typeof AuthenticatedFinanceiroRoute
+  '/gestor': typeof AuthenticatedGestorRoute
   '/horas': typeof AuthenticatedHorasRoute
   '/metas': typeof AuthenticatedMetasRoute
   '/minha-area': typeof AuthenticatedMinhaAreaRoute
@@ -216,6 +229,7 @@ export interface FileRoutesByFullPath {
   '/propostas': typeof AuthenticatedPropostasRoute
   '/qualidade': typeof AuthenticatedQualidadeRoute
   '/qualificacao': typeof AuthenticatedQualificacaoRoute
+  '/receita': typeof AuthenticatedReceitaRoute
   '/riscos': typeof AuthenticatedRiscosRoute
   '/tarefas': typeof AuthenticatedTarefasRoute
 }
@@ -235,6 +249,7 @@ export interface FileRoutesByTo {
   '/entregaveis': typeof AuthenticatedEntregaveisRoute
   '/equipe': typeof AuthenticatedEquipeRoute
   '/financeiro': typeof AuthenticatedFinanceiroRoute
+  '/gestor': typeof AuthenticatedGestorRoute
   '/horas': typeof AuthenticatedHorasRoute
   '/metas': typeof AuthenticatedMetasRoute
   '/minha-area': typeof AuthenticatedMinhaAreaRoute
@@ -246,6 +261,7 @@ export interface FileRoutesByTo {
   '/propostas': typeof AuthenticatedPropostasRoute
   '/qualidade': typeof AuthenticatedQualidadeRoute
   '/qualificacao': typeof AuthenticatedQualificacaoRoute
+  '/receita': typeof AuthenticatedReceitaRoute
   '/riscos': typeof AuthenticatedRiscosRoute
   '/tarefas': typeof AuthenticatedTarefasRoute
 }
@@ -267,6 +283,7 @@ export interface FileRoutesById {
   '/_authenticated/entregaveis': typeof AuthenticatedEntregaveisRoute
   '/_authenticated/equipe': typeof AuthenticatedEquipeRoute
   '/_authenticated/financeiro': typeof AuthenticatedFinanceiroRoute
+  '/_authenticated/gestor': typeof AuthenticatedGestorRoute
   '/_authenticated/horas': typeof AuthenticatedHorasRoute
   '/_authenticated/metas': typeof AuthenticatedMetasRoute
   '/_authenticated/minha-area': typeof AuthenticatedMinhaAreaRoute
@@ -278,6 +295,7 @@ export interface FileRoutesById {
   '/_authenticated/propostas': typeof AuthenticatedPropostasRoute
   '/_authenticated/qualidade': typeof AuthenticatedQualidadeRoute
   '/_authenticated/qualificacao': typeof AuthenticatedQualificacaoRoute
+  '/_authenticated/receita': typeof AuthenticatedReceitaRoute
   '/_authenticated/riscos': typeof AuthenticatedRiscosRoute
   '/_authenticated/tarefas': typeof AuthenticatedTarefasRoute
 }
@@ -299,6 +317,7 @@ export interface FileRouteTypes {
     | '/entregaveis'
     | '/equipe'
     | '/financeiro'
+    | '/gestor'
     | '/horas'
     | '/metas'
     | '/minha-area'
@@ -310,6 +329,7 @@ export interface FileRouteTypes {
     | '/propostas'
     | '/qualidade'
     | '/qualificacao'
+    | '/receita'
     | '/riscos'
     | '/tarefas'
   fileRoutesByTo: FileRoutesByTo
@@ -329,6 +349,7 @@ export interface FileRouteTypes {
     | '/entregaveis'
     | '/equipe'
     | '/financeiro'
+    | '/gestor'
     | '/horas'
     | '/metas'
     | '/minha-area'
@@ -340,6 +361,7 @@ export interface FileRouteTypes {
     | '/propostas'
     | '/qualidade'
     | '/qualificacao'
+    | '/receita'
     | '/riscos'
     | '/tarefas'
   id:
@@ -360,6 +382,7 @@ export interface FileRouteTypes {
     | '/_authenticated/entregaveis'
     | '/_authenticated/equipe'
     | '/_authenticated/financeiro'
+    | '/_authenticated/gestor'
     | '/_authenticated/horas'
     | '/_authenticated/metas'
     | '/_authenticated/minha-area'
@@ -371,6 +394,7 @@ export interface FileRouteTypes {
     | '/_authenticated/propostas'
     | '/_authenticated/qualidade'
     | '/_authenticated/qualificacao'
+    | '/_authenticated/receita'
     | '/_authenticated/riscos'
     | '/_authenticated/tarefas'
   fileRoutesById: FileRoutesById
@@ -496,6 +520,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedFinanceiroRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/gestor': {
+      id: '/_authenticated/gestor'
+      path: '/gestor'
+      fullPath: '/gestor'
+      preLoaderRoute: typeof AuthenticatedGestorRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/horas': {
       id: '/_authenticated/horas'
       path: '/horas'
@@ -573,6 +604,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedQualificacaoRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/receita': {
+      id: '/_authenticated/receita'
+      path: '/receita'
+      fullPath: '/receita'
+      preLoaderRoute: typeof AuthenticatedReceitaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/riscos': {
       id: '/_authenticated/riscos'
       path: '/riscos'
@@ -603,6 +641,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedEntregaveisRoute: typeof AuthenticatedEntregaveisRoute
   AuthenticatedEquipeRoute: typeof AuthenticatedEquipeRoute
   AuthenticatedFinanceiroRoute: typeof AuthenticatedFinanceiroRoute
+  AuthenticatedGestorRoute: typeof AuthenticatedGestorRoute
   AuthenticatedHorasRoute: typeof AuthenticatedHorasRoute
   AuthenticatedMetasRoute: typeof AuthenticatedMetasRoute
   AuthenticatedMinhaAreaRoute: typeof AuthenticatedMinhaAreaRoute
@@ -614,6 +653,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedPropostasRoute: typeof AuthenticatedPropostasRoute
   AuthenticatedQualidadeRoute: typeof AuthenticatedQualidadeRoute
   AuthenticatedQualificacaoRoute: typeof AuthenticatedQualificacaoRoute
+  AuthenticatedReceitaRoute: typeof AuthenticatedReceitaRoute
   AuthenticatedRiscosRoute: typeof AuthenticatedRiscosRoute
   AuthenticatedTarefasRoute: typeof AuthenticatedTarefasRoute
 }
@@ -631,6 +671,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedEntregaveisRoute: AuthenticatedEntregaveisRoute,
   AuthenticatedEquipeRoute: AuthenticatedEquipeRoute,
   AuthenticatedFinanceiroRoute: AuthenticatedFinanceiroRoute,
+  AuthenticatedGestorRoute: AuthenticatedGestorRoute,
   AuthenticatedHorasRoute: AuthenticatedHorasRoute,
   AuthenticatedMetasRoute: AuthenticatedMetasRoute,
   AuthenticatedMinhaAreaRoute: AuthenticatedMinhaAreaRoute,
@@ -642,6 +683,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedPropostasRoute: AuthenticatedPropostasRoute,
   AuthenticatedQualidadeRoute: AuthenticatedQualidadeRoute,
   AuthenticatedQualificacaoRoute: AuthenticatedQualificacaoRoute,
+  AuthenticatedReceitaRoute: AuthenticatedReceitaRoute,
   AuthenticatedRiscosRoute: AuthenticatedRiscosRoute,
   AuthenticatedTarefasRoute: AuthenticatedTarefasRoute,
 }
