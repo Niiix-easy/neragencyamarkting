@@ -35,3 +35,5 @@ use the editor.
 - Old-system users and pending invites live in `legacy_users`; a trigger links them on email confirmation. Why: identities migrate without copying passwords.
 - Simple CRUD pages use `src/components/ner/ResourcePage.tsx` with column/field configs; reads go straight from the browser client under RLS. Why: one consistent list/form pattern.
 - Business rules (funil, P&L) live in `src/lib/pipeline.ts` and `src/lib/finance.ts`, covered by `src/test/ner-rules.test.ts`.
+- AI calls go through `@lovable.dev/ai-gateway` inside `requireSupabaseAuth` server functions (`src/lib/*.functions.ts`), reading data with `context.supabase` so RLS applies. Why: prompts and keys stay server-side and tenants stay isolated.
+- Financial exports (CSV/PDF) are built in the browser from RLS-scoped reads (`src/lib/finance-export.ts`, jspdf loaded lazily). Why: no server storage of reports, and users only export what they can see.

@@ -36,3 +36,19 @@ describe("perfis", () => {
     expect(roleCan("Cliente", false, "crm")).toBe(false);
   });
 });
+
+import { buildCsv, inPeriod } from "@/lib/finance-export";
+describe("exportação financeira", () => {
+  it("period filter is inclusive and drops undated entries", () => {
+    expect(inPeriod("2026-11-30", "2026-11-01", "2026-11-30")).toBe(true);
+    expect(inPeriod("2026-12-01", "2026-11-01", "2026-11-30")).toBe(false);
+    expect(inPeriod(null, "2026-11-01", "2026-11-30")).toBe(false);
+  });
+  it("CSV uses ; and comma decimals with org name", () => {
+    const csv = buildCsv({ orgNames: { "org-1": "NER Matriz" }, from: "2026-11-01", to: "2026-11-30",
+      receivables: [{ organization_id: "org-1", description: "Honorários", client_name: "TechFlow", due_date: "2026-11-10", amount: 12500, paid_amount: 12500, status: "Pago" }],
+      payables: [], commissions: [] });
+    expect(csv).toContain("NER Matriz;Honorários;TechFlow;2026-11-10;12500,00;12500,00;Pago");
+    expect(csv).toContain("Resultado realizado;12500,00");
+  });
+});

@@ -7,6 +7,7 @@ import { useOrgTable } from "@/lib/db";
 import { useClientOptions } from "@/lib/options";
 import { financeSummary } from "@/lib/finance";
 import { brl, dateBR } from "@/lib/format";
+import { FinanceExport } from "@/components/ner/FinanceExport";
 
 export const Route = createFileRoute("/_authenticated/financeiro")({
   head: () => ({ meta: [{ title: "Financeiro & P&L — NER AGENCY OS" }, { name: "description", content: "Recebíveis, pagáveis, comissões e resultado." }] }),
@@ -24,7 +25,7 @@ function Page() {
 
   return (
     <div>
-      <PageHeader title="Financeiro & P&L" subtitle="Resultado da operação com base nos lançamentos." />
+      <PageHeader title="Financeiro & P&L" subtitle="Resultado da operação com base nos lançamentos." actions={<FinanceExport />} />
       <div className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Recebido" value={brl(s.received)} tone="success" />
         <StatCard label="A receber" value={brl(s.toReceive)} hint={s.overdue ? `${brl(s.overdue)} em atraso` : "Nada em atraso"} tone={s.overdue ? "warning" : "primary"} />

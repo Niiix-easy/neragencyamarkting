@@ -288,8 +288,56 @@ export type Database = {
           },
         ]
       }
+      lead_notes: {
+        Row: {
+          author_id: string
+          author_name: string | null
+          body: string
+          created_at: string
+          id: string
+          lead_id: string
+          organization_id: string
+        }
+        Insert: {
+          author_id?: string
+          author_name?: string | null
+          body: string
+          created_at?: string
+          id?: string
+          lead_id: string
+          organization_id: string
+        }
+        Update: {
+          author_id?: string
+          author_name?: string | null
+          body?: string
+          created_at?: string
+          id?: string
+          lead_id?: string
+          organization_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_notes_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lead_notes_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       leads: {
         Row: {
+          ai_assessed_at: string | null
+          ai_assessment: Json | null
+          ai_score: number | null
           assigned_user_id: string | null
           company: string | null
           created_at: string
@@ -305,6 +353,9 @@ export type Database = {
           utm_campaign: string | null
         }
         Insert: {
+          ai_assessed_at?: string | null
+          ai_assessment?: Json | null
+          ai_score?: number | null
           assigned_user_id?: string | null
           company?: string | null
           created_at?: string
@@ -320,6 +371,9 @@ export type Database = {
           utm_campaign?: string | null
         }
         Update: {
+          ai_assessed_at?: string | null
+          ai_assessment?: Json | null
+          ai_score?: number | null
           assigned_user_id?: string | null
           company?: string | null
           created_at?: string
