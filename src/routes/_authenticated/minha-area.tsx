@@ -14,7 +14,7 @@ import { brl, dateBR } from "@/lib/format";
 import { displayChargeStatus } from "@/lib/ops";
 
 export const Route = createFileRoute("/_authenticated/minha-area")({
-  head: () => ({ meta: [{ title: "Minha área — NER AGENCY OS" }, { name: "description", content: "Portal do cliente: contratos, cobranças, projetos e chamados." }] }),
+  head: () => ({ meta: [{ title: "Minha área — NER AGENCY OS" }, { name: "description", content: "Portal do cliente: contratos, cobranças, projetos e chamados." }, { property: "og:title", content: "Minha área — NER AGENCY OS" }, { property: "og:description", content: "Portal do cliente: contratos, cobranças, projetos e chamados." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

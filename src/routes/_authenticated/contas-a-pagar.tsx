@@ -17,7 +17,7 @@ import { brl, dateBR } from "@/lib/format";
 import { displayChargeStatus } from "@/lib/ops";
 
 export const Route = createFileRoute("/_authenticated/contas-a-pagar")({
-  head: () => ({ meta: [{ title: "Contas a pagar — NER AGENCY OS" }, { name: "description", content: "Contas a pagar com vencimento, status e pagamentos, ligadas ao P&L." }] }),
+  head: () => ({ meta: [{ title: "Contas a pagar — NER AGENCY OS" }, { name: "description", content: "Contas a pagar com vencimento, status e pagamentos, ligadas ao P&L." }, { property: "og:title", content: "Contas a pagar — NER AGENCY OS" }, { property: "og:description", content: "Contas a pagar com vencimento, status e pagamentos, ligadas ao P&L." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

@@ -7,7 +7,7 @@ import { useLeadOptions, useProjectOptions } from "@/lib/options";
 import { brl, dateBR } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/entregaveis")({
-  head: () => ({ meta: [{ title: "Entregáveis — NER AGENCY OS" }, { name: "description", content: "Peças e materiais entregues por projeto, com prazo e status." }] }),
+  head: () => ({ meta: [{ title: "Entregáveis — NER AGENCY OS" }, { name: "description", content: "Peças e materiais entregues por projeto, com prazo e status." }, { property: "og:title", content: "Entregáveis — NER AGENCY OS" }, { property: "og:description", content: "Peças e materiais entregues por projeto, com prazo e status." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

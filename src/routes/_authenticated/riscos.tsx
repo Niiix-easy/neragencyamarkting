@@ -8,7 +8,7 @@ import { brl, dateBR } from "@/lib/format";
 import { displayChargeStatus, isColdLead, isLate } from "@/lib/ops";
 
 export const Route = createFileRoute("/_authenticated/riscos")({
-  head: () => ({ meta: [{ title: "Riscos & Oportunidades — NER AGENCY OS" }, { name: "description", content: "Leads frios, tarefas atrasadas e cobranças vencidas em um só lugar." }] }),
+  head: () => ({ meta: [{ title: "Riscos & Oportunidades — NER AGENCY OS" }, { name: "description", content: "Leads frios, tarefas atrasadas e cobranças vencidas em um só lugar." }, { property: "og:title", content: "Riscos & Oportunidades — NER AGENCY OS" }, { property: "og:description", content: "Leads frios, tarefas atrasadas e cobranças vencidas em um só lugar." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

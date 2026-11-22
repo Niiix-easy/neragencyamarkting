@@ -9,7 +9,7 @@ import { useOrg } from "@/lib/org";
 import { brl } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/qualificacao")({
-  head: () => ({ meta: [{ title: "Qualificação & Planos — NER AGENCY OS" }, { name: "description", content: "Gerente revisa a qualificação dos leads e aprova o plano de ação." }] }),
+  head: () => ({ meta: [{ title: "Qualificação & Planos — NER AGENCY OS" }, { name: "description", content: "Gerente revisa a qualificação dos leads e aprova o plano de ação." }, { property: "og:title", content: "Qualificação & Planos — NER AGENCY OS" }, { property: "og:description", content: "Gerente revisa a qualificação dos leads e aprova o plano de ação." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

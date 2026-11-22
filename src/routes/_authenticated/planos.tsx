@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/ner/PageHeader";
 import { brl } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/planos")({
-  head: () => ({ meta: [{ title: "Planos Digital Studio — NER AGENCY OS" }, { name: "description", content: "Catálogo de planos comerciais." }] }),
+  head: () => ({ meta: [{ title: "Planos Digital Studio — NER AGENCY OS" }, { name: "description", content: "Catálogo de planos comerciais." }, { property: "og:title", content: "Planos Digital Studio — NER AGENCY OS" }, { property: "og:description", content: "Catálogo de planos comerciais." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

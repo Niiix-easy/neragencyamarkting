@@ -12,7 +12,7 @@ import { useLiveTables } from "@/lib/live";
 import { ProjectBalances } from "@/components/ner/ProjectBalances";
 
 export const Route = createFileRoute("/_authenticated/financeiro")({
-  head: () => ({ meta: [{ title: "Financeiro & P&L — NER AGENCY OS" }, { name: "description", content: "Recebíveis, pagáveis, comissões e resultado." }] }),
+  head: () => ({ meta: [{ title: "Financeiro & P&L — NER AGENCY OS" }, { name: "description", content: "Recebíveis, pagáveis, comissões e resultado." }, { property: "og:title", content: "Financeiro & P&L — NER AGENCY OS" }, { property: "og:description", content: "Recebíveis, pagáveis, comissões e resultado." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

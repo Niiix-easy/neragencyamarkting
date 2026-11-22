@@ -6,7 +6,7 @@ import { useOrg } from "@/lib/org";
 import { useClientOptions, useLeadOptions } from "@/lib/options";
 
 export const Route = createFileRoute("/_authenticated/chamados")({
-  head: () => ({ meta: [{ title: "Chamados — NER AGENCY OS" }, { name: "description", content: "Chamados de leads e clientes com status e prazo de atendimento." }] }),
+  head: () => ({ meta: [{ title: "Chamados — NER AGENCY OS" }, { name: "description", content: "Chamados de leads e clientes com status e prazo de atendimento." }, { property: "og:title", content: "Chamados — NER AGENCY OS" }, { property: "og:description", content: "Chamados de leads e clientes com status e prazo de atendimento." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

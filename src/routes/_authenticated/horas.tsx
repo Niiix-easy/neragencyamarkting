@@ -7,7 +7,7 @@ import { useLeadOptions, useProjectOptions } from "@/lib/options";
 import { brl, dateBR } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/horas")({
-  head: () => ({ meta: [{ title: "Horas — NER AGENCY OS" }, { name: "description", content: "Horas trabalhadas por projeto e lead, com custo." }] }),
+  head: () => ({ meta: [{ title: "Horas — NER AGENCY OS" }, { name: "description", content: "Horas trabalhadas por projeto e lead, com custo." }, { property: "og:title", content: "Horas — NER AGENCY OS" }, { property: "og:description", content: "Horas trabalhadas por projeto e lead, com custo." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

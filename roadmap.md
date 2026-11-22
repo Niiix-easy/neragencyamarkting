@@ -1,4 +1,7 @@
 # Roadmap — migração NER AGENCY OS
+- [x] Criar lançamentos de teste da Matriz, conforme resposta do usuário, e conferir P&L/CSV/PDF: recebido 33.600, a receber 32.700, a pagar 9.650, resultado 29.510 (não são valores reais)
+- [ ] Substituir projetos de exemplo das duas unidades e conferir saldos — aguardando projetos, orçamentos e custos reais do usuário
+- [x] Conferir metas por unidade e mês dentro do app (Matriz out 32%/nov 44%, Filial out 30%/nov 40%); atualização automática do portal e acesso como Cliente conferidos
 - [x] Fase 1 — Fundação: login, organizações, perfis, clientes, CRM, pipeline, planos, propostas, contratos, financeiro, equipe, auditoria, dados importados
 - [x] Notas de lead + avaliação por IA; exportação financeira CSV/PDF com filtros
 - [x] Fase 2 (núcleo) — projetos, tarefas e chamados com status/prazo por lead; painel de qualificação com aprovação do gerente; cobranças & pagamentos; clientes internos com login no portal

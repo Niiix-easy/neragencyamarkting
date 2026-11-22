@@ -8,7 +8,7 @@ import { STAGES } from "@/lib/pipeline";
 import { brl, dateBR } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{ title: "Dashboard Executivo — NER AGENCY OS" }, { name: "description", content: "Visão executiva da agência." }] }),
+  head: () => ({ meta: [{ title: "Dashboard Executivo — NER AGENCY OS" }, { name: "description", content: "Visão executiva da agência." }, { property: "og:title", content: "Dashboard Executivo — NER AGENCY OS" }, { property: "og:description", content: "Visão executiva da agência." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

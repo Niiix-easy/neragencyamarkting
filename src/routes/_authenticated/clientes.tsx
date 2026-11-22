@@ -5,7 +5,7 @@ import { brl } from "@/lib/format";
 import { useOrg } from "@/lib/org";
 
 export const Route = createFileRoute("/_authenticated/clientes")({
-  head: () => ({ meta: [{ title: "Clientes — NER AGENCY OS" }, { name: "description", content: "Gestão de clientes da agência." }] }),
+  head: () => ({ meta: [{ title: "Clientes — NER AGENCY OS" }, { name: "description", content: "Gestão de clientes da agência." }, { property: "og:title", content: "Clientes — NER AGENCY OS" }, { property: "og:description", content: "Gestão de clientes da agência." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

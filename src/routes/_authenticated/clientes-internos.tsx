@@ -13,7 +13,7 @@ import { useOrgTable, type Row } from "@/lib/db";
 import { useOrg } from "@/lib/org";
 
 export const Route = createFileRoute("/_authenticated/clientes-internos")({
-  head: () => ({ meta: [{ title: "Clientes internos & acesso — NER AGENCY OS" }, { name: "description", content: "Contatos dos clientes da organização e liberação de login próprio no portal." }] }),
+  head: () => ({ meta: [{ title: "Clientes internos & acesso — NER AGENCY OS" }, { name: "description", content: "Contatos dos clientes da organização e liberação de login próprio no portal." }, { property: "og:title", content: "Clientes internos & acesso — NER AGENCY OS" }, { property: "og:description", content: "Contatos dos clientes da organização e liberação de login próprio no portal." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

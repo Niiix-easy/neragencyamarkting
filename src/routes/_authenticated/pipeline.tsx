@@ -13,7 +13,7 @@ import { brl } from "@/lib/format";
 import { STAGES, moveStage } from "@/lib/pipeline";
 
 export const Route = createFileRoute("/_authenticated/pipeline")({
-  head: () => ({ meta: [{ title: "Pipeline Comercial — NER AGENCY OS" }, { name: "description", content: "Funil de oportunidades." }] }),
+  head: () => ({ meta: [{ title: "Pipeline Comercial — NER AGENCY OS" }, { name: "description", content: "Funil de oportunidades." }, { property: "og:title", content: "Pipeline Comercial — NER AGENCY OS" }, { property: "og:description", content: "Funil de oportunidades." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

@@ -104,7 +104,7 @@ describe("leads frios", () => {
   it("converted lead is never cold", () => expect(isColdLead({ ...base, status: "Convertido", ai_score: 10 }, "2026-11-22")).toBe(false));
 });
 
-import { monthKpis } from "@/lib/ops";
+import { monthKpis, pct } from "@/lib/ops";
 
 describe("contas a pagar parciais", () => {
   it("partial payable counts paid part as Pago and the rest as A pagar", () => {
@@ -115,6 +115,16 @@ describe("contas a pagar parciais", () => {
 });
 
 describe("metas", () => {
+  it("changing the month changes revenue progress against that month's target", () => {
+    const payments = [{ amount: 9500, paid_at: "2026-10-14" }, { amount: 17500, paid_at: "2026-11-19" }];
+    expect(pct(monthKpis("2026-10", payments, [], []).revenue, 30000)).toBe(32);
+    expect(pct(monthKpis("2026-11", payments, [], []).revenue, 40000)).toBe(44);
+  });
+  it("completed task KPI counts only completion dates in the selected month", () => {
+    const tasks = [{ completed_at: "2026-10-31T12:00:00Z" }, { completed_at: "2026-11-22T12:00:00Z" }, { completed_at: "2026-11-23T12:00:00Z" }, { completed_at: null }];
+    expect(monthKpis("2026-10", [], [], tasks).tasksDone).toBe(1);
+    expect(monthKpis("2026-11", [], [], tasks).tasksDone).toBe(2);
+  });
   it("revenue counts only payments received in the month", () => {
     const k = monthKpis("2026-11", [{ amount: 500, paid_at: "2026-11-03" }, { amount: 900, paid_at: "2026-10-30" }], [], []);
     expect(k.revenue).toBe(500);

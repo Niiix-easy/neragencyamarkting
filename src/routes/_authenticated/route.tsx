@@ -39,7 +39,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { to: "/financeiro", label: "Financeiro & P&L", icon: DollarSign, area: "finance" },
       { to: "/pagamentos", label: "Cobranças & Pagamentos", icon: CreditCard, area: "finance" },
       { to: "/contas-a-pagar", label: "Contas a pagar", icon: Receipt, area: "finance" },
-      { to: "/metas", label: "Metas & KPIs", icon: Gauge, area: "ops" },
+      { to: "/metas", label: "Metas por unidade", icon: Gauge, area: "ops" },
     ],
   },
   {

@@ -12,7 +12,7 @@ import { useOrg, type AppRole } from "@/lib/org";
 import { useClientOptions } from "@/lib/options";
 
 export const Route = createFileRoute("/_authenticated/equipe")({
-  head: () => ({ meta: [{ title: "Usuários & Perfis — NER AGENCY OS" }, { name: "description", content: "Equipe e permissões." }] }),
+  head: () => ({ meta: [{ title: "Usuários & Perfis — NER AGENCY OS" }, { name: "description", content: "Equipe e permissões." }, { property: "og:title", content: "Usuários & Perfis — NER AGENCY OS" }, { property: "og:description", content: "Equipe e permissões." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

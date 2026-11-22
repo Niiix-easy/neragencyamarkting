@@ -7,7 +7,7 @@ import { useLeadOptions, useProjectOptions } from "@/lib/options";
 import { brl, dateBR } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/briefings")({
-  head: () => ({ meta: [{ title: "Briefings — NER AGENCY OS" }, { name: "description", content: "Objetivo, público e canais de cada projeto ou lead." }] }),
+  head: () => ({ meta: [{ title: "Briefings — NER AGENCY OS" }, { name: "description", content: "Objetivo, público e canais de cada projeto ou lead." }, { property: "og:title", content: "Briefings — NER AGENCY OS" }, { property: "og:description", content: "Objetivo, público e canais de cada projeto ou lead." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

@@ -6,7 +6,7 @@ import { useOrg } from "@/lib/org";
 import { useLeadOptions, useProjectOptions } from "@/lib/options";
 
 export const Route = createFileRoute("/_authenticated/tarefas")({
-  head: () => ({ meta: [{ title: "Tarefas — NER AGENCY OS" }, { name: "description", content: "Tarefas da equipe com responsável, status e prazo." }] }),
+  head: () => ({ meta: [{ title: "Tarefas — NER AGENCY OS" }, { name: "description", content: "Tarefas da equipe com responsável, status e prazo." }, { property: "og:title", content: "Tarefas — NER AGENCY OS" }, { property: "og:description", content: "Tarefas da equipe com responsável, status e prazo." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

@@ -17,7 +17,7 @@ import { brl, dateBR } from "@/lib/format";
 import { displayChargeStatus } from "@/lib/ops";
 
 export const Route = createFileRoute("/_authenticated/pagamentos")({
-  head: () => ({ meta: [{ title: "Cobranças & Pagamentos — NER AGENCY OS" }, { name: "description", content: "Cobranças com vencimento e status, e registro de pagamentos recebidos." }] }),
+  head: () => ({ meta: [{ title: "Cobranças & Pagamentos — NER AGENCY OS" }, { name: "description", content: "Cobranças com vencimento e status, e registro de pagamentos recebidos." }, { property: "og:title", content: "Cobranças & Pagamentos — NER AGENCY OS" }, { property: "og:description", content: "Cobranças com vencimento e status, e registro de pagamentos recebidos." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

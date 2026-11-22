@@ -9,7 +9,7 @@ import { brl, dateBR } from "@/lib/format";
 import { useOrg } from "@/lib/org";
 
 export const Route = createFileRoute("/_authenticated/crm")({
-  head: () => ({ meta: [{ title: "CRM & Leads — NER AGENCY OS" }, { name: "description", content: "Leads e origem de aquisição." }] }),
+  head: () => ({ meta: [{ title: "CRM & Leads — NER AGENCY OS" }, { name: "description", content: "Leads e origem de aquisição." }, { property: "og:title", content: "CRM & Leads — NER AGENCY OS" }, { property: "og:description", content: "Leads e origem de aquisição." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

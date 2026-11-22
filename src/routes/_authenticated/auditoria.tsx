@@ -5,7 +5,7 @@ import { useOrg } from "@/lib/org";
 import { useOrgTable } from "@/lib/db";
 
 export const Route = createFileRoute("/_authenticated/auditoria")({
-  head: () => ({ meta: [{ title: "Auditoria — NER AGENCY OS" }, { name: "description", content: "Registro de alterações." }] }),
+  head: () => ({ meta: [{ title: "Auditoria — NER AGENCY OS" }, { name: "description", content: "Registro de alterações." }, { property: "og:title", content: "Auditoria — NER AGENCY OS" }, { property: "og:description", content: "Registro de alterações." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 
