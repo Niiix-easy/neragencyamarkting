@@ -8,6 +8,7 @@ import { useClientOptions } from "@/lib/options";
 import { financeSummary } from "@/lib/finance";
 import { brl, dateBR } from "@/lib/format";
 import { FinanceExport } from "@/components/ner/FinanceExport";
+import { ProjectBalances } from "@/components/ner/ProjectBalances";
 
 export const Route = createFileRoute("/_authenticated/financeiro")({
   head: () => ({ meta: [{ title: "Financeiro & P&L — NER AGENCY OS" }, { name: "description", content: "Recebíveis, pagáveis, comissões e resultado." }] }),
@@ -22,6 +23,7 @@ function Page() {
   const clients = useClientOptions();
   const w = can("finance.write");
   const s = financeSummary(recs.data ?? [], pays.data ?? [], coms.data ?? []);
+  if (!can("finance")) return <p className="text-sm text-muted-foreground">Seu perfil não tem acesso ao financeiro.</p>;
 
   return (
     <div>
@@ -32,6 +34,7 @@ function Page() {
         <StatCard label="A pagar" value={brl(s.toPay)} tone="destructive" />
         <StatCard label="Resultado realizado" value={brl(s.result)} hint={`Previsto: ${brl(s.forecast)}`} tone={s.result >= 0 ? "success" : "destructive"} />
       </div>
+      <ProjectBalances />
       <Tabs defaultValue="rec">
         <TabsList>
           <TabsTrigger value="rec">Recebíveis</TabsTrigger>

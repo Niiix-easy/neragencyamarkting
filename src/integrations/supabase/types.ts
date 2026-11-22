@@ -55,6 +55,73 @@ export type Database = {
           },
         ]
       }
+      briefings: {
+        Row: {
+          audience: string | null
+          channels: string | null
+          created_at: string
+          due_date: string | null
+          id: string
+          lead_id: string | null
+          objective: string | null
+          organization_id: string
+          project_id: string | null
+          references_text: string | null
+          status: string
+          title: string
+        }
+        Insert: {
+          audience?: string | null
+          channels?: string | null
+          created_at?: string
+          due_date?: string | null
+          id?: string
+          lead_id?: string | null
+          objective?: string | null
+          organization_id: string
+          project_id?: string | null
+          references_text?: string | null
+          status?: string
+          title: string
+        }
+        Update: {
+          audience?: string | null
+          channels?: string | null
+          created_at?: string
+          due_date?: string | null
+          id?: string
+          lead_id?: string | null
+          objective?: string | null
+          organization_id?: string
+          project_id?: string | null
+          references_text?: string | null
+          status?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "briefings_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "briefings_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "briefings_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       clients: {
         Row: {
           category: string | null
@@ -290,6 +357,70 @@ export type Database = {
             columns: ["organization_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      deliverables: {
+        Row: {
+          created_at: string
+          due_date: string | null
+          id: string
+          kind: string | null
+          lead_id: string | null
+          link: string | null
+          organization_id: string
+          project_id: string | null
+          responsible: string | null
+          status: string
+          title: string
+        }
+        Insert: {
+          created_at?: string
+          due_date?: string | null
+          id?: string
+          kind?: string | null
+          lead_id?: string | null
+          link?: string | null
+          organization_id: string
+          project_id?: string | null
+          responsible?: string | null
+          status?: string
+          title: string
+        }
+        Update: {
+          created_at?: string
+          due_date?: string | null
+          id?: string
+          kind?: string | null
+          lead_id?: string | null
+          link?: string | null
+          organization_id?: string
+          project_id?: string | null
+          responsible?: string | null
+          status?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "deliverables_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "deliverables_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "deliverables_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
             referencedColumns: ["id"]
           },
         ]
@@ -714,6 +845,7 @@ export type Database = {
       }
       projects: {
         Row: {
+          budget: number
           client_id: string | null
           created_at: string
           description: string | null
@@ -728,6 +860,7 @@ export type Database = {
           status: string
         }
         Insert: {
+          budget?: number
           client_id?: string | null
           created_at?: string
           description?: string | null
@@ -742,6 +875,7 @@ export type Database = {
           status?: string
         }
         Update: {
+          budget?: number
           client_id?: string | null
           created_at?: string
           description?: string | null
@@ -844,6 +978,77 @@ export type Database = {
             columns: ["organization_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      qa_checks: {
+        Row: {
+          checked_at: string | null
+          created_at: string
+          deliverable_id: string | null
+          id: string
+          lead_id: string | null
+          notes: string | null
+          organization_id: string
+          project_id: string | null
+          result: string
+          reviewer: string | null
+          title: string
+        }
+        Insert: {
+          checked_at?: string | null
+          created_at?: string
+          deliverable_id?: string | null
+          id?: string
+          lead_id?: string | null
+          notes?: string | null
+          organization_id: string
+          project_id?: string | null
+          result?: string
+          reviewer?: string | null
+          title: string
+        }
+        Update: {
+          checked_at?: string | null
+          created_at?: string
+          deliverable_id?: string | null
+          id?: string
+          lead_id?: string | null
+          notes?: string | null
+          organization_id?: string
+          project_id?: string | null
+          result?: string
+          reviewer?: string | null
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "qa_checks_deliverable_id_fkey"
+            columns: ["deliverable_id"]
+            isOneToOne: false
+            referencedRelation: "deliverables"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "qa_checks_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "qa_checks_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "qa_checks_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
             referencedColumns: ["id"]
           },
         ]
@@ -1051,6 +1256,77 @@ export type Database = {
             columns: ["organization_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      time_entries: {
+        Row: {
+          created_at: string
+          description: string | null
+          hourly_rate: number
+          hours: number
+          id: string
+          lead_id: string | null
+          organization_id: string
+          person: string
+          project_id: string | null
+          task_id: string | null
+          work_date: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          hourly_rate?: number
+          hours: number
+          id?: string
+          lead_id?: string | null
+          organization_id: string
+          person: string
+          project_id?: string | null
+          task_id?: string | null
+          work_date?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          hourly_rate?: number
+          hours?: number
+          id?: string
+          lead_id?: string | null
+          organization_id?: string
+          person?: string
+          project_id?: string | null
+          task_id?: string | null
+          work_date?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "time_entries_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "time_entries_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "time_entries_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "time_entries_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "tasks"
             referencedColumns: ["id"]
           },
         ]

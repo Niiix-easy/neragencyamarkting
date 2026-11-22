@@ -14,21 +14,26 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAuditoriaRouteImport } from './routes/_authenticated/auditoria'
+import { Route as AuthenticatedBriefingsRouteImport } from './routes/_authenticated/briefings'
 import { Route as AuthenticatedChamadosRouteImport } from './routes/_authenticated/chamados'
 import { Route as AuthenticatedClientesRouteImport } from './routes/_authenticated/clientes'
 import { Route as AuthenticatedClientesInternosRouteImport } from './routes/_authenticated/clientes-internos'
 import { Route as AuthenticatedContratosRouteImport } from './routes/_authenticated/contratos'
 import { Route as AuthenticatedCrmRouteImport } from './routes/_authenticated/crm'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedEntregaveisRouteImport } from './routes/_authenticated/entregaveis'
 import { Route as AuthenticatedEquipeRouteImport } from './routes/_authenticated/equipe'
 import { Route as AuthenticatedFinanceiroRouteImport } from './routes/_authenticated/financeiro'
+import { Route as AuthenticatedHorasRouteImport } from './routes/_authenticated/horas'
 import { Route as AuthenticatedMinhaAreaRouteImport } from './routes/_authenticated/minha-area'
 import { Route as AuthenticatedPagamentosRouteImport } from './routes/_authenticated/pagamentos'
 import { Route as AuthenticatedPipelineRouteImport } from './routes/_authenticated/pipeline'
 import { Route as AuthenticatedPlanosRouteImport } from './routes/_authenticated/planos'
 import { Route as AuthenticatedProjetosRouteImport } from './routes/_authenticated/projetos'
 import { Route as AuthenticatedPropostasRouteImport } from './routes/_authenticated/propostas'
+import { Route as AuthenticatedQualidadeRouteImport } from './routes/_authenticated/qualidade'
 import { Route as AuthenticatedQualificacaoRouteImport } from './routes/_authenticated/qualificacao'
+import { Route as AuthenticatedRiscosRouteImport } from './routes/_authenticated/riscos'
 import { Route as AuthenticatedTarefasRouteImport } from './routes/_authenticated/tarefas'
 
 const IndexRoute = IndexRouteImport.update({
@@ -53,6 +58,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
 const AuthenticatedAuditoriaRoute = AuthenticatedAuditoriaRouteImport.update({
   id: '/auditoria',
   path: '/auditoria',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedBriefingsRoute = AuthenticatedBriefingsRouteImport.update({
+  id: '/briefings',
+  path: '/briefings',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedChamadosRoute = AuthenticatedChamadosRouteImport.update({
@@ -86,6 +96,12 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedEntregaveisRoute =
+  AuthenticatedEntregaveisRouteImport.update({
+    id: '/entregaveis',
+    path: '/entregaveis',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedEquipeRoute = AuthenticatedEquipeRouteImport.update({
   id: '/equipe',
   path: '/equipe',
@@ -94,6 +110,11 @@ const AuthenticatedEquipeRoute = AuthenticatedEquipeRouteImport.update({
 const AuthenticatedFinanceiroRoute = AuthenticatedFinanceiroRouteImport.update({
   id: '/financeiro',
   path: '/financeiro',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedHorasRoute = AuthenticatedHorasRouteImport.update({
+  id: '/horas',
+  path: '/horas',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedMinhaAreaRoute = AuthenticatedMinhaAreaRouteImport.update({
@@ -126,12 +147,22 @@ const AuthenticatedPropostasRoute = AuthenticatedPropostasRouteImport.update({
   path: '/propostas',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedQualidadeRoute = AuthenticatedQualidadeRouteImport.update({
+  id: '/qualidade',
+  path: '/qualidade',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedQualificacaoRoute =
   AuthenticatedQualificacaoRouteImport.update({
     id: '/qualificacao',
     path: '/qualificacao',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedRiscosRoute = AuthenticatedRiscosRouteImport.update({
+  id: '/riscos',
+  path: '/riscos',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedTarefasRoute = AuthenticatedTarefasRouteImport.update({
   id: '/tarefas',
   path: '/tarefas',
@@ -143,21 +174,26 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/auditoria': typeof AuthenticatedAuditoriaRoute
+  '/briefings': typeof AuthenticatedBriefingsRoute
   '/chamados': typeof AuthenticatedChamadosRoute
   '/clientes': typeof AuthenticatedClientesRoute
   '/clientes-internos': typeof AuthenticatedClientesInternosRoute
   '/contratos': typeof AuthenticatedContratosRoute
   '/crm': typeof AuthenticatedCrmRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/entregaveis': typeof AuthenticatedEntregaveisRoute
   '/equipe': typeof AuthenticatedEquipeRoute
   '/financeiro': typeof AuthenticatedFinanceiroRoute
+  '/horas': typeof AuthenticatedHorasRoute
   '/minha-area': typeof AuthenticatedMinhaAreaRoute
   '/pagamentos': typeof AuthenticatedPagamentosRoute
   '/pipeline': typeof AuthenticatedPipelineRoute
   '/planos': typeof AuthenticatedPlanosRoute
   '/projetos': typeof AuthenticatedProjetosRoute
   '/propostas': typeof AuthenticatedPropostasRoute
+  '/qualidade': typeof AuthenticatedQualidadeRoute
   '/qualificacao': typeof AuthenticatedQualificacaoRoute
+  '/riscos': typeof AuthenticatedRiscosRoute
   '/tarefas': typeof AuthenticatedTarefasRoute
 }
 export interface FileRoutesByTo {
@@ -165,21 +201,26 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/auditoria': typeof AuthenticatedAuditoriaRoute
+  '/briefings': typeof AuthenticatedBriefingsRoute
   '/chamados': typeof AuthenticatedChamadosRoute
   '/clientes': typeof AuthenticatedClientesRoute
   '/clientes-internos': typeof AuthenticatedClientesInternosRoute
   '/contratos': typeof AuthenticatedContratosRoute
   '/crm': typeof AuthenticatedCrmRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/entregaveis': typeof AuthenticatedEntregaveisRoute
   '/equipe': typeof AuthenticatedEquipeRoute
   '/financeiro': typeof AuthenticatedFinanceiroRoute
+  '/horas': typeof AuthenticatedHorasRoute
   '/minha-area': typeof AuthenticatedMinhaAreaRoute
   '/pagamentos': typeof AuthenticatedPagamentosRoute
   '/pipeline': typeof AuthenticatedPipelineRoute
   '/planos': typeof AuthenticatedPlanosRoute
   '/projetos': typeof AuthenticatedProjetosRoute
   '/propostas': typeof AuthenticatedPropostasRoute
+  '/qualidade': typeof AuthenticatedQualidadeRoute
   '/qualificacao': typeof AuthenticatedQualificacaoRoute
+  '/riscos': typeof AuthenticatedRiscosRoute
   '/tarefas': typeof AuthenticatedTarefasRoute
 }
 export interface FileRoutesById {
@@ -189,21 +230,26 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/auditoria': typeof AuthenticatedAuditoriaRoute
+  '/_authenticated/briefings': typeof AuthenticatedBriefingsRoute
   '/_authenticated/chamados': typeof AuthenticatedChamadosRoute
   '/_authenticated/clientes': typeof AuthenticatedClientesRoute
   '/_authenticated/clientes-internos': typeof AuthenticatedClientesInternosRoute
   '/_authenticated/contratos': typeof AuthenticatedContratosRoute
   '/_authenticated/crm': typeof AuthenticatedCrmRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/entregaveis': typeof AuthenticatedEntregaveisRoute
   '/_authenticated/equipe': typeof AuthenticatedEquipeRoute
   '/_authenticated/financeiro': typeof AuthenticatedFinanceiroRoute
+  '/_authenticated/horas': typeof AuthenticatedHorasRoute
   '/_authenticated/minha-area': typeof AuthenticatedMinhaAreaRoute
   '/_authenticated/pagamentos': typeof AuthenticatedPagamentosRoute
   '/_authenticated/pipeline': typeof AuthenticatedPipelineRoute
   '/_authenticated/planos': typeof AuthenticatedPlanosRoute
   '/_authenticated/projetos': typeof AuthenticatedProjetosRoute
   '/_authenticated/propostas': typeof AuthenticatedPropostasRoute
+  '/_authenticated/qualidade': typeof AuthenticatedQualidadeRoute
   '/_authenticated/qualificacao': typeof AuthenticatedQualificacaoRoute
+  '/_authenticated/riscos': typeof AuthenticatedRiscosRoute
   '/_authenticated/tarefas': typeof AuthenticatedTarefasRoute
 }
 export interface FileRouteTypes {
@@ -213,21 +259,26 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/auditoria'
+    | '/briefings'
     | '/chamados'
     | '/clientes'
     | '/clientes-internos'
     | '/contratos'
     | '/crm'
     | '/dashboard'
+    | '/entregaveis'
     | '/equipe'
     | '/financeiro'
+    | '/horas'
     | '/minha-area'
     | '/pagamentos'
     | '/pipeline'
     | '/planos'
     | '/projetos'
     | '/propostas'
+    | '/qualidade'
     | '/qualificacao'
+    | '/riscos'
     | '/tarefas'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -235,21 +286,26 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/auditoria'
+    | '/briefings'
     | '/chamados'
     | '/clientes'
     | '/clientes-internos'
     | '/contratos'
     | '/crm'
     | '/dashboard'
+    | '/entregaveis'
     | '/equipe'
     | '/financeiro'
+    | '/horas'
     | '/minha-area'
     | '/pagamentos'
     | '/pipeline'
     | '/planos'
     | '/projetos'
     | '/propostas'
+    | '/qualidade'
     | '/qualificacao'
+    | '/riscos'
     | '/tarefas'
   id:
     | '__root__'
@@ -258,21 +314,26 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/_authenticated/auditoria'
+    | '/_authenticated/briefings'
     | '/_authenticated/chamados'
     | '/_authenticated/clientes'
     | '/_authenticated/clientes-internos'
     | '/_authenticated/contratos'
     | '/_authenticated/crm'
     | '/_authenticated/dashboard'
+    | '/_authenticated/entregaveis'
     | '/_authenticated/equipe'
     | '/_authenticated/financeiro'
+    | '/_authenticated/horas'
     | '/_authenticated/minha-area'
     | '/_authenticated/pagamentos'
     | '/_authenticated/pipeline'
     | '/_authenticated/planos'
     | '/_authenticated/projetos'
     | '/_authenticated/propostas'
+    | '/_authenticated/qualidade'
     | '/_authenticated/qualificacao'
+    | '/_authenticated/riscos'
     | '/_authenticated/tarefas'
   fileRoutesById: FileRoutesById
 }
@@ -320,6 +381,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAuditoriaRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/briefings': {
+      id: '/_authenticated/briefings'
+      path: '/briefings'
+      fullPath: '/briefings'
+      preLoaderRoute: typeof AuthenticatedBriefingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/chamados': {
       id: '/_authenticated/chamados'
       path: '/chamados'
@@ -362,6 +430,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/entregaveis': {
+      id: '/_authenticated/entregaveis'
+      path: '/entregaveis'
+      fullPath: '/entregaveis'
+      preLoaderRoute: typeof AuthenticatedEntregaveisRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/equipe': {
       id: '/_authenticated/equipe'
       path: '/equipe'
@@ -374,6 +449,13 @@ declare module '@tanstack/react-router' {
       path: '/financeiro'
       fullPath: '/financeiro'
       preLoaderRoute: typeof AuthenticatedFinanceiroRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/horas': {
+      id: '/_authenticated/horas'
+      path: '/horas'
+      fullPath: '/horas'
+      preLoaderRoute: typeof AuthenticatedHorasRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/minha-area': {
@@ -418,11 +500,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPropostasRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/qualidade': {
+      id: '/_authenticated/qualidade'
+      path: '/qualidade'
+      fullPath: '/qualidade'
+      preLoaderRoute: typeof AuthenticatedQualidadeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/qualificacao': {
       id: '/_authenticated/qualificacao'
       path: '/qualificacao'
       fullPath: '/qualificacao'
       preLoaderRoute: typeof AuthenticatedQualificacaoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/riscos': {
+      id: '/_authenticated/riscos'
+      path: '/riscos'
+      fullPath: '/riscos'
+      preLoaderRoute: typeof AuthenticatedRiscosRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/tarefas': {
@@ -437,41 +533,51 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAuditoriaRoute: typeof AuthenticatedAuditoriaRoute
+  AuthenticatedBriefingsRoute: typeof AuthenticatedBriefingsRoute
   AuthenticatedChamadosRoute: typeof AuthenticatedChamadosRoute
   AuthenticatedClientesRoute: typeof AuthenticatedClientesRoute
   AuthenticatedClientesInternosRoute: typeof AuthenticatedClientesInternosRoute
   AuthenticatedContratosRoute: typeof AuthenticatedContratosRoute
   AuthenticatedCrmRoute: typeof AuthenticatedCrmRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedEntregaveisRoute: typeof AuthenticatedEntregaveisRoute
   AuthenticatedEquipeRoute: typeof AuthenticatedEquipeRoute
   AuthenticatedFinanceiroRoute: typeof AuthenticatedFinanceiroRoute
+  AuthenticatedHorasRoute: typeof AuthenticatedHorasRoute
   AuthenticatedMinhaAreaRoute: typeof AuthenticatedMinhaAreaRoute
   AuthenticatedPagamentosRoute: typeof AuthenticatedPagamentosRoute
   AuthenticatedPipelineRoute: typeof AuthenticatedPipelineRoute
   AuthenticatedPlanosRoute: typeof AuthenticatedPlanosRoute
   AuthenticatedProjetosRoute: typeof AuthenticatedProjetosRoute
   AuthenticatedPropostasRoute: typeof AuthenticatedPropostasRoute
+  AuthenticatedQualidadeRoute: typeof AuthenticatedQualidadeRoute
   AuthenticatedQualificacaoRoute: typeof AuthenticatedQualificacaoRoute
+  AuthenticatedRiscosRoute: typeof AuthenticatedRiscosRoute
   AuthenticatedTarefasRoute: typeof AuthenticatedTarefasRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAuditoriaRoute: AuthenticatedAuditoriaRoute,
+  AuthenticatedBriefingsRoute: AuthenticatedBriefingsRoute,
   AuthenticatedChamadosRoute: AuthenticatedChamadosRoute,
   AuthenticatedClientesRoute: AuthenticatedClientesRoute,
   AuthenticatedClientesInternosRoute: AuthenticatedClientesInternosRoute,
   AuthenticatedContratosRoute: AuthenticatedContratosRoute,
   AuthenticatedCrmRoute: AuthenticatedCrmRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedEntregaveisRoute: AuthenticatedEntregaveisRoute,
   AuthenticatedEquipeRoute: AuthenticatedEquipeRoute,
   AuthenticatedFinanceiroRoute: AuthenticatedFinanceiroRoute,
+  AuthenticatedHorasRoute: AuthenticatedHorasRoute,
   AuthenticatedMinhaAreaRoute: AuthenticatedMinhaAreaRoute,
   AuthenticatedPagamentosRoute: AuthenticatedPagamentosRoute,
   AuthenticatedPipelineRoute: AuthenticatedPipelineRoute,
   AuthenticatedPlanosRoute: AuthenticatedPlanosRoute,
   AuthenticatedProjetosRoute: AuthenticatedProjetosRoute,
   AuthenticatedPropostasRoute: AuthenticatedPropostasRoute,
+  AuthenticatedQualidadeRoute: AuthenticatedQualidadeRoute,
   AuthenticatedQualificacaoRoute: AuthenticatedQualificacaoRoute,
+  AuthenticatedRiscosRoute: AuthenticatedRiscosRoute,
   AuthenticatedTarefasRoute: AuthenticatedTarefasRoute,
 }
 

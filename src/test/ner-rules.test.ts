@@ -80,3 +80,26 @@ describe("plano aprovado vira tarefas", () => {
     expect(t[0]).toMatchObject({ lead_id: "L1", organization_id: "O1", responsible: "Ana", due_date: "2026-11-29" });
   });
 });
+
+import { isColdLead, projectBalance } from "@/lib/ops";
+
+describe("saldo do projeto", () => {
+  it("balance is budget minus hours × rate, progress from done tasks", () => {
+    const b = projectBalance(
+      { id: "P1", budget: 10000, status: "Em andamento", due_date: "2026-12-31" },
+      [{ project_id: "P1", status: "Concluída", due_date: null }, { project_id: "P1", status: "A fazer", due_date: "2026-11-01" }, { project_id: "P2", status: "A fazer", due_date: null }],
+      [{ project_id: "P1", hours: 10, hourly_rate: 150 }, { project_id: "P2", hours: 99, hourly_rate: 1 }],
+      "2026-11-22",
+    );
+    expect(b.balance).toBe(8500);
+    expect(b.progress).toBe(50);
+    expect(b.lateTasks).toBe(1);
+  });
+});
+
+describe("leads frios", () => {
+  const base = { status: "Em contato", ai_score: null, qualification: null, ai_assessment: null, created_at: "2026-11-20T00:00:00Z" };
+  it("score below 40 is cold", () => expect(isColdLead({ ...base, ai_score: 35 }, "2026-11-22")).toBe(true));
+  it("new lead untouched over 30 days is cold", () => expect(isColdLead({ ...base, status: "Novo", created_at: "2026-10-01T00:00:00Z" }, "2026-11-22")).toBe(true));
+  it("converted lead is never cold", () => expect(isColdLead({ ...base, status: "Convertido", ai_score: 10 }, "2026-11-22")).toBe(false));
+});

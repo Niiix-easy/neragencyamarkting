@@ -34,6 +34,7 @@ function Page() {
         { key: "responsible", label: "Responsável" },
         { key: "priority", label: "Prioridade", type: "select", options: opts(["Baixa", "Média", "Alta", "Urgente"]) },
         { key: "status", label: "Status", type: "select", options: opts(["Planejamento", "Em andamento", "Em revisão", "Pausado", "Concluído", "Cancelado"]) },
+        { key: "budget", label: "Orçamento (R$)", type: "number" },
         { key: "start_date", label: "Início", type: "date" },
         { key: "due_date", label: "Prazo", type: "date" },
         { key: "description", label: "Descrição", type: "textarea" },

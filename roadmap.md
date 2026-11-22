@@ -3,7 +3,10 @@
 - [x] Notas de lead + avaliação por IA; exportação financeira CSV/PDF com filtros
 - [x] Fase 2 (núcleo) — projetos, tarefas e chamados com status/prazo por lead; painel de qualificação com aprovação do gerente; cobranças & pagamentos; clientes internos com login no portal
 - [x] Relatório real Matriz/Filial SP conferido (CSV e PDF = P&L)
-- [ ] Fase 2 (restante) — briefings, entregáveis, horas, estratégia, QA, lançamento
+- [x] Fase 2 (restante) — briefings, entregáveis, horas, controle de qualidade; saldo por projeto ao vivo no P&L; página de riscos
+- [x] Portal do cliente da Filial SP conferido (só vê os próprios dados)
+- [ ] Lançar cobranças/pagamentos reais da Filial SP e conferir relatório — aguardando os dados do usuário
+- [ ] Alertas de riscos por e-mail — aguardando domínio de envio
 - [ ] Fase 3 — Criativo, Web (LPs/UTM) e Portal do Cliente completo
 - [ ] Fase 4 — NER AI Center com a IA integrada
 - [ ] Fase 5 — Integrações: Stripe, Meta/Google/TikTok Ads, WhatsApp, e-mail, n8n (precisam das chaves)

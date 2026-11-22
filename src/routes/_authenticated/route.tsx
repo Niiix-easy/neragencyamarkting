@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet, redirect, useNavigate, useRouterState } 
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import {
-  BarChart3, Briefcase, ClipboardCheck, CreditCard, FolderKanban, KeyRound, LifeBuoy, ListTodo, Home, Building2, DollarSign, FileCheck, FileText, History, Layers, LayoutDashboard, LogOut, Menu, Target, UserCheck, Users, X,
+  BarChart3, Briefcase, ClipboardCheck, CreditCard, FolderKanban, KeyRound, LifeBuoy, ListTodo, Home, FileEdit, Package, Clock, BadgeCheck, AlertTriangle, Building2, DollarSign, FileCheck, FileText, History, Layers, LayoutDashboard, LogOut, Menu, Target, UserCheck, Users, X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -46,6 +46,11 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { to: "/projetos", label: "Projetos", icon: FolderKanban, area: "ops" },
       { to: "/tarefas", label: "Tarefas", icon: ListTodo, area: "ops" },
       { to: "/chamados", label: "Chamados", icon: LifeBuoy, area: "ops" },
+      { to: "/briefings", label: "Briefings", icon: FileEdit, area: "ops" },
+      { to: "/entregaveis", label: "Entregáveis", icon: Package, area: "ops" },
+      { to: "/horas", label: "Horas", icon: Clock, area: "ops" },
+      { to: "/qualidade", label: "Controle de qualidade", icon: BadgeCheck, area: "ops" },
+      { to: "/riscos", label: "Riscos & Oportunidades", icon: AlertTriangle, area: "ops" },
     ],
   },
   {

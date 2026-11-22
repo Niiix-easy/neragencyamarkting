@@ -50,3 +50,37 @@ export function planToTasks(steps: Step[], lead: { id: string; organization_id: 
     description: "Gerado do plano de ação aprovado",
   }));
 }
+
+type P = { id: string; budget: number | string; status: string; due_date: string | null };
+type T = { project_id: string | null; status: string; due_date: string | null };
+type H = { project_id: string | null; hours: number | string; hourly_rate: number | string };
+const DONE = ["Concluído", "Concluída", "Cancelado"];
+
+/** Saldo do projeto = orçamento − custo das horas lançadas; progresso = tarefas concluídas / total. */
+export function projectBalance(p: P, tasks: T[], hours: H[], today = new Date().toISOString().slice(0, 10)) {
+  const ts = tasks.filter((t) => t.project_id === p.id);
+  const hs = hours.filter((h) => h.project_id === p.id);
+  const cost = hs.reduce((s, h) => s + n(h.hours) * n(h.hourly_rate), 0);
+  const done = ts.filter((t) => DONE.includes(t.status)).length;
+  return {
+    hours: hs.reduce((s, h) => s + n(h.hours), 0),
+    cost,
+    balance: n(p.budget) - cost,
+    tasks: ts.length,
+    done,
+    progress: ts.length ? Math.round((done / ts.length) * 100) : 0,
+    lateTasks: ts.filter((t) => isLate(t.status, t.due_date, today)).length,
+    late: isLate(p.status, p.due_date, today),
+  };
+}
+
+type L = { status: string; ai_score: number | null; qualification: unknown; ai_assessment: unknown; created_at: string };
+/** Lead frio: classificado Frio, pontuação < 40, ou "Novo" há mais de 30 dias. Convertidos/perdidos ficam fora. */
+export function isColdLead(l: L, today = new Date().toISOString().slice(0, 10)) {
+  if (l.status === "Convertido" || l.status === "Perdido") return false;
+  const q = (l.qualification ?? l.ai_assessment) as { classification?: string; score?: number } | null;
+  const score = q?.score ?? l.ai_score;
+  if (q?.classification === "Frio" || (score != null && score < 40)) return true;
+  const age = (Date.parse(today) - Date.parse(l.created_at.slice(0, 10))) / 86400000;
+  return l.status === "Novo" && age > 30;
+}
