@@ -15,7 +15,7 @@ export function useUnitReport(manager = false, operations = false) {
     if (!unitKey) return;
     const channel = supabase.channel(`unit-report-${Math.random().toString(36).slice(2)}`);
     for (const id of unitKey.split(",")) {
-      for (const table of (operations ? ["goals", "leads", "tasks"] : ["payments", "payable_payments", "receivables", "payables", "goals", "leads", "tasks", "projects", "time_entries"])) {
+      for (const table of (operations ? ["goals", "leads", "tasks"] : ["payments", "payable_payments", "receivables", "payables", "goals", "leads", "tasks", "projects", "time_entries", "deliverables"])) {
         channel.on("postgres_changes", { event: "*", schema: "public", table, filter: `organization_id=eq.${id}` }, () => { void qc.invalidateQueries({ queryKey: ["unit-report"] }); });
       }
     }
@@ -40,10 +40,10 @@ export function useUnitReport(manager = false, operations = false) {
         const [goals, leads, tasks] = await Promise.all([read("goals"), read("leads"), read("tasks")]);
         return { ...emptyUnitData, goals, leads, tasks };
       }
-      const [payments, payable_payments, receivables, payables, commissions, goals, leads, tasks, projects, time_entries] = await Promise.all([
-        read("payments"), read("payable_payments"), read("receivables"), read("payables"), read("commissions"), read("goals"), read("leads"), read("tasks"), read("projects"), read("time_entries"),
+      const [payments, payable_payments, receivables, payables, commissions, goals, leads, tasks, projects, time_entries, deliverables] = await Promise.all([
+        read("payments"), read("payable_payments"), read("receivables"), read("payables"), read("commissions"), read("goals"), read("leads"), read("tasks"), read("projects"), read("time_entries"), read("deliverables"),
       ]);
-      return { payments, payable_payments, receivables, payables, commissions, goals, leads, tasks, projects, time_entries };
+      return { payments, payable_payments, receivables, payables, commissions, goals, leads, tasks, projects, time_entries, deliverables };
     },
   });
   return { ...query, units, data: query.data ?? emptyUnitData };

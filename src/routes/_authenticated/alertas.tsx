@@ -8,11 +8,11 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { useUnitReport } from "@/lib/unit-report-query";
 import { unitReport } from "@/lib/unit-report";
-import { goalAlerts } from "@/lib/alerts";
+import { expenseAlerts, goalAlerts } from "@/lib/alerts";
 import { brl } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/alertas")({
-  head: () => ({ meta: [{ title: "Alertas de metas — NER AGENCY OS" }, { name: "description", content: "Notificações por unidade quando receita e tarefas se aproximam ou atingem a meta do mês." }, { property: "og:title", content: "Alertas de metas — NER AGENCY OS" }, { property: "og:description", content: "Saiba quando cada unidade chega perto da meta." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "Alertas de metas e despesas — NER AGENCY OS" }, { name: "description", content: "Notificações por unidade quando receita e tarefas se aproximam ou atingem a meta do mês." }, { property: "og:title", content: "Alertas de metas e despesas — NER AGENCY OS" }, { property: "og:description", content: "Saiba quando cada unidade chega perto da meta." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 function Page() {
@@ -21,6 +21,15 @@ function Page() {
   const [unit, setUnit] = useState("all");
   const units = q.units.filter(u => unit === "all" || u.id === unit);
   const groups = units.map(u => { const r = unitReport(u.id, month, q.data); return { unit: u, alerts: goalAlerts(u.name, r.kpis, r.goal), hasGoal: !!r.goal }; });
+  const today = new Date().toISOString().slice(0, 10);
+  const expenses = units.flatMap(u => expenseAlerts(q.data.payables, u.id, today).map(a => ({ ...a, unit: u.name })));
+  const expenseSeen = useRef<Set<string> | null>(null);
+  useEffect(() => {
+    if (q.isLoading || q.isError) return;
+    const keys = expenses.map(a => `${a.row.id}|${a.level}`);
+    if (expenseSeen.current) for (const a of expenses) if (!expenseSeen.current.has(`${a.row.id}|${a.level}`)) toast.warning(`${a.unit}: ${a.row.supplier} · ${a.level.toLowerCase()}`);
+    expenseSeen.current = new Set([...(expenseSeen.current ?? []), ...keys]);
+  }, [expenses.map(a => `${a.row.id}|${a.level}`).join(), q.isLoading, q.isError]);
   const all = groups.flatMap(g => g.alerts);
   const seen = useRef<Set<string> | null>(null);
   useEffect(() => {
@@ -32,9 +41,10 @@ function Page() {
   if (!q.units.length) return <p>Seu perfil não tem acesso aos alertas das unidades.</p>;
   const fmt = (m: string, v: number) => (m === "Receita" ? brl(v) : String(v));
   return <div>
-    <PageHeader title="Alertas de metas" subtitle="Aviso a partir de 80% da meta do mês · atualização automática" actions={<MonthlyFilters month={month} onMonth={setMonth} unit={unit} onUnit={setUnit} units={q.units}/>}/>
+    <PageHeader title="Alertas de metas e despesas" subtitle="Metas do mês e vencimentos por unidade" actions={<MonthlyFilters month={month} onMonth={setMonth} unit={unit} onUnit={setUnit} units={q.units}/>}/>
     {q.isError ? <p role="alert">Não foi possível carregar os alertas.</p> : q.isLoading ? <p role="status">Carregando alertas…</p> : <>
-      <div className="mb-6 grid gap-4 sm:grid-cols-3"><StatCard label="Alertas ativos" value={String(all.length)}/><StatCard label="Perto da meta" value={String(all.filter(a => a.level === "proxima").length)} tone="warning"/><StatCard label="Metas atingidas" value={String(all.filter(a => a.level === "atingida").length)} tone="success"/></div>
+      <div className="mb-6 grid gap-4 sm:grid-cols-3"><StatCard label="Alertas ativos" value={String(all.length + expenses.length)}/><StatCard label="Perto da meta" value={String(all.filter(a => a.level === "proxima").length)} tone="warning"/><StatCard label="Metas atingidas" value={String(all.filter(a => a.level === "atingida").length)} tone="success"/></div>
+      <section aria-label="Vencimentos de despesas" className="mt-6 border-t pt-6"><h2 className="mb-4 text-xl font-semibold">Despesas · próximos 7 dias e atrasadas</h2><ul className="grid gap-3 sm:grid-cols-2">{expenses.length ? expenses.map(a => <li key={a.row.id} role="status" className={`rounded-lg border p-4 ${a.daysLeft <= 0 ? "border-destructive/50" : "border-warning/50"}`}><p className="text-sm text-muted-foreground">{a.unit}</p><p className="mt-1 font-medium">{a.row.supplier} · {a.row.description}</p><p className={`mt-2 text-sm ${a.daysLeft <= 0 ? "text-destructive" : "text-warning"}`}>{a.level} · {a.row.due_date?.split("-").reverse().join("/")} · {brl(a.remaining)}</p><Button asChild variant="outline" size="sm" className="mt-3"><Link to="/despesas">Ver despesas</Link></Button></li>) : <li className="text-muted-foreground">Nenhuma despesa próxima do vencimento.</li>}</ul></section>
       {groups.map(g => <section key={g.unit.id} aria-label={`Alertas ${g.unit.name}`} className="mt-6 border-t pt-6"><h2 className="mb-4 text-xl font-semibold">{g.unit.name}</h2>
         {!g.hasGoal ? <p className="text-muted-foreground">Sem meta definida para este mês. <Link className="text-primary underline" to="/metas">Definir metas</Link></p> : !g.alerts.length ? <p className="text-muted-foreground">Nenhuma métrica chegou a 80% da meta ainda.</p> :
         <ul className="grid gap-3 sm:grid-cols-2">{g.alerts.map(a => <li key={a.metric} role="status" className={`rounded-lg border p-4 ${a.level === "atingida" ? "border-success/50" : "border-warning/50"}`}><p className={`flex items-center gap-2 font-medium ${a.level === "atingida" ? "text-success" : "text-warning"}`}>{a.level === "atingida" ? <CheckCircle2 className="size-4"/> : <BellRing className="size-4"/>}{a.metric}: {a.level === "atingida" ? "meta atingida" : "perto da meta"}</p><p className="my-2 font-mono text-sm">{fmt(a.metric, a.value)} / {fmt(a.metric, a.target)} · {a.percent}%</p><Progress aria-label={`${a.metric} ${g.unit.name}`} value={Math.min(100, a.percent)}/></li>)}</ul>}

@@ -12,6 +12,8 @@ import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { supabase } from "@/integrations/supabase/client";
 import { useUnitReport } from "@/lib/unit-report-query";
+import { expenseAlerts } from "@/lib/alerts";
+import { entryAmount } from "@/lib/entry";
 import { brl } from "@/lib/format";
 import type { Row } from "@/lib/db";
 
@@ -29,9 +31,10 @@ function Page() {
   const names = Object.fromEntries(q.units.map(u => [u.id, u.name]));
   const rows = q.data.payables.filter(p => names[p.organization_id] && (unit === "all" || p.organization_id === unit) && (p.due_date ?? p.created_at).slice(0, 7) === month).sort((a, b) => (a.due_date ?? "").localeCompare(b.due_date ?? ""));
   const open = (p: Row<"payables">) => Math.max(0, Number(p.amount) - Number(p.paid_amount));
+  const warnings = q.units.filter(u => unit === "all" || u.id === unit).flatMap(u => expenseAlerts(q.data.payables, u.id, today));
   const cats = Object.entries(rows.reduce<Record<string, number>>((acc, p) => { const c = p.category || "Sem categoria"; acc[c] = (acc[c] ?? 0) + Number(p.amount); return acc; }, {})).sort((a, b) => b[1] - a[1]);
   const mutation = useMutation({
-    mutationFn: async () => { const { error } = await supabase.from("payable_payments").insert({ organization_id: pay!.row.organization_id, payable_id: pay!.row.id, amount: Number(pay!.amount.replace(",", ".")), paid_at: pay!.paid_at }); if (error) throw error; },
+    mutationFn: async () => { if (!pay) throw new Error("Selecione uma despesa"); const amount = entryAmount(pay.amount); if (amount > open(pay.row)) throw new Error("Valor acima do saldo em aberto"); const { error } = await supabase.from("payable_payments").insert({ organization_id: pay.row.organization_id, payable_id: pay.row.id, amount, paid_at: pay.paid_at }); if (error) throw error; },
     onSuccess: () => { toast.success("Pagamento registrado — P&L e caixa atualizados"); setPay(null); void qc.invalidateQueries({ queryKey: ["unit-report"] }); },
     onError: (e: Error) => toast.error(e.message),
   });
@@ -40,6 +43,7 @@ function Page() {
     <PageHeader title="Despesas por mês" subtitle="Pelo mês de vencimento · pagar aqui atualiza P&L e fluxo de caixa" actions={<MonthlyFilters month={month} onMonth={setMonth} unit={unit} onUnit={setUnit} units={q.units}/>}/>
     {q.isError ? <p role="alert">Não foi possível carregar as despesas.</p> : q.isLoading ? <p role="status">Carregando despesas…</p> : <>
       <div className="grid gap-4 sm:grid-cols-3"><StatCard label="Total do mês" value={brl(rows.reduce((s, p) => s + Number(p.amount), 0))}/><StatCard label="Pago" value={brl(rows.reduce((s, p) => s + Number(p.paid_amount), 0))} tone="success"/><StatCard label="Em aberto" value={brl(rows.reduce((s, p) => s + open(p), 0))} tone="warning"/></div>
+      <section aria-label="Alertas de vencimento" className="mt-8 border-t pt-5"><div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-semibold">Alertas de vencimento</h2><Button asChild variant="outline" size="sm"><Link to="/alertas">Todos os alertas</Link></Button></div><ul className="mt-3 space-y-2">{warnings.length ? warnings.map(a => <li key={a.row.id} className={`flex flex-wrap justify-between gap-2 text-sm ${a.daysLeft <= 0 ? "text-destructive" : "text-warning"}`}><span>{names[a.row.organization_id]} · {a.row.supplier} · {a.row.description}</span><span>{a.level} · {a.row.due_date?.split("-").reverse().join("/")} · {brl(a.remaining)}</span></li>) : <li className="text-sm text-muted-foreground">Nenhuma despesa vencida ou a vencer nos próximos 7 dias.</li>}</ul></section>
       <section className="mt-8"><h2 className="mb-3 text-lg font-semibold">Por categoria</h2><div className="flex flex-wrap gap-2">{cats.length ? cats.map(([c, v]) => <Badge key={c} variant="secondary" className="font-normal">{c}: <span className="ml-1 font-mono">{brl(v)}</span></Badge>) : <p className="text-sm text-muted-foreground">Sem despesas neste mês.</p>}</div></section>
       <section className="mt-8"><Table><TableHeader><TableRow>{["Unidade","Fornecedor","Descrição","Categoria","Vencimento","Valor","Em aberto","Status",""].map(h => <TableHead key={h}>{h}</TableHead>)}</TableRow></TableHeader><TableBody>
         {rows.map(p => { const late = open(p) > 0 && !!p.due_date && p.due_date < today; return <TableRow key={p.id}><TableCell>{names[p.organization_id]}</TableCell><TableCell className="min-w-32">{p.supplier}</TableCell><TableCell className="min-w-40">{p.description ?? "—"}</TableCell><TableCell>{p.category ?? "—"}</TableCell><TableCell className={`whitespace-nowrap ${late ? "text-destructive" : ""}`}>{p.due_date ? p.due_date.split("-").reverse().join("/") : "—"}</TableCell><TableCell className="whitespace-nowrap font-mono">{brl(Number(p.amount))}</TableCell><TableCell className="whitespace-nowrap font-mono">{brl(open(p))}</TableCell><TableCell><Badge variant={late ? "destructive" : p.status === "Pago" ? "default" : "secondary"}>{late ? "Vencida" : p.status}</Badge></TableCell><TableCell>{open(p) > 0 && <Button size="sm" onClick={() => setPay({ row: p, amount: String(open(p)), paid_at: today })}>Pagar</Button>}</TableCell></TableRow>; })}

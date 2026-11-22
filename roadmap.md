@@ -1,4 +1,8 @@
 # Roadmap — migração NER AGENCY OS
+- [x] Clientes: orçamento, prazo, entregas concluídas e pendências por projeto; metas mensais da unidade preservadas. Conclusão temporária de entregável lida ao vivo e restaurada; filtro de mês e celular conferidos
+- [x] Alertas de despesas nos sete dias antes do vencimento, hoje e atrasadas, nas despesas e alertas; pagamento remove aviso automaticamente
+- [x] Histórico de caixa mensal com gráfico, saldo inicial/final, variação e separação por unidade; filtros de ano/unidade e celular conferidos
+- [x] Despesa TESTE PLANILHA — Freelancer design de R$ 900 paga no navegador. Sem recarregar: caixa 42.140 → 41.240; P&L novembro 28.140 → 27.240; histórico atualizado; pagamento preservado e acesso temporário removido. 46 testes passam
 - [x] KPIs mensais: receita recebida, custos pagos, lucro de caixa e desvio da receita frente à meta por unidade; filtros mês/unidade e atualização após lançamento conferidos no navegador
 - [x] Desempenho por unidade: tarefas/leads, metas e progresso mensal; abas, filtros e celular conferidos. Alteração de tarefa atualizou progresso da Matriz de 10% para 5% ao vivo; tarefa restaurada e receita temporária removida após verificação
 - [x] Tela de lançamentos: cadastro atômico de receitas/custos e pagamentos, filtros e exportação; P&L e gráficos recebem eventos ao vivo por unidade, com fallback de 15 segundos

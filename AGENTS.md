@@ -30,6 +30,9 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## NER AGENCY OS (migrated from github.com/Niiix-easy/Ner-agencia)
+- Client project delivery reads organization-scoped deliverables; only Concluído is delivered and canceled items are excluded, without changing task/revenue goal semantics. Why: approval is not delivery and existing goals remain comparable.
+- Cash history reuses cashFlow and excludes future months, carrying prior-year paid balances forward. Why: historical balances must match P&L cash movements, not forecasts.
+- Expense alerts derive from unpaid balances and UTC calendar due dates, including overdue items and the next seven days. Why: settled expenses must stop alerting after payment.
 - Multi-tenant by `organization_id` (text ids preserved from the original app); RLS helpers `is_org_staff`, `has_org_role`, `client_of` decide access — UI checks in `src/lib/org.tsx` (`roleCan`) only mirror them. Why: the database is the security boundary.
 - Global Super Admin lives in `user_roles`; per-org roles in `organization_members`. Why: avoids privilege escalation via editable rows.
 - Old-system users and pending invites live in `legacy_users`; a trigger links them on email confirmation. Why: identities migrate without copying passwords.

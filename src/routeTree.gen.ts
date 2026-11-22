@@ -32,6 +32,7 @@ import { Route as AuthenticatedEquipeRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedFinanceiroRouteImport } from './routes/_authenticated/financeiro'
 import { Route as AuthenticatedFluxoDeCaixaRouteImport } from './routes/_authenticated/fluxo-de-caixa'
 import { Route as AuthenticatedGestorRouteImport } from './routes/_authenticated/gestor'
+import { Route as AuthenticatedHistoricoDeCaixaRouteImport } from './routes/_authenticated/historico-de-caixa'
 import { Route as AuthenticatedHorasRouteImport } from './routes/_authenticated/horas'
 import { Route as AuthenticatedKpisMensaisRouteImport } from './routes/_authenticated/kpis-mensais'
 import { Route as AuthenticatedLancamentosRouteImport } from './routes/_authenticated/lancamentos'
@@ -169,6 +170,12 @@ const AuthenticatedGestorRoute = AuthenticatedGestorRouteImport.update({
   path: '/gestor',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedHistoricoDeCaixaRoute =
+  AuthenticatedHistoricoDeCaixaRouteImport.update({
+    id: '/historico-de-caixa',
+    path: '/historico-de-caixa',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedHorasRoute = AuthenticatedHorasRouteImport.update({
   id: '/horas',
   path: '/horas',
@@ -277,6 +284,7 @@ export interface FileRoutesByFullPath {
   '/financeiro': typeof AuthenticatedFinanceiroRoute
   '/fluxo-de-caixa': typeof AuthenticatedFluxoDeCaixaRoute
   '/gestor': typeof AuthenticatedGestorRoute
+  '/historico-de-caixa': typeof AuthenticatedHistoricoDeCaixaRoute
   '/horas': typeof AuthenticatedHorasRoute
   '/kpis-mensais': typeof AuthenticatedKpisMensaisRoute
   '/lancamentos': typeof AuthenticatedLancamentosRoute
@@ -317,6 +325,7 @@ export interface FileRoutesByTo {
   '/financeiro': typeof AuthenticatedFinanceiroRoute
   '/fluxo-de-caixa': typeof AuthenticatedFluxoDeCaixaRoute
   '/gestor': typeof AuthenticatedGestorRoute
+  '/historico-de-caixa': typeof AuthenticatedHistoricoDeCaixaRoute
   '/horas': typeof AuthenticatedHorasRoute
   '/kpis-mensais': typeof AuthenticatedKpisMensaisRoute
   '/lancamentos': typeof AuthenticatedLancamentosRoute
@@ -359,6 +368,7 @@ export interface FileRoutesById {
   '/_authenticated/financeiro': typeof AuthenticatedFinanceiroRoute
   '/_authenticated/fluxo-de-caixa': typeof AuthenticatedFluxoDeCaixaRoute
   '/_authenticated/gestor': typeof AuthenticatedGestorRoute
+  '/_authenticated/historico-de-caixa': typeof AuthenticatedHistoricoDeCaixaRoute
   '/_authenticated/horas': typeof AuthenticatedHorasRoute
   '/_authenticated/kpis-mensais': typeof AuthenticatedKpisMensaisRoute
   '/_authenticated/lancamentos': typeof AuthenticatedLancamentosRoute
@@ -401,6 +411,7 @@ export interface FileRouteTypes {
     | '/financeiro'
     | '/fluxo-de-caixa'
     | '/gestor'
+    | '/historico-de-caixa'
     | '/horas'
     | '/kpis-mensais'
     | '/lancamentos'
@@ -441,6 +452,7 @@ export interface FileRouteTypes {
     | '/financeiro'
     | '/fluxo-de-caixa'
     | '/gestor'
+    | '/historico-de-caixa'
     | '/horas'
     | '/kpis-mensais'
     | '/lancamentos'
@@ -482,6 +494,7 @@ export interface FileRouteTypes {
     | '/_authenticated/financeiro'
     | '/_authenticated/fluxo-de-caixa'
     | '/_authenticated/gestor'
+    | '/_authenticated/historico-de-caixa'
     | '/_authenticated/horas'
     | '/_authenticated/kpis-mensais'
     | '/_authenticated/lancamentos'
@@ -670,6 +683,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedGestorRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/historico-de-caixa': {
+      id: '/_authenticated/historico-de-caixa'
+      path: '/historico-de-caixa'
+      fullPath: '/historico-de-caixa'
+      preLoaderRoute: typeof AuthenticatedHistoricoDeCaixaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/horas': {
       id: '/_authenticated/horas'
       path: '/horas'
@@ -805,6 +825,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedFinanceiroRoute: typeof AuthenticatedFinanceiroRoute
   AuthenticatedFluxoDeCaixaRoute: typeof AuthenticatedFluxoDeCaixaRoute
   AuthenticatedGestorRoute: typeof AuthenticatedGestorRoute
+  AuthenticatedHistoricoDeCaixaRoute: typeof AuthenticatedHistoricoDeCaixaRoute
   AuthenticatedHorasRoute: typeof AuthenticatedHorasRoute
   AuthenticatedKpisMensaisRoute: typeof AuthenticatedKpisMensaisRoute
   AuthenticatedLancamentosRoute: typeof AuthenticatedLancamentosRoute
@@ -843,6 +864,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedFinanceiroRoute: AuthenticatedFinanceiroRoute,
   AuthenticatedFluxoDeCaixaRoute: AuthenticatedFluxoDeCaixaRoute,
   AuthenticatedGestorRoute: AuthenticatedGestorRoute,
+  AuthenticatedHistoricoDeCaixaRoute: AuthenticatedHistoricoDeCaixaRoute,
   AuthenticatedHorasRoute: AuthenticatedHorasRoute,
   AuthenticatedKpisMensaisRoute: AuthenticatedKpisMensaisRoute,
   AuthenticatedLancamentosRoute: AuthenticatedLancamentosRoute,
