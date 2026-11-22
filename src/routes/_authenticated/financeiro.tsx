@@ -8,6 +8,7 @@ import { useClientOptions } from "@/lib/options";
 import { financeSummary } from "@/lib/finance";
 import { brl, dateBR } from "@/lib/format";
 import { FinanceExport } from "@/components/ner/FinanceExport";
+import { useLiveTables } from "@/lib/live";
 import { ProjectBalances } from "@/components/ner/ProjectBalances";
 
 export const Route = createFileRoute("/_authenticated/financeiro")({
@@ -21,6 +22,7 @@ function Page() {
   const pays = useOrgTable("payables", org?.id);
   const coms = useOrgTable("commissions", org?.id);
   const clients = useClientOptions();
+  useLiveTables(["receivables", "payables", "payments", "payable_payments"], org?.id);
   const w = can("finance.write");
   const s = financeSummary(recs.data ?? [], pays.data ?? [], coms.data ?? []);
   if (!can("finance")) return <p className="text-sm text-muted-foreground">Seu perfil não tem acesso ao financeiro.</p>;
@@ -74,6 +76,7 @@ function Page() {
               { key: "category", label: "Categoria" },
               { key: "due_date", label: "Vencimento", render: (r) => dateBR(r.due_date) },
               { key: "amount", label: "Valor", className: "text-right font-mono", render: (r) => brl(r.amount) },
+              { key: "paid_amount", label: "Pago", className: "text-right font-mono", render: (r) => brl(r.paid_amount) },
               { key: "status", label: "Status", render: (r) => <StatusBadge value={r.status} /> },
             ]}
             fields={[
@@ -82,9 +85,10 @@ function Page() {
               { key: "category", label: "Categoria", type: "select", options: opts(["Infraestrutura", "Produção", "Mídia", "Pessoal", "Software", "Impostos", "Outros"]) },
               { key: "amount", label: "Valor (R$)", type: "number", required: true },
               { key: "due_date", label: "Vencimento", type: "date" },
-              { key: "status", label: "Status", type: "select", options: opts(["Pendente", "Pago", "Atrasado", "Cancelado"]) },
+              { key: "status", label: "Status", type: "select", options: opts(["Pendente", "Cancelado"]) },
             ]}
           />
+          <p className="mt-2 text-xs text-muted-foreground">Para quitar uma conta, registre o pagamento em Contas a pagar.</p>
         </TabsContent>
         <TabsContent value="com" className="mt-6">
           <ResourcePage

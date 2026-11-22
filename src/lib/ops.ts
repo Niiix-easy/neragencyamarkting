@@ -84,3 +84,22 @@ export function isColdLead(l: L, today = new Date().toISOString().slice(0, 10)) 
   const age = (Date.parse(today) - Date.parse(l.created_at.slice(0, 10))) / 86400000;
   return l.status === "Novo" && age > 30;
 }
+
+/** Lead quente: classificado Quente ou pontuação ≥ 70, ainda não perdido. */
+export function isHotLead(l: { status: string; ai_score: number | null; qualification: unknown; ai_assessment: unknown }) {
+  if (l.status === "Perdido") return false;
+  const q = (l.qualification ?? l.ai_assessment) as { classification?: string; score?: number } | null;
+  const score = q?.score ?? l.ai_score;
+  return q?.classification === "Quente" || (score != null && score >= 70);
+}
+
+/** KPIs do mês (AAAA-MM): receita = pagamentos recebidos no mês; tarefas concluídas no mês; leads quentes atuais. */
+export function monthKpis(month: string, payments: { amount: number | string; paid_at: string }[], leads: Parameters<typeof isHotLead>[0][], tasks: { completed_at: string | null }[]) {
+  return {
+    revenue: payments.filter((p) => p.paid_at.slice(0, 7) === month).reduce((s, p) => s + n(p.amount), 0),
+    hotLeads: leads.filter(isHotLead).length,
+    tasksDone: tasks.filter((t) => t.completed_at?.slice(0, 7) === month).length,
+  };
+}
+
+export const pct = (value: number, target: number) => (target > 0 ? Math.min(100, Math.round((value / target) * 100)) : 0);

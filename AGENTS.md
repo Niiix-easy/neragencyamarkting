@@ -40,3 +40,4 @@ use the editor.
 - Receivable `paid_amount`/`status` are derived from `payments` by the `sync_receivable_payments` trigger; register money via payments, never by editing paid_amount. `src/lib/ops.ts` mirrors the rule for UI/tests. Why: one source of truth for the P&L and exports.
 - Lead qualification approval (`qualification_status` Aprovado/Reprovado) is enforced by the `guard_lead_approval` trigger (Administrador only); approving turns next steps into `tasks`. Why: the UI button is not the security boundary.
 - Project balance = budget − Σ(hours × hourly_rate) and lead "cold" rules live in `src/lib/ops.ts`; the P&L project table refreshes via Realtime on tasks/projects/time_entries. Why: one tested rule, live UI.
+- Payable `paid_amount`/`status` derive from `payable_payments` via `sync_payable_payments`; `tasks.completed_at` is set by trigger. Live screens use `useLiveTables` (`src/lib/live.ts`). Why: P&L, goals and exports read one source of truth.

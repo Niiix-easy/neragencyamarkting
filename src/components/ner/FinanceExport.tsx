@@ -120,8 +120,8 @@ async function buildPdf(d: ExportData): Promise<Blob> {
   const next = () => ((doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 24);
   autoTable(doc, { startY: next(), head: [["Recebíveis", "Cliente", "Org.", "Venc.", "Valor", "Pago", "Status"]], headStyles: head, styles: { fontSize: 8 },
     body: d.receivables.map((r) => [r.description, r.client_name, org(r.organization_id), dt(r.due_date), brl(r.amount), brl(r.paid_amount), r.status]) });
-  autoTable(doc, { startY: next(), head: [["Pagáveis", "Categoria", "Org.", "Venc.", "Valor", "Status"]], headStyles: head, styles: { fontSize: 8 },
-    body: d.payables.map((p) => [p.supplier, p.category ?? "—", org(p.organization_id), dt(p.due_date), brl(p.amount), p.status]) });
+  autoTable(doc, { startY: next(), head: [["Pagáveis", "Categoria", "Org.", "Venc.", "Valor", "Pago", "Status"]], headStyles: head, styles: { fontSize: 8 },
+    body: d.payables.map((p) => [p.supplier, p.category ?? "—", org(p.organization_id), dt(p.due_date), brl(p.amount), brl(p.paid_amount ?? 0), p.status]) });
   autoTable(doc, { startY: next(), head: [["Comissões", "Cliente", "Org.", "Data", "Valor", "Status"]], headStyles: head, styles: { fontSize: 8 },
     body: d.commissions.map((c) => [c.responsible, c.client_name ?? "—", org(c.organization_id), dt(c.created_at), brl(c.commission_value), c.status]) });
   const pays = d.payments ?? [];

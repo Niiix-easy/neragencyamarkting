@@ -103,3 +103,25 @@ describe("leads frios", () => {
   it("new lead untouched over 30 days is cold", () => expect(isColdLead({ ...base, status: "Novo", created_at: "2026-10-01T00:00:00Z" }, "2026-11-22")).toBe(true));
   it("converted lead is never cold", () => expect(isColdLead({ ...base, status: "Convertido", ai_score: 10 }, "2026-11-22")).toBe(false));
 });
+
+import { monthKpis } from "@/lib/ops";
+
+describe("contas a pagar parciais", () => {
+  it("partial payable counts paid part as Pago and the rest as A pagar", () => {
+    const s = financeSummary([], [{ amount: 1000, paid_amount: 300, status: "Parcial", due_date: null }], [], "2026-11-22");
+    expect(s.paid).toBe(300);
+    expect(s.toPay).toBe(700);
+  });
+});
+
+describe("metas", () => {
+  it("revenue counts only payments received in the month", () => {
+    const k = monthKpis("2026-11", [{ amount: 500, paid_at: "2026-11-03" }, { amount: 900, paid_at: "2026-10-30" }], [], []);
+    expect(k.revenue).toBe(500);
+  });
+  it("hot lead is Quente or score >= 70, never Perdido", () => {
+    const L = (o: object) => ({ status: "Em contato", ai_score: null, qualification: null, ai_assessment: null, ...o });
+    const k = monthKpis("2026-11", [], [L({ ai_score: 75 }), L({ ai_score: 90, status: "Perdido" }), L({ qualification: { classification: "Quente" } }), L({ ai_score: 50 })], []);
+    expect(k.hotLeads).toBe(2);
+  });
+});

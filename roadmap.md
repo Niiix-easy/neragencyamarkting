@@ -6,7 +6,9 @@
 - [x] Fase 2 (restante) — briefings, entregáveis, horas, controle de qualidade; saldo por projeto ao vivo no P&L; página de riscos
 - [x] Portal do cliente da Filial SP conferido (só vê os próprios dados)
 - [x] Lançamentos da Filial SP criados e relatório conferido (CSV/PDF = P&L)
-- [ ] Alertas de riscos por e-mail — aguardando domínio de envio
+- [ ] Alertas de riscos por e-mail para os Administradores de cada unidade — aguardando domínio de envio
 - [ ] Fase 3 — Criativo, Web (LPs/UTM) e Portal do Cliente completo
 - [ ] Fase 4 — NER AI Center com a IA integrada
 - [ ] Fase 5 — Integrações: Stripe, Meta/Google/TikTok Ads, WhatsApp, e-mail, n8n (precisam das chaves)
+- [x] Contas a pagar com pagamentos (P&L e relatório ao vivo); painel de Metas & KPIs
+- [x] Clientes de teste da Filial SP conferidos no portal (cada um vê só o seu); lançamentos de teste da Matriz conferidos (P&L = CSV = PDF)

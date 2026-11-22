@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet, redirect, useNavigate, useRouterState } 
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import {
-  BarChart3, Briefcase, ClipboardCheck, CreditCard, FolderKanban, KeyRound, LifeBuoy, ListTodo, Home, FileEdit, Package, Clock, BadgeCheck, AlertTriangle, Building2, DollarSign, FileCheck, FileText, History, Layers, LayoutDashboard, LogOut, Menu, Target, UserCheck, Users, X,
+  BarChart3, Briefcase, ClipboardCheck, CreditCard, FolderKanban, KeyRound, LifeBuoy, ListTodo, Home, FileEdit, Package, Clock, BadgeCheck, AlertTriangle, Receipt, Gauge, Building2, DollarSign, FileCheck, FileText, History, Layers, LayoutDashboard, LogOut, Menu, Target, UserCheck, Users, X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -38,6 +38,8 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { to: "/contratos", label: "Contratos", icon: FileCheck },
       { to: "/financeiro", label: "Financeiro & P&L", icon: DollarSign, area: "finance" },
       { to: "/pagamentos", label: "Cobranças & Pagamentos", icon: CreditCard, area: "finance" },
+      { to: "/contas-a-pagar", label: "Contas a pagar", icon: Receipt, area: "finance" },
+      { to: "/metas", label: "Metas & KPIs", icon: Gauge, area: "ops" },
     ],
   },
   {

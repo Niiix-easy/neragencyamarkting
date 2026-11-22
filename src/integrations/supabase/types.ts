@@ -425,6 +425,44 @@ export type Database = {
           },
         ]
       }
+      goals: {
+        Row: {
+          created_at: string
+          hot_leads_target: number
+          id: string
+          month: string
+          organization_id: string
+          revenue_target: number
+          tasks_done_target: number
+        }
+        Insert: {
+          created_at?: string
+          hot_leads_target?: number
+          id?: string
+          month: string
+          organization_id: string
+          revenue_target?: number
+          tasks_done_target?: number
+        }
+        Update: {
+          created_at?: string
+          hot_leads_target?: number
+          id?: string
+          month?: string
+          organization_id?: string
+          revenue_target?: number
+          tasks_done_target?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "goals_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lead_notes: {
         Row: {
           author_id: string
@@ -724,15 +762,65 @@ export type Database = {
         }
         Relationships: []
       }
+      payable_payments: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          method: string | null
+          organization_id: string
+          paid_at: string
+          payable_id: string
+          reference: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          method?: string | null
+          organization_id: string
+          paid_at?: string
+          payable_id: string
+          reference?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          method?: string | null
+          organization_id?: string
+          paid_at?: string
+          payable_id?: string
+          reference?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payable_payments_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payable_payments_payable_id_fkey"
+            columns: ["payable_id"]
+            isOneToOne: false
+            referencedRelation: "payables"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payables: {
         Row: {
           amount: number
           category: string | null
+          client_id: string | null
           created_at: string
           description: string | null
           due_date: string | null
           id: string
           organization_id: string
+          paid_amount: number
           paid_at: string | null
           status: string
           supplier: string
@@ -740,11 +828,13 @@ export type Database = {
         Insert: {
           amount?: number
           category?: string | null
+          client_id?: string | null
           created_at?: string
           description?: string | null
           due_date?: string | null
           id?: string
           organization_id: string
+          paid_amount?: number
           paid_at?: string | null
           status?: string
           supplier: string
@@ -752,16 +842,25 @@ export type Database = {
         Update: {
           amount?: number
           category?: string | null
+          client_id?: string | null
           created_at?: string
           description?: string | null
           due_date?: string | null
           id?: string
           organization_id?: string
+          paid_amount?: number
           paid_at?: string | null
           status?: string
           supplier?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "payables_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "payables_organization_id_fkey"
             columns: ["organization_id"]
@@ -1128,6 +1227,7 @@ export type Database = {
       }
       tasks: {
         Row: {
+          completed_at: string | null
           created_at: string
           description: string | null
           due_date: string | null
@@ -1141,6 +1241,7 @@ export type Database = {
           title: string
         }
         Insert: {
+          completed_at?: string | null
           created_at?: string
           description?: string | null
           due_date?: string | null
@@ -1154,6 +1255,7 @@ export type Database = {
           title: string
         }
         Update: {
+          completed_at?: string | null
           created_at?: string
           description?: string | null
           due_date?: string | null
