@@ -1,4 +1,5 @@
-import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { roleCan, useOrg } from "./org";
 import type { Row } from "./db";
@@ -8,6 +9,19 @@ export function useUnitReport(manager = false) {
   const o = useOrg();
   const units = o.orgs.filter(u => roleCan(u.role, o.isSuperAdmin, manager ? "approve" : "finance"));
   const ids = units.map(u => u.id).sort();
+  const qc = useQueryClient();
+  const unitKey = ids.join(",");
+  useEffect(() => {
+    if (!unitKey) return;
+    const channel = supabase.channel(`unit-report-${Math.random().toString(36).slice(2)}`);
+    for (const id of unitKey.split(",")) {
+      for (const table of ["payments", "payable_payments", "receivables", "payables", "goals", "leads", "tasks", "projects", "time_entries"]) {
+        channel.on("postgres_changes", { event: "*", schema: "public", table, filter: `organization_id=eq.${id}` }, () => { void qc.invalidateQueries({ queryKey: ["unit-report"] }); });
+      }
+    }
+    channel.subscribe();
+    return () => { void supabase.removeChannel(channel); };
+  }, [unitKey, qc]);
   const query = useQuery({
     queryKey: ["unit-report", o.userId, manager, ...ids], enabled: ids.length > 0,
     refetchInterval: 15000,

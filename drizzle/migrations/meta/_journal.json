@@ -50,6 +50,13 @@
       "when": 1795381427457,
       "tag": "0006_unit_goal_progress",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795384888065,
+      "tag": "0007_register_financial_entry",
+      "breakpoints": true
     }
   ]
 }

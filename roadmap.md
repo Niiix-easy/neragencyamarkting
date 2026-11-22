@@ -1,4 +1,7 @@
 # Roadmap — migração NER AGENCY OS
+- [x] Tela de lançamentos: cadastro atômico de receitas/custos e pagamentos, filtros e exportação; P&L e gráficos recebem eventos ao vivo por unidade, com fallback de 15 segundos
+- [x] Pedido de planilha real alterado pelo usuário para testes: reutilizar unidades, metas, projetos e lançamentos existentes no gestor, sem duplicação nem apresentá-los como reais
+- [x] Novo cadastro conferido no navegador com receita TESTE de 123,45 e custo TESTE de 23,45 na Matriz; resultado acumulado P&L/CSV/PDF = 29.610 e mensal consolidado novembro = 24.260; 32 testes passando, registros de teste preservados conforme solicitado
 - [x] Receita e P&L mensal: gráficos, despesas pagas e resultado por unidade, desvios de receita frente às metas; 30 testes e navegador conferidos. Novembro: Matriz receita 24.100 − despesas 4.090 = resultado 20.010; Filial 8.000 − 3.850 = 4.150; total 24.160. Filtros e celular conferidos, dados atuais incluem testes
 - [x] Usuário solicitou versão de teste da receita e P&L mensal: reutilizados lançamentos e metas existentes da Matriz e Filial SP, sem duplicação; aviso de dados de teste preservado e metas de receita de novembro reconfirmadas em R$ 1.000 por unidade
 - [x] Pedido de dados reais alterado pelo usuário para testes: reutilizar lançamentos, metas e projetos existentes da Matriz e Filial SP sem duplicação e sem apresentá-los como reais

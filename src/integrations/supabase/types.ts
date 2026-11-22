@@ -1501,6 +1501,22 @@ export type Database = {
         Args: { _org: string; _uid: string }
         Returns: Database["public"]["Enums"]["app_role"]
       }
+      register_financial_entry: {
+        Args: {
+          _amount: number
+          _category?: string
+          _client?: string
+          _description: string
+          _due: string
+          _id: string
+          _kind: string
+          _method?: string
+          _org: string
+          _paid?: string
+          _party?: string
+        }
+        Returns: string
+      }
       unit_goal_progress: {
         Args: { _month: string; _org: string }
         Returns: {

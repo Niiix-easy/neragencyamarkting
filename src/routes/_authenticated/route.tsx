@@ -37,6 +37,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { to: "/propostas", label: "Propostas", icon: FileText },
       { to: "/contratos", label: "Contratos", icon: FileCheck },
       { to: "/financeiro", label: "Financeiro & P&L", icon: DollarSign, area: "finance" },
+      { to: "/lancamentos", label: "Lançamentos", icon: Receipt, area: "finance" },
       { to: "/receita", label: "Receita & P&L mensal", icon: BarChart3, area: "finance" },
       { to: "/pagamentos", label: "Cobranças & Pagamentos", icon: CreditCard, area: "finance" },
       { to: "/contas-a-pagar", label: "Contas a pagar", icon: Receipt, area: "finance" },

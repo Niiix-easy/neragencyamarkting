@@ -27,6 +27,7 @@ import { Route as AuthenticatedEquipeRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedFinanceiroRouteImport } from './routes/_authenticated/financeiro'
 import { Route as AuthenticatedGestorRouteImport } from './routes/_authenticated/gestor'
 import { Route as AuthenticatedHorasRouteImport } from './routes/_authenticated/horas'
+import { Route as AuthenticatedLancamentosRouteImport } from './routes/_authenticated/lancamentos'
 import { Route as AuthenticatedMetasRouteImport } from './routes/_authenticated/metas'
 import { Route as AuthenticatedMinhaAreaRouteImport } from './routes/_authenticated/minha-area'
 import { Route as AuthenticatedMinhasMetasRouteImport } from './routes/_authenticated/minhas-metas'
@@ -133,6 +134,12 @@ const AuthenticatedHorasRoute = AuthenticatedHorasRouteImport.update({
   path: '/horas',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedLancamentosRoute =
+  AuthenticatedLancamentosRouteImport.update({
+    id: '/lancamentos',
+    path: '/lancamentos',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedMetasRoute = AuthenticatedMetasRouteImport.update({
   id: '/metas',
   path: '/metas',
@@ -219,6 +226,7 @@ export interface FileRoutesByFullPath {
   '/financeiro': typeof AuthenticatedFinanceiroRoute
   '/gestor': typeof AuthenticatedGestorRoute
   '/horas': typeof AuthenticatedHorasRoute
+  '/lancamentos': typeof AuthenticatedLancamentosRoute
   '/metas': typeof AuthenticatedMetasRoute
   '/minha-area': typeof AuthenticatedMinhaAreaRoute
   '/minhas-metas': typeof AuthenticatedMinhasMetasRoute
@@ -251,6 +259,7 @@ export interface FileRoutesByTo {
   '/financeiro': typeof AuthenticatedFinanceiroRoute
   '/gestor': typeof AuthenticatedGestorRoute
   '/horas': typeof AuthenticatedHorasRoute
+  '/lancamentos': typeof AuthenticatedLancamentosRoute
   '/metas': typeof AuthenticatedMetasRoute
   '/minha-area': typeof AuthenticatedMinhaAreaRoute
   '/minhas-metas': typeof AuthenticatedMinhasMetasRoute
@@ -285,6 +294,7 @@ export interface FileRoutesById {
   '/_authenticated/financeiro': typeof AuthenticatedFinanceiroRoute
   '/_authenticated/gestor': typeof AuthenticatedGestorRoute
   '/_authenticated/horas': typeof AuthenticatedHorasRoute
+  '/_authenticated/lancamentos': typeof AuthenticatedLancamentosRoute
   '/_authenticated/metas': typeof AuthenticatedMetasRoute
   '/_authenticated/minha-area': typeof AuthenticatedMinhaAreaRoute
   '/_authenticated/minhas-metas': typeof AuthenticatedMinhasMetasRoute
@@ -319,6 +329,7 @@ export interface FileRouteTypes {
     | '/financeiro'
     | '/gestor'
     | '/horas'
+    | '/lancamentos'
     | '/metas'
     | '/minha-area'
     | '/minhas-metas'
@@ -351,6 +362,7 @@ export interface FileRouteTypes {
     | '/financeiro'
     | '/gestor'
     | '/horas'
+    | '/lancamentos'
     | '/metas'
     | '/minha-area'
     | '/minhas-metas'
@@ -384,6 +396,7 @@ export interface FileRouteTypes {
     | '/_authenticated/financeiro'
     | '/_authenticated/gestor'
     | '/_authenticated/horas'
+    | '/_authenticated/lancamentos'
     | '/_authenticated/metas'
     | '/_authenticated/minha-area'
     | '/_authenticated/minhas-metas'
@@ -534,6 +547,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedHorasRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/lancamentos': {
+      id: '/_authenticated/lancamentos'
+      path: '/lancamentos'
+      fullPath: '/lancamentos'
+      preLoaderRoute: typeof AuthenticatedLancamentosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/metas': {
       id: '/_authenticated/metas'
       path: '/metas'
@@ -643,6 +663,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedFinanceiroRoute: typeof AuthenticatedFinanceiroRoute
   AuthenticatedGestorRoute: typeof AuthenticatedGestorRoute
   AuthenticatedHorasRoute: typeof AuthenticatedHorasRoute
+  AuthenticatedLancamentosRoute: typeof AuthenticatedLancamentosRoute
   AuthenticatedMetasRoute: typeof AuthenticatedMetasRoute
   AuthenticatedMinhaAreaRoute: typeof AuthenticatedMinhaAreaRoute
   AuthenticatedMinhasMetasRoute: typeof AuthenticatedMinhasMetasRoute
@@ -673,6 +694,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedFinanceiroRoute: AuthenticatedFinanceiroRoute,
   AuthenticatedGestorRoute: AuthenticatedGestorRoute,
   AuthenticatedHorasRoute: AuthenticatedHorasRoute,
+  AuthenticatedLancamentosRoute: AuthenticatedLancamentosRoute,
   AuthenticatedMetasRoute: AuthenticatedMetasRoute,
   AuthenticatedMinhaAreaRoute: AuthenticatedMinhaAreaRoute,
   AuthenticatedMinhasMetasRoute: AuthenticatedMinhasMetasRoute,

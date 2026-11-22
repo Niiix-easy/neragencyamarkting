@@ -11,7 +11,10 @@ export function useLiveTables(tables: TableName[], orgId: string | undefined) {
     if (!orgId) return;
     const ch = supabase.channel(`live-${key}-${Math.random().toString(36).slice(2)}`);
     for (const table of tables) {
-      ch.on("postgres_changes", { event: "*", schema: "public", table, filter: `organization_id=eq.${orgId}` }, () => qc.invalidateQueries({ queryKey: [table] }));
+      ch.on("postgres_changes", { event: "*", schema: "public", table, filter: `organization_id=eq.${orgId}` }, () => {
+        void qc.invalidateQueries({ queryKey: [table] });
+        void qc.invalidateQueries({ queryKey: ["unit-report"] });
+      });
     }
     ch.subscribe();
     return () => { void supabase.removeChannel(ch); };
