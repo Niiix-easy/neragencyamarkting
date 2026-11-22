@@ -1,4 +1,6 @@
 # Roadmap — migração NER AGENCY OS
+- [x] Receita e P&L mensal: gráficos, despesas pagas e resultado por unidade, desvios de receita frente às metas; 30 testes e navegador conferidos. Novembro: Matriz receita 24.100 − despesas 4.090 = resultado 20.010; Filial 8.000 − 3.850 = 4.150; total 24.160. Filtros e celular conferidos, dados atuais incluem testes
+- [ ] Substituir testes por lançamentos e metas reais na tela mensal — aguardando dados reais do usuário; não inventar nem renomear testes como reais
 - [x] Pedido de dados reais alterado pelo usuário para testes: reutilizar lançamentos, metas e projetos existentes da Matriz e Filial SP sem duplicação e sem apresentá-los como reais
 - [x] Comparação receita/metas por unidade: linhas de meta no gráfico e tabela de desvios em R$/%. Testes e navegador conferidos: novembro Matriz +23.100 (+2.310%), Filial +7.000 (+700%), usando os dados de teste existentes
 - [x] Novo pedido de projetos reais alterado pelo usuário para testes: reutilizados Campanha de verão Lumina (Matriz) e Cardápio digital Bella Vista (Filial), sem duplicação; saldos reconfirmados em 10.200 / 4.200

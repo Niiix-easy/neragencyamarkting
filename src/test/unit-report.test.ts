@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { emptyUnitData, monthlyRevenue, unitReport } from "@/lib/unit-report";
+import { emptyUnitData, monthlyPnl, monthlyRevenue, unitReport } from "@/lib/unit-report";
 import { roleCan } from "@/lib/org";
 
 describe("receita mensal por unidade", () => {
@@ -18,6 +18,21 @@ describe("receita mensal por unidade", () => {
   });
   it("unit filter excludes the other unit from consolidated revenue", () => {
     expect(monthlyRevenue("2026", units.filter(u => u.id === "org-2"), payments).find(r => r.month === "2026-11")?.total).toBe(500);
+  });
+  it("monthly P&L subtracts paid expenses in their payment month and preserves unit isolation", () => {
+    const expenses = [
+      { organization_id: "org-1", amount: 300, paid_at: "2026-11-02" },
+      { organization_id: "org-1", amount: 200, paid_at: "2026-10-31" },
+      { organization_id: "org-2", amount: 600, paid_at: "2026-11-10" },
+      { organization_id: "org-1", amount: 9000, paid_at: "2025-11-10" },
+    ];
+    const rows = monthlyPnl("2026", units, payments, expenses);
+    const november = rows.find(r => r.month === "2026-11");
+    expect(november).toMatchObject({ total: 1500, paid: 900, result: 600 });
+    expect(november?.comparisons.find(c => c.id === "org-1")).toMatchObject({ revenue: 1000, paid: 300, result: 700 });
+    expect(november?.comparisons.find(c => c.id === "org-2")).toMatchObject({ revenue: 500, paid: 600, result: -100 });
+    expect(rows.find(r => r.month === "2026-10")?.result).toBe(500);
+    expect(monthlyPnl("2026", units.filter(u => u.id === "org-2"), payments, expenses).find(r => r.month === "2026-11")).toMatchObject({ total: 500, paid: 600, result: -100 });
   });
   it("compares each unit with its own monthly target using signed deviations", () => {
     const goals = [{organization_id:"org-1", month:"2026-11", revenue_target:2000}, {organization_id:"org-2", month:"2026-11", revenue_target:400}];

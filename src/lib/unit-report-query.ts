@@ -22,10 +22,10 @@ export function useUnitReport(manager = false) {
           if (batch.length < 1000) return rows;
         }
       }
-      const [payments, receivables, payables, commissions, goals, leads, tasks, projects, time_entries] = await Promise.all([
-        read("payments"), read("receivables"), read("payables"), read("commissions"), read("goals"), read("leads"), read("tasks"), read("projects"), read("time_entries"),
+      const [payments, payable_payments, receivables, payables, commissions, goals, leads, tasks, projects, time_entries] = await Promise.all([
+        read("payments"), read("payable_payments"), read("receivables"), read("payables"), read("commissions"), read("goals"), read("leads"), read("tasks"), read("projects"), read("time_entries"),
       ]);
-      return { payments, receivables, payables, commissions, goals, leads, tasks, projects, time_entries };
+      return { payments, payable_payments, receivables, payables, commissions, goals, leads, tasks, projects, time_entries };
     },
   });
   return { ...query, units, data: query.data ?? emptyUnitData };

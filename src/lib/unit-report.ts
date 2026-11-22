@@ -3,11 +3,11 @@ import { financeSummary } from "./finance";
 import { monthKpis, projectBalance } from "./ops";
 
 export type UnitData = {
-  payments: Row<"payments">[]; receivables: Row<"receivables">[]; payables: Row<"payables">[];
+  payments: Row<"payments">[]; payable_payments: Row<"payable_payments">[]; receivables: Row<"receivables">[]; payables: Row<"payables">[];
   commissions: Row<"commissions">[]; goals: Row<"goals">[]; leads: Row<"leads">[];
   tasks: Row<"tasks">[]; projects: Row<"projects">[]; time_entries: Row<"time_entries">[];
 };
-export const emptyUnitData: UnitData = { payments: [], receivables: [], payables: [], commissions: [], goals: [], leads: [], tasks: [], projects: [], time_entries: [] };
+export const emptyUnitData: UnitData = { payments: [], payable_payments: [], receivables: [], payables: [], commissions: [], goals: [], leads: [], tasks: [], projects: [], time_entries: [] };
 export function monthlyRevenue(year: string, units: { id: string; name: string }[], payments: Pick<Row<"payments">, "organization_id" | "paid_at" | "amount">[], goals: Pick<Row<"goals">, "organization_id" | "month" | "revenue_target">[] = []) {
   return Array.from({ length: 12 }, (_, i) => {
     const month = `${year}-${String(i + 1).padStart(2, "0")}`;
@@ -20,6 +20,17 @@ export function monthlyRevenue(year: string, units: { id: string; name: string }
     });
     const targets = Object.fromEntries(comparisons.map(c => [`target_${c.id}`, c.target]));
     return { month, label: new Date(`${month}-01T12:00:00Z`).toLocaleDateString("pt-BR", { month: "short", timeZone: "UTC" }), values, targets, comparisons, total: Object.values(values).reduce((a,b) => a+b, 0) };
+  });
+}
+/** Realized cash P&L uses actual transaction dates, never due dates or unpaid obligations. */
+export function monthlyPnl(year: string, units: { id: string; name: string }[], payments: Pick<Row<"payments">, "organization_id" | "paid_at" | "amount">[], expenses: Pick<Row<"payable_payments">, "organization_id" | "paid_at" | "amount">[], goals: Pick<Row<"goals">, "organization_id" | "month" | "revenue_target">[] = []) {
+  return monthlyRevenue(year, units, payments, goals).map(row => {
+    const comparisons = row.comparisons.map(c => {
+      const paid = expenses.filter(p => p.organization_id === c.id && p.paid_at.slice(0, 7) === row.month).reduce((sum, p) => sum + Number(p.amount), 0);
+      return { ...c, paid, result: c.revenue - paid };
+    });
+    const paid = comparisons.reduce((sum, c) => sum + c.paid, 0);
+    return { ...row, comparisons, paid, result: row.total - paid, results: Object.fromEntries(comparisons.map(c => [`result_${c.id}`, c.result])) };
   });
 }
 export function unitReport(id: string, month: string, data: UnitData) {
