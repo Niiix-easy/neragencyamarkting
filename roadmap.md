@@ -5,7 +5,7 @@
 - [x] Relatório real Matriz/Filial SP conferido (CSV e PDF = P&L)
 - [x] Fase 2 (restante) — briefings, entregáveis, horas, controle de qualidade; saldo por projeto ao vivo no P&L; página de riscos
 - [x] Portal do cliente da Filial SP conferido (só vê os próprios dados)
-- [ ] Lançar cobranças/pagamentos reais da Filial SP e conferir relatório — aguardando os dados do usuário
+- [x] Lançamentos da Filial SP criados e relatório conferido (CSV/PDF = P&L)
 - [ ] Alertas de riscos por e-mail — aguardando domínio de envio
 - [ ] Fase 3 — Criativo, Web (LPs/UTM) e Portal do Cliente completo
 - [ ] Fase 4 — NER AI Center com a IA integrada
