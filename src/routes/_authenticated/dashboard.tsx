@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { PageHeader, StatCard, StatusBadge } from "@/components/ner/PageHeader";
 import { useOrg } from "@/lib/org";
+import { CashPanel } from "@/components/ner/CashPanel";
 import { useOrgTable } from "@/lib/db";
 import { financeSummary } from "@/lib/finance";
 import { STAGES } from "@/lib/pipeline";
@@ -36,6 +37,7 @@ function AgencyDashboard() {
   return (
     <div>
       <PageHeader title={`Olá, ${fullName.split(" ")[0]}`} subtitle={`Visão executiva · ${org?.name}`} />
+      <CashPanel />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="MRR da carteira" value={brl(mrr)} hint={`${active.length} clientes ativos`} />
         <StatCard label="Pipeline em aberto" value={brl(pipe)} hint={`${open.length} oportunidades`} tone="warning" />

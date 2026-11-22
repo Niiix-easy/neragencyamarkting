@@ -42,6 +42,8 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { to: "/kpis-mensais", label: "KPIs mensais", icon: Gauge, area: "finance" },
       { to: "/fluxo-de-caixa", label: "Fluxo de caixa", icon: DollarSign, area: "finance" },
       { to: "/cobrancas-em-aberto", label: "Cobranças em aberto", icon: Receipt, area: "finance" },
+      { to: "/despesas", label: "Despesas por mês", icon: Receipt, area: "finance" },
+      { to: "/clientes-por-unidade", label: "Clientes por unidade", icon: Users, area: "finance" },
       { to: "/alertas", label: "Alertas de metas", icon: BellRing, area: "finance" },
       { to: "/pagamentos", label: "Cobranças & Pagamentos", icon: CreditCard, area: "finance" },
       { to: "/contas-a-pagar", label: "Contas a pagar", icon: Receipt, area: "finance" },

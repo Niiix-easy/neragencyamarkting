@@ -37,3 +37,4 @@
 - [x] Tela Alertas de metas por unidade (aviso a partir de 80% de receita e tarefas)
 - [x] Importar planilha (.xlsx/.csv) em Lançamentos
 - [ ] Painel do gestor com dados reais — aguardando planilha real do usuário (hoje usa dados de teste)
+- [x] Planilha de teste (4 linhas "TESTE PLANILHA") importada na Matriz; recebimento conferido em caixa e P&L

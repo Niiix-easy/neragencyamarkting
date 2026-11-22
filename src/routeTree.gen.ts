@@ -19,12 +19,14 @@ import { Route as AuthenticatedBriefingsRouteImport } from './routes/_authentica
 import { Route as AuthenticatedChamadosRouteImport } from './routes/_authenticated/chamados'
 import { Route as AuthenticatedClientesRouteImport } from './routes/_authenticated/clientes'
 import { Route as AuthenticatedClientesInternosRouteImport } from './routes/_authenticated/clientes-internos'
+import { Route as AuthenticatedClientesPorUnidadeRouteImport } from './routes/_authenticated/clientes-por-unidade'
 import { Route as AuthenticatedCobrancasEmAbertoRouteImport } from './routes/_authenticated/cobrancas-em-aberto'
 import { Route as AuthenticatedContasAPagarRouteImport } from './routes/_authenticated/contas-a-pagar'
 import { Route as AuthenticatedContratosRouteImport } from './routes/_authenticated/contratos'
 import { Route as AuthenticatedCrmRouteImport } from './routes/_authenticated/crm'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedDesempenhoRouteImport } from './routes/_authenticated/desempenho'
+import { Route as AuthenticatedDespesasRouteImport } from './routes/_authenticated/despesas'
 import { Route as AuthenticatedEntregaveisRouteImport } from './routes/_authenticated/entregaveis'
 import { Route as AuthenticatedEquipeRouteImport } from './routes/_authenticated/equipe'
 import { Route as AuthenticatedFinanceiroRouteImport } from './routes/_authenticated/financeiro'
@@ -97,6 +99,12 @@ const AuthenticatedClientesInternosRoute =
     path: '/clientes-internos',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedClientesPorUnidadeRoute =
+  AuthenticatedClientesPorUnidadeRouteImport.update({
+    id: '/clientes-por-unidade',
+    path: '/clientes-por-unidade',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedCobrancasEmAbertoRoute =
   AuthenticatedCobrancasEmAbertoRouteImport.update({
     id: '/cobrancas-em-aberto',
@@ -127,6 +135,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
 const AuthenticatedDesempenhoRoute = AuthenticatedDesempenhoRouteImport.update({
   id: '/desempenho',
   path: '/desempenho',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDespesasRoute = AuthenticatedDespesasRouteImport.update({
+  id: '/despesas',
+  path: '/despesas',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedEntregaveisRoute =
@@ -251,12 +264,14 @@ export interface FileRoutesByFullPath {
   '/chamados': typeof AuthenticatedChamadosRoute
   '/clientes': typeof AuthenticatedClientesRoute
   '/clientes-internos': typeof AuthenticatedClientesInternosRoute
+  '/clientes-por-unidade': typeof AuthenticatedClientesPorUnidadeRoute
   '/cobrancas-em-aberto': typeof AuthenticatedCobrancasEmAbertoRoute
   '/contas-a-pagar': typeof AuthenticatedContasAPagarRoute
   '/contratos': typeof AuthenticatedContratosRoute
   '/crm': typeof AuthenticatedCrmRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/desempenho': typeof AuthenticatedDesempenhoRoute
+  '/despesas': typeof AuthenticatedDespesasRoute
   '/entregaveis': typeof AuthenticatedEntregaveisRoute
   '/equipe': typeof AuthenticatedEquipeRoute
   '/financeiro': typeof AuthenticatedFinanceiroRoute
@@ -289,12 +304,14 @@ export interface FileRoutesByTo {
   '/chamados': typeof AuthenticatedChamadosRoute
   '/clientes': typeof AuthenticatedClientesRoute
   '/clientes-internos': typeof AuthenticatedClientesInternosRoute
+  '/clientes-por-unidade': typeof AuthenticatedClientesPorUnidadeRoute
   '/cobrancas-em-aberto': typeof AuthenticatedCobrancasEmAbertoRoute
   '/contas-a-pagar': typeof AuthenticatedContasAPagarRoute
   '/contratos': typeof AuthenticatedContratosRoute
   '/crm': typeof AuthenticatedCrmRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/desempenho': typeof AuthenticatedDesempenhoRoute
+  '/despesas': typeof AuthenticatedDespesasRoute
   '/entregaveis': typeof AuthenticatedEntregaveisRoute
   '/equipe': typeof AuthenticatedEquipeRoute
   '/financeiro': typeof AuthenticatedFinanceiroRoute
@@ -329,12 +346,14 @@ export interface FileRoutesById {
   '/_authenticated/chamados': typeof AuthenticatedChamadosRoute
   '/_authenticated/clientes': typeof AuthenticatedClientesRoute
   '/_authenticated/clientes-internos': typeof AuthenticatedClientesInternosRoute
+  '/_authenticated/clientes-por-unidade': typeof AuthenticatedClientesPorUnidadeRoute
   '/_authenticated/cobrancas-em-aberto': typeof AuthenticatedCobrancasEmAbertoRoute
   '/_authenticated/contas-a-pagar': typeof AuthenticatedContasAPagarRoute
   '/_authenticated/contratos': typeof AuthenticatedContratosRoute
   '/_authenticated/crm': typeof AuthenticatedCrmRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/desempenho': typeof AuthenticatedDesempenhoRoute
+  '/_authenticated/despesas': typeof AuthenticatedDespesasRoute
   '/_authenticated/entregaveis': typeof AuthenticatedEntregaveisRoute
   '/_authenticated/equipe': typeof AuthenticatedEquipeRoute
   '/_authenticated/financeiro': typeof AuthenticatedFinanceiroRoute
@@ -369,12 +388,14 @@ export interface FileRouteTypes {
     | '/chamados'
     | '/clientes'
     | '/clientes-internos'
+    | '/clientes-por-unidade'
     | '/cobrancas-em-aberto'
     | '/contas-a-pagar'
     | '/contratos'
     | '/crm'
     | '/dashboard'
     | '/desempenho'
+    | '/despesas'
     | '/entregaveis'
     | '/equipe'
     | '/financeiro'
@@ -407,12 +428,14 @@ export interface FileRouteTypes {
     | '/chamados'
     | '/clientes'
     | '/clientes-internos'
+    | '/clientes-por-unidade'
     | '/cobrancas-em-aberto'
     | '/contas-a-pagar'
     | '/contratos'
     | '/crm'
     | '/dashboard'
     | '/desempenho'
+    | '/despesas'
     | '/entregaveis'
     | '/equipe'
     | '/financeiro'
@@ -446,12 +469,14 @@ export interface FileRouteTypes {
     | '/_authenticated/chamados'
     | '/_authenticated/clientes'
     | '/_authenticated/clientes-internos'
+    | '/_authenticated/clientes-por-unidade'
     | '/_authenticated/cobrancas-em-aberto'
     | '/_authenticated/contas-a-pagar'
     | '/_authenticated/contratos'
     | '/_authenticated/crm'
     | '/_authenticated/dashboard'
     | '/_authenticated/desempenho'
+    | '/_authenticated/despesas'
     | '/_authenticated/entregaveis'
     | '/_authenticated/equipe'
     | '/_authenticated/financeiro'
@@ -554,6 +579,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedClientesInternosRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/clientes-por-unidade': {
+      id: '/_authenticated/clientes-por-unidade'
+      path: '/clientes-por-unidade'
+      fullPath: '/clientes-por-unidade'
+      preLoaderRoute: typeof AuthenticatedClientesPorUnidadeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/cobrancas-em-aberto': {
       id: '/_authenticated/cobrancas-em-aberto'
       path: '/cobrancas-em-aberto'
@@ -594,6 +626,13 @@ declare module '@tanstack/react-router' {
       path: '/desempenho'
       fullPath: '/desempenho'
       preLoaderRoute: typeof AuthenticatedDesempenhoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/despesas': {
+      id: '/_authenticated/despesas'
+      path: '/despesas'
+      fullPath: '/despesas'
+      preLoaderRoute: typeof AuthenticatedDespesasRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/entregaveis': {
@@ -753,12 +792,14 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedChamadosRoute: typeof AuthenticatedChamadosRoute
   AuthenticatedClientesRoute: typeof AuthenticatedClientesRoute
   AuthenticatedClientesInternosRoute: typeof AuthenticatedClientesInternosRoute
+  AuthenticatedClientesPorUnidadeRoute: typeof AuthenticatedClientesPorUnidadeRoute
   AuthenticatedCobrancasEmAbertoRoute: typeof AuthenticatedCobrancasEmAbertoRoute
   AuthenticatedContasAPagarRoute: typeof AuthenticatedContasAPagarRoute
   AuthenticatedContratosRoute: typeof AuthenticatedContratosRoute
   AuthenticatedCrmRoute: typeof AuthenticatedCrmRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedDesempenhoRoute: typeof AuthenticatedDesempenhoRoute
+  AuthenticatedDespesasRoute: typeof AuthenticatedDespesasRoute
   AuthenticatedEntregaveisRoute: typeof AuthenticatedEntregaveisRoute
   AuthenticatedEquipeRoute: typeof AuthenticatedEquipeRoute
   AuthenticatedFinanceiroRoute: typeof AuthenticatedFinanceiroRoute
@@ -789,12 +830,14 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedChamadosRoute: AuthenticatedChamadosRoute,
   AuthenticatedClientesRoute: AuthenticatedClientesRoute,
   AuthenticatedClientesInternosRoute: AuthenticatedClientesInternosRoute,
+  AuthenticatedClientesPorUnidadeRoute: AuthenticatedClientesPorUnidadeRoute,
   AuthenticatedCobrancasEmAbertoRoute: AuthenticatedCobrancasEmAbertoRoute,
   AuthenticatedContasAPagarRoute: AuthenticatedContasAPagarRoute,
   AuthenticatedContratosRoute: AuthenticatedContratosRoute,
   AuthenticatedCrmRoute: AuthenticatedCrmRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedDesempenhoRoute: AuthenticatedDesempenhoRoute,
+  AuthenticatedDespesasRoute: AuthenticatedDespesasRoute,
   AuthenticatedEntregaveisRoute: AuthenticatedEntregaveisRoute,
   AuthenticatedEquipeRoute: AuthenticatedEquipeRoute,
   AuthenticatedFinanceiroRoute: AuthenticatedFinanceiroRoute,
