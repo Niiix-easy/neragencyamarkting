@@ -26,7 +26,7 @@ export const Route = createFileRoute("/_authenticated")({
 
 type NavItem = { to: string; label: string; icon: typeof LayoutDashboard; area?: Area; staffOnly?: boolean };
 const NAV: { group: string; items: NavItem[] }[] = [
-  { group: "", items: [{ to: "/dashboard", label: "Dashboard Executivo", icon: LayoutDashboard }, { to: "/minha-area", label: "Minha área", icon: Home, area: "portal" }] },
+  { group: "", items: [{ to: "/dashboard", label: "Dashboard Executivo", icon: LayoutDashboard }, { to: "/minha-area", label: "Minha área", icon: Home, area: "portal" }, { to: "/minhas-metas", label: "Metas da unidade", icon: Home, area: "portal" }] },
   {
     group: "NER Business",
     items: [

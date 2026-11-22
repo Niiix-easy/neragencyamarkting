@@ -43,6 +43,13 @@
       "when": 1795381188370,
       "tag": "0005_payables_payments_goals",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795381427457,
+      "tag": "0006_unit_goal_progress",
+      "breakpoints": true
     }
   ]
 }
