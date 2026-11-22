@@ -15,7 +15,7 @@ export function useUnitReport(manager = false, operations = false) {
     if (!unitKey) return;
     const channel = supabase.channel(`unit-report-${Math.random().toString(36).slice(2)}`);
     for (const id of unitKey.split(",")) {
-      for (const table of (operations ? ["goals", "leads", "tasks"] : ["payments", "payable_payments", "receivables", "payables", "goals", "leads", "tasks", "projects", "time_entries", "deliverables"])) {
+      for (const table of (operations ? ["goals", "leads", "tasks", "projects", "deliverables", "project_goals"] : ["payments", "payable_payments", "receivables", "payables", "goals", "leads", "tasks", "projects", "time_entries", "deliverables", "project_goals"])) {
         channel.on("postgres_changes", { event: "*", schema: "public", table, filter: `organization_id=eq.${id}` }, () => { void qc.invalidateQueries({ queryKey: ["unit-report"] }); });
       }
     }
@@ -37,13 +37,13 @@ export function useUnitReport(manager = false, operations = false) {
         }
       }
       if (operations) {
-        const [goals, leads, tasks] = await Promise.all([read("goals"), read("leads"), read("tasks")]);
-        return { ...emptyUnitData, goals, leads, tasks };
+        const [goals, leads, tasks, projects, deliverables, project_goals] = await Promise.all([read("goals"), read("leads"), read("tasks"), read("projects"), read("deliverables"), read("project_goals")]);
+        return { ...emptyUnitData, goals, leads, tasks, projects, deliverables, project_goals };
       }
-      const [payments, payable_payments, receivables, payables, commissions, goals, leads, tasks, projects, time_entries, deliverables] = await Promise.all([
-        read("payments"), read("payable_payments"), read("receivables"), read("payables"), read("commissions"), read("goals"), read("leads"), read("tasks"), read("projects"), read("time_entries"), read("deliverables"),
+      const [payments, payable_payments, receivables, payables, commissions, goals, leads, tasks, projects, time_entries, deliverables, project_goals] = await Promise.all([
+        read("payments"), read("payable_payments"), read("receivables"), read("payables"), read("commissions"), read("goals"), read("leads"), read("tasks"), read("projects"), read("time_entries"), read("deliverables"), read("project_goals"),
       ]);
-      return { payments, payable_payments, receivables, payables, commissions, goals, leads, tasks, projects, time_entries, deliverables };
+      return { payments, payable_payments, receivables, payables, commissions, goals, leads, tasks, projects, time_entries, deliverables, project_goals };
     },
   });
   return { ...query, units, data: query.data ?? emptyUnitData };

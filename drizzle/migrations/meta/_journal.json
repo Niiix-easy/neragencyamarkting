@@ -57,6 +57,13 @@
       "when": 1795384888065,
       "tag": "0007_register_financial_entry",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795389752193,
+      "tag": "0008_project_monthly_goals",
+      "breakpoints": true
     }
   ]
 }

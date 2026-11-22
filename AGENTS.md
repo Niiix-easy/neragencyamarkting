@@ -30,6 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## NER AGENCY OS (migrated from github.com/Niiix-easy/Ner-agencia)
+- Monthly project goals are admin-written staff-readable organization-scoped project_goals; task progress uses completion month and delivered-item progress uses due month with Concluído status. Why: operational targets must not fabricate project revenue or change unit goal semantics.
+- Cash-panel open expenses are unpaid non-canceled balances per organization; paid outflows continue to come exclusively from payable_payments. Why: obligations are not cash movements.
 - Client project delivery reads organization-scoped deliverables; only Concluído is delivered and canceled items are excluded, without changing task/revenue goal semantics. Why: approval is not delivery and existing goals remain comparable.
 - Cash history reuses cashFlow and excludes future months, carrying prior-year paid balances forward. Why: historical balances must match P&L cash movements, not forecasts.
 - Expense alerts derive from unpaid balances and UTC calendar due dates, including overdue items and the next seven days. Why: settled expenses must stop alerting after payment.
@@ -48,5 +50,5 @@ use the editor.
 - Multi-unit staff reports use paginated RLS-scoped browser reads and refresh every 15 seconds; monthly revenue uses payment dates, while manager P&L reuses accumulated financeSummary. Why: avoid truncation and preserve existing financial semantics without exposing units outside the user's permissions.
 - Monthly cash P&L uses payments minus payable_payments grouped by transaction date and organization; deviations compare received revenue with revenue_target, not a fabricated profit target. Why: isolate units and avoid assigning pending obligations or accumulated totals to a month.
 - Financial entry creation uses an invoker SQL RPC to atomically create an obligation and optional full payment under existing RLS; multi-unit reports subscribe to scoped financial events with polling fallback. Why: prevent partial saves and update all financial views from the same source.
-- Operational performance queries only leads, tasks and goals for staff-scoped units; monthly tasks include due or completion month, while hot-lead targets use the existing current-stock rule. Why: preserve goal semantics without granting financial reads to operations staff.
+- Operational performance queries leads, tasks, goals, projects, deliverables and project_goals for staff-scoped units; monthly tasks include due or completion month, while hot-lead targets use the existing current-stock rule. Why: support project goals without granting financial reads to operations staff.
 - Importação de planilha (.xlsx/.csv) em Lançamentos usa register_financial_entry por linha após pré-visualização no navegador. Why: mesma regra atômica do cadastro manual e RLS.

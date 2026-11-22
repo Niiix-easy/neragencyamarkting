@@ -1,0 +1,9 @@
+CREATE TABLE public.project_goals (id text PRIMARY KEY DEFAULT gen_random_uuid()::text, organization_id text NOT NULL REFERENCES public.organizations(id), project_id text NOT NULL REFERENCES public.projects(id), month text NOT NULL CHECK (month ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'), tasks_done_target integer NOT NULL DEFAULT 0 CHECK (tasks_done_target >= 0), deliverables_target integer NOT NULL DEFAULT 0 CHECK (deliverables_target >= 0), created_at timestamptz NOT NULL DEFAULT now(), UNIQUE (organization_id,project_id,month));
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.project_goals TO authenticated;
+GRANT ALL ON public.project_goals TO service_role;
+ALTER TABLE public.project_goals ENABLE ROW LEVEL SECURITY;
+CREATE POLICY project_goals_read ON public.project_goals FOR SELECT TO authenticated USING (public.is_org_staff(auth.uid(), organization_id));
+CREATE POLICY project_goals_insert ON public.project_goals FOR INSERT TO authenticated WITH CHECK (public.has_org_role(auth.uid(),organization_id,ARRAY['Administrador']::public.app_role[]) AND EXISTS (SELECT 1 FROM public.projects p WHERE p.id=project_id AND p.organization_id=project_goals.organization_id));
+CREATE POLICY project_goals_update ON public.project_goals FOR UPDATE TO authenticated USING (public.has_org_role(auth.uid(),organization_id,ARRAY['Administrador']::public.app_role[])) WITH CHECK (public.has_org_role(auth.uid(),organization_id,ARRAY['Administrador']::public.app_role[]) AND EXISTS (SELECT 1 FROM public.projects p WHERE p.id=project_id AND p.organization_id=project_goals.organization_id));
+CREATE POLICY project_goals_delete ON public.project_goals FOR DELETE TO authenticated USING (public.has_org_role(auth.uid(),organization_id,ARRAY['Administrador']::public.app_role[]));
+CREATE INDEX project_goals_org_month_idx ON public.project_goals(organization_id,month);

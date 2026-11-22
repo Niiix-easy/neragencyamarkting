@@ -1,4 +1,6 @@
 # Roadmap — migração NER AGENCY OS
+- [x] Metas mensais por unidade e projeto: edição, tarefas/entregas, progresso nos KPIs e alertas. Meta temporária de receita 35.000 mudou KPIs, alertas e desvio do P&L sem recarregar; meta original 1.000 restaurada. Meta temporária de projeto conferida em KPIs e alertas e removida; filtros e celular conferidos
+- [x] Caixa: despesas em aberto Matriz 9.650 / Filial 1.800; saídas pagas no mês 5.433 / 3.850 e saldo 41.240 conferidos no gráfico existente. Celular sem overflow, 51 testes passam, acesso temporário removido
 - [x] Clientes: orçamento, prazo, entregas concluídas e pendências por projeto; metas mensais da unidade preservadas. Conclusão temporária de entregável lida ao vivo e restaurada; filtro de mês e celular conferidos
 - [x] Alertas de despesas nos sete dias antes do vencimento, hoje e atrasadas, nas despesas e alertas; pagamento remove aviso automaticamente
 - [x] Histórico de caixa mensal com gráfico, saldo inicial/final, variação e separação por unidade; filtros de ano/unidade e celular conferidos

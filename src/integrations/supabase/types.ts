@@ -942,6 +942,51 @@ export type Database = {
         }
         Relationships: []
       }
+      project_goals: {
+        Row: {
+          created_at: string
+          deliverables_target: number
+          id: string
+          month: string
+          organization_id: string
+          project_id: string
+          tasks_done_target: number
+        }
+        Insert: {
+          created_at?: string
+          deliverables_target?: number
+          id?: string
+          month: string
+          organization_id: string
+          project_id: string
+          tasks_done_target?: number
+        }
+        Update: {
+          created_at?: string
+          deliverables_target?: number
+          id?: string
+          month?: string
+          organization_id?: string
+          project_id?: string
+          tasks_done_target?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "project_goals_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "project_goals_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       projects: {
         Row: {
           budget: number
