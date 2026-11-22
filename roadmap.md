@@ -1,4 +1,7 @@
 # Roadmap — migração NER AGENCY OS
+- [ ] Substituir lançamentos de teste da Matriz por reais e conferir P&L/CSV/PDF — aguardando lista ou planilha com valores e datas
+- [ ] Substituir projetos de exemplo/teste das duas unidades por reais e conferir saldos — aguardando projetos, prazos, orçamentos e custos
+- [ ] Definir metas reais das duas unidades e conferir progresso no mês escolhido — aguardando mês e três metas de cada unidade
 - [x] Criar lançamentos de teste da Matriz, conforme resposta do usuário, e conferir P&L/CSV/PDF: recebido 33.600, a receber 32.700, a pagar 9.650, resultado 29.510 (não são valores reais)
 - [x] Projetos TESTE criados nas duas unidades com briefings, entregáveis, tarefas e horas; saldos no P&L conferidos no navegador: Campanha Lumina 10.200 (12.000 − 1.800), Cardápio Bella Vista 4.200 (5.000 − 800); projetos anteriores preservados
 - [x] Conferir metas por unidade e mês dentro do app (Matriz out 32%/nov 44%, Filial out 30%/nov 40%); atualização automática do portal e acesso como Cliente conferidos
