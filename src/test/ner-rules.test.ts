@@ -115,6 +115,10 @@ describe("contas a pagar parciais", () => {
 });
 
 describe("metas", () => {
+  it("revenue progress uses the requested R$ 1000 target and caps at 100%", () => {
+    expect(pct(monthKpis("2026-11", [{ amount: 500, paid_at: "2026-11-03" }], [], []).revenue, 1000)).toBe(50);
+    expect(pct(monthKpis("2026-11", [{ amount: 1200, paid_at: "2026-11-03" }], [], []).revenue, 1000)).toBe(100);
+  });
   it("changing the month changes revenue progress against that month's target", () => {
     const payments = [{ amount: 9500, paid_at: "2026-10-14" }, { amount: 17500, paid_at: "2026-11-19" }];
     expect(pct(monthKpis("2026-10", payments, [], []).revenue, 30000)).toBe(32);
