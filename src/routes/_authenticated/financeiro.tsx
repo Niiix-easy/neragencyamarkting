@@ -10,6 +10,7 @@ import { brl, dateBR } from "@/lib/format";
 import { FinanceExport } from "@/components/ner/FinanceExport";
 import { useLiveTables } from "@/lib/live";
 import { ProjectBalances } from "@/components/ner/ProjectBalances";
+import { MonthlyFinancePlanning } from "@/components/ner/MonthlyFinancePlanning";
 
 export const Route = createFileRoute("/_authenticated/financeiro")({
   head: () => ({ meta: [{ title: "Financeiro & P&L — NER AGENCY OS" }, { name: "description", content: "Recebíveis, pagáveis, comissões e resultado." }, { property: "og:title", content: "Financeiro & P&L — NER AGENCY OS" }, { property: "og:description", content: "Recebíveis, pagáveis, comissões e resultado." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
@@ -37,6 +38,7 @@ function Page() {
         <StatCard label="Resultado realizado" value={brl(s.result)} hint={`Previsto: ${brl(s.forecast)}`} tone={s.result >= 0 ? "success" : "destructive"} />
       </div>
       <ProjectBalances />
+      <MonthlyFinancePlanning />
       <Tabs defaultValue="rec">
         <TabsList>
           <TabsTrigger value="rec">Recebíveis</TabsTrigger>

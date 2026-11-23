@@ -4,6 +4,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { financialDeviation, plannedPerformance } from "@/lib/financial-planning";
 import type { UnitData } from "@/lib/unit-report";
 import { brl } from "@/lib/format";
+import { MonthlyPlanDelivery } from "./MonthlyPlanDelivery";
 
 export function PlannedPerformance({ data, units, month, annual = false }: { data: UnitData; units: { id: string; name: string }[]; month: string; annual?: boolean }) {
   const today = new Date().toISOString().slice(0, 10);
@@ -16,6 +17,7 @@ export function PlannedPerformance({ data, units, month, annual = false }: { dat
   const display = annual ? all : current;
   const money = (value: number | null) => value === null ? "Sem plano" : brl(value);
   return <>
+    <MonthlyPlanDelivery data={data} units={units} month={month}/>
     <section className="mt-8">
       <h2 className="mb-3 text-lg font-semibold">Desvios da previsão · {month}</h2>
       <p className="mb-4 text-xs text-muted-foreground">Limite: 20% · Mês em andamento: previsão proporcional aos dias decorridos em UTC. Previsão zero: qualquer diferença a partir de R$ 0,01.</p>

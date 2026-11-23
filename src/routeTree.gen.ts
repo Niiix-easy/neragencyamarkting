@@ -31,6 +31,8 @@ import { Route as AuthenticatedDesempenhoCategoriasRouteImport } from './routes/
 import { Route as AuthenticatedDesempenhoFinanceiroRouteImport } from './routes/_authenticated/desempenho-financeiro'
 import { Route as AuthenticatedDesempenhoMensalRouteImport } from './routes/_authenticated/desempenho-mensal'
 import { Route as AuthenticatedDespesasRouteImport } from './routes/_authenticated/despesas'
+import { Route as AuthenticatedEficienciaCaixaRouteImport } from './routes/_authenticated/eficiencia-caixa'
+import { Route as AuthenticatedEficienciaUnidadesRouteImport } from './routes/_authenticated/eficiencia-unidades'
 import { Route as AuthenticatedEntregaveisRouteImport } from './routes/_authenticated/entregaveis'
 import { Route as AuthenticatedEquipeRouteImport } from './routes/_authenticated/equipe'
 import { Route as AuthenticatedFinanceiroRouteImport } from './routes/_authenticated/financeiro'
@@ -54,6 +56,7 @@ import { Route as AuthenticatedProjetosRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedPropostasRouteImport } from './routes/_authenticated/propostas'
 import { Route as AuthenticatedQualidadeRouteImport } from './routes/_authenticated/qualidade'
 import { Route as AuthenticatedQualificacaoRouteImport } from './routes/_authenticated/qualificacao'
+import { Route as AuthenticatedRealPrevistoRouteImport } from './routes/_authenticated/real-previsto'
 import { Route as AuthenticatedReceitaRouteImport } from './routes/_authenticated/receita'
 import { Route as AuthenticatedRiscosRouteImport } from './routes/_authenticated/riscos'
 import { Route as AuthenticatedTarefasRouteImport } from './routes/_authenticated/tarefas'
@@ -175,6 +178,18 @@ const AuthenticatedDespesasRoute = AuthenticatedDespesasRouteImport.update({
   path: '/despesas',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedEficienciaCaixaRoute =
+  AuthenticatedEficienciaCaixaRouteImport.update({
+    id: '/eficiencia-caixa',
+    path: '/eficiencia-caixa',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedEficienciaUnidadesRoute =
+  AuthenticatedEficienciaUnidadesRouteImport.update({
+    id: '/eficiencia-unidades',
+    path: '/eficiencia-unidades',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedEntregaveisRoute =
   AuthenticatedEntregaveisRouteImport.update({
     id: '/entregaveis',
@@ -300,6 +315,12 @@ const AuthenticatedQualificacaoRoute =
     path: '/qualificacao',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedRealPrevistoRoute =
+  AuthenticatedRealPrevistoRouteImport.update({
+    id: '/real-previsto',
+    path: '/real-previsto',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedReceitaRoute = AuthenticatedReceitaRouteImport.update({
   id: '/receita',
   path: '/receita',
@@ -338,6 +359,8 @@ export interface FileRoutesByFullPath {
   '/desempenho-financeiro': typeof AuthenticatedDesempenhoFinanceiroRoute
   '/desempenho-mensal': typeof AuthenticatedDesempenhoMensalRoute
   '/despesas': typeof AuthenticatedDespesasRoute
+  '/eficiencia-caixa': typeof AuthenticatedEficienciaCaixaRoute
+  '/eficiencia-unidades': typeof AuthenticatedEficienciaUnidadesRoute
   '/entregaveis': typeof AuthenticatedEntregaveisRoute
   '/equipe': typeof AuthenticatedEquipeRoute
   '/financeiro': typeof AuthenticatedFinanceiroRoute
@@ -361,6 +384,7 @@ export interface FileRoutesByFullPath {
   '/propostas': typeof AuthenticatedPropostasRoute
   '/qualidade': typeof AuthenticatedQualidadeRoute
   '/qualificacao': typeof AuthenticatedQualificacaoRoute
+  '/real-previsto': typeof AuthenticatedRealPrevistoRoute
   '/receita': typeof AuthenticatedReceitaRoute
   '/riscos': typeof AuthenticatedRiscosRoute
   '/tarefas': typeof AuthenticatedTarefasRoute
@@ -387,6 +411,8 @@ export interface FileRoutesByTo {
   '/desempenho-financeiro': typeof AuthenticatedDesempenhoFinanceiroRoute
   '/desempenho-mensal': typeof AuthenticatedDesempenhoMensalRoute
   '/despesas': typeof AuthenticatedDespesasRoute
+  '/eficiencia-caixa': typeof AuthenticatedEficienciaCaixaRoute
+  '/eficiencia-unidades': typeof AuthenticatedEficienciaUnidadesRoute
   '/entregaveis': typeof AuthenticatedEntregaveisRoute
   '/equipe': typeof AuthenticatedEquipeRoute
   '/financeiro': typeof AuthenticatedFinanceiroRoute
@@ -410,6 +436,7 @@ export interface FileRoutesByTo {
   '/propostas': typeof AuthenticatedPropostasRoute
   '/qualidade': typeof AuthenticatedQualidadeRoute
   '/qualificacao': typeof AuthenticatedQualificacaoRoute
+  '/real-previsto': typeof AuthenticatedRealPrevistoRoute
   '/receita': typeof AuthenticatedReceitaRoute
   '/riscos': typeof AuthenticatedRiscosRoute
   '/tarefas': typeof AuthenticatedTarefasRoute
@@ -438,6 +465,8 @@ export interface FileRoutesById {
   '/_authenticated/desempenho-financeiro': typeof AuthenticatedDesempenhoFinanceiroRoute
   '/_authenticated/desempenho-mensal': typeof AuthenticatedDesempenhoMensalRoute
   '/_authenticated/despesas': typeof AuthenticatedDespesasRoute
+  '/_authenticated/eficiencia-caixa': typeof AuthenticatedEficienciaCaixaRoute
+  '/_authenticated/eficiencia-unidades': typeof AuthenticatedEficienciaUnidadesRoute
   '/_authenticated/entregaveis': typeof AuthenticatedEntregaveisRoute
   '/_authenticated/equipe': typeof AuthenticatedEquipeRoute
   '/_authenticated/financeiro': typeof AuthenticatedFinanceiroRoute
@@ -461,6 +490,7 @@ export interface FileRoutesById {
   '/_authenticated/propostas': typeof AuthenticatedPropostasRoute
   '/_authenticated/qualidade': typeof AuthenticatedQualidadeRoute
   '/_authenticated/qualificacao': typeof AuthenticatedQualificacaoRoute
+  '/_authenticated/real-previsto': typeof AuthenticatedRealPrevistoRoute
   '/_authenticated/receita': typeof AuthenticatedReceitaRoute
   '/_authenticated/riscos': typeof AuthenticatedRiscosRoute
   '/_authenticated/tarefas': typeof AuthenticatedTarefasRoute
@@ -489,6 +519,8 @@ export interface FileRouteTypes {
     | '/desempenho-financeiro'
     | '/desempenho-mensal'
     | '/despesas'
+    | '/eficiencia-caixa'
+    | '/eficiencia-unidades'
     | '/entregaveis'
     | '/equipe'
     | '/financeiro'
@@ -512,6 +544,7 @@ export interface FileRouteTypes {
     | '/propostas'
     | '/qualidade'
     | '/qualificacao'
+    | '/real-previsto'
     | '/receita'
     | '/riscos'
     | '/tarefas'
@@ -538,6 +571,8 @@ export interface FileRouteTypes {
     | '/desempenho-financeiro'
     | '/desempenho-mensal'
     | '/despesas'
+    | '/eficiencia-caixa'
+    | '/eficiencia-unidades'
     | '/entregaveis'
     | '/equipe'
     | '/financeiro'
@@ -561,6 +596,7 @@ export interface FileRouteTypes {
     | '/propostas'
     | '/qualidade'
     | '/qualificacao'
+    | '/real-previsto'
     | '/receita'
     | '/riscos'
     | '/tarefas'
@@ -588,6 +624,8 @@ export interface FileRouteTypes {
     | '/_authenticated/desempenho-financeiro'
     | '/_authenticated/desempenho-mensal'
     | '/_authenticated/despesas'
+    | '/_authenticated/eficiencia-caixa'
+    | '/_authenticated/eficiencia-unidades'
     | '/_authenticated/entregaveis'
     | '/_authenticated/equipe'
     | '/_authenticated/financeiro'
@@ -611,6 +649,7 @@ export interface FileRouteTypes {
     | '/_authenticated/propostas'
     | '/_authenticated/qualidade'
     | '/_authenticated/qualificacao'
+    | '/_authenticated/real-previsto'
     | '/_authenticated/receita'
     | '/_authenticated/riscos'
     | '/_authenticated/tarefas'
@@ -779,6 +818,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDespesasRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/eficiencia-caixa': {
+      id: '/_authenticated/eficiencia-caixa'
+      path: '/eficiencia-caixa'
+      fullPath: '/eficiencia-caixa'
+      preLoaderRoute: typeof AuthenticatedEficienciaCaixaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/eficiencia-unidades': {
+      id: '/_authenticated/eficiencia-unidades'
+      path: '/eficiencia-unidades'
+      fullPath: '/eficiencia-unidades'
+      preLoaderRoute: typeof AuthenticatedEficienciaUnidadesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/entregaveis': {
       id: '/_authenticated/entregaveis'
       path: '/entregaveis'
@@ -940,6 +993,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedQualificacaoRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/real-previsto': {
+      id: '/_authenticated/real-previsto'
+      path: '/real-previsto'
+      fullPath: '/real-previsto'
+      preLoaderRoute: typeof AuthenticatedRealPrevistoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/receita': {
       id: '/_authenticated/receita'
       path: '/receita'
@@ -983,6 +1043,8 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDesempenhoFinanceiroRoute: typeof AuthenticatedDesempenhoFinanceiroRoute
   AuthenticatedDesempenhoMensalRoute: typeof AuthenticatedDesempenhoMensalRoute
   AuthenticatedDespesasRoute: typeof AuthenticatedDespesasRoute
+  AuthenticatedEficienciaCaixaRoute: typeof AuthenticatedEficienciaCaixaRoute
+  AuthenticatedEficienciaUnidadesRoute: typeof AuthenticatedEficienciaUnidadesRoute
   AuthenticatedEntregaveisRoute: typeof AuthenticatedEntregaveisRoute
   AuthenticatedEquipeRoute: typeof AuthenticatedEquipeRoute
   AuthenticatedFinanceiroRoute: typeof AuthenticatedFinanceiroRoute
@@ -1006,6 +1068,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedPropostasRoute: typeof AuthenticatedPropostasRoute
   AuthenticatedQualidadeRoute: typeof AuthenticatedQualidadeRoute
   AuthenticatedQualificacaoRoute: typeof AuthenticatedQualificacaoRoute
+  AuthenticatedRealPrevistoRoute: typeof AuthenticatedRealPrevistoRoute
   AuthenticatedReceitaRoute: typeof AuthenticatedReceitaRoute
   AuthenticatedRiscosRoute: typeof AuthenticatedRiscosRoute
   AuthenticatedTarefasRoute: typeof AuthenticatedTarefasRoute
@@ -1032,6 +1095,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedDesempenhoFinanceiroRoute,
   AuthenticatedDesempenhoMensalRoute: AuthenticatedDesempenhoMensalRoute,
   AuthenticatedDespesasRoute: AuthenticatedDespesasRoute,
+  AuthenticatedEficienciaCaixaRoute: AuthenticatedEficienciaCaixaRoute,
+  AuthenticatedEficienciaUnidadesRoute: AuthenticatedEficienciaUnidadesRoute,
   AuthenticatedEntregaveisRoute: AuthenticatedEntregaveisRoute,
   AuthenticatedEquipeRoute: AuthenticatedEquipeRoute,
   AuthenticatedFinanceiroRoute: AuthenticatedFinanceiroRoute,
@@ -1056,6 +1121,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedPropostasRoute: AuthenticatedPropostasRoute,
   AuthenticatedQualidadeRoute: AuthenticatedQualidadeRoute,
   AuthenticatedQualificacaoRoute: AuthenticatedQualificacaoRoute,
+  AuthenticatedRealPrevistoRoute: AuthenticatedRealPrevistoRoute,
   AuthenticatedReceitaRoute: AuthenticatedReceitaRoute,
   AuthenticatedRiscosRoute: AuthenticatedRiscosRoute,
   AuthenticatedTarefasRoute: AuthenticatedTarefasRoute,
