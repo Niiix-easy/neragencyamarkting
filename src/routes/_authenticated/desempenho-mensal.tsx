@@ -8,6 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { useUnitReport } from "@/lib/unit-report-query";
 import { monthlyPerformance } from "@/lib/monthly-performance";
 import { brl } from "@/lib/format";
+import { PlannedPerformance } from "@/components/ner/PlannedPerformance";
 
 export const Route = createFileRoute("/_authenticated/desempenho-mensal")({
   head: () => ({ meta: [{ title: "Desempenho por mês — NER AGENCY OS" }, { name: "description", content: "Receita, custos, lucro e saldo em caixa por mês, com gráfico, para acompanhar o mês em andamento." }, { property: "og:title", content: "Desempenho por mês — NER AGENCY OS" }, { property: "og:description", content: "Painel mensal de receita, custos, lucro e caixa das unidades, atualizado pelos lançamentos." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
@@ -20,7 +21,8 @@ function Page() {
   const [unit, setUnit] = useState("all");
   const units = q.units.filter((u) => unit === "all" || unit === u.id);
   const year = month.slice(0, 4);
-  const rows = monthlyPerformance(year, units.map((u) => u.id), q.data.payments, q.data.payable_payments);
+  const today = new Date().toISOString().slice(0, 10);
+  const rows = monthlyPerformance(year, units.map((u) => u.id), q.data.payments.filter(p => p.paid_at <= today), q.data.payable_payments.filter(p => p.paid_at <= today));
   const current = rows.find((r) => r.month === month);
   if (!q.units.length) return <p>Seu perfil não tem acesso ao desempenho financeiro.</p>;
   return (
@@ -43,7 +45,8 @@ function Page() {
             <StatCard label="Saldo em caixa" value={brl(current?.balance ?? 0)} tone={(current?.balance ?? 0) >= 0 ? "primary" : "destructive"} />
           </div>
 
-          <section className="mt-8 rounded-lg border bg-card p-4">
+          <PlannedPerformance data={q.data} units={units} month={month}/>
+          <section className="mt-8">
             <h2 className="mb-4 text-lg font-semibold">Receita, custos e caixa · {year}</h2>
             <div className="h-80 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -54,12 +57,12 @@ function Page() {
                   <Tooltip
                     formatter={(value: number, name: string) => [brl(value), name]}
                     labelFormatter={(label: string) => `Mês: ${label}`}
-                    contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8 }}
+                    contentStyle={{ background: "var(--card)", borderColor: "var(--border)", color: "var(--foreground)" }}
                   />
-                  <Bar dataKey="revenue" name="Receita" fill="hsl(var(--success))" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="costs" name="Custos" fill="hsl(var(--warning))" radius={[4, 4, 0, 0]} />
-                  <Line type="monotone" dataKey="profit" name="Lucro" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="balance" name="Saldo em caixa" stroke="hsl(var(--muted-foreground))" strokeWidth={2} strokeDasharray="5 5" dot={false} />
+                  <Bar dataKey="revenue" name="Receita" fill="var(--success)" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="costs" name="Custos" fill="var(--warning)" radius={[4, 4, 0, 0]} />
+                  <Line type="monotone" dataKey="profit" name="Lucro" stroke="var(--primary)" strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="balance" name="Saldo em caixa" stroke="var(--muted-foreground)" strokeWidth={2} strokeDasharray="5 5" dot={false} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
@@ -86,6 +89,7 @@ function Page() {
           </section>
 
           <div className="mt-6 flex flex-wrap gap-2">
+            <Button asChild variant="outline"><Link to="/planejamento">Planejamento mensal</Link></Button>
             <Button asChild variant="outline"><Link to="/kpis-mensais">KPIs mensais</Link></Button>
             <Button asChild variant="outline"><Link to="/caixa-mensal">Caixa mensal</Link></Button>
             <Button asChild variant="outline"><Link to="/lancamentos">Lançamentos</Link></Button>

@@ -27,6 +27,7 @@ import { Route as AuthenticatedContratosRouteImport } from './routes/_authentica
 import { Route as AuthenticatedCrmRouteImport } from './routes/_authenticated/crm'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedDesempenhoRouteImport } from './routes/_authenticated/desempenho'
+import { Route as AuthenticatedDesempenhoFinanceiroRouteImport } from './routes/_authenticated/desempenho-financeiro'
 import { Route as AuthenticatedDesempenhoMensalRouteImport } from './routes/_authenticated/desempenho-mensal'
 import { Route as AuthenticatedDespesasRouteImport } from './routes/_authenticated/despesas'
 import { Route as AuthenticatedEntregaveisRouteImport } from './routes/_authenticated/entregaveis'
@@ -43,6 +44,7 @@ import { Route as AuthenticatedMinhaAreaRouteImport } from './routes/_authentica
 import { Route as AuthenticatedMinhasMetasRouteImport } from './routes/_authenticated/minhas-metas'
 import { Route as AuthenticatedPagamentosRouteImport } from './routes/_authenticated/pagamentos'
 import { Route as AuthenticatedPipelineRouteImport } from './routes/_authenticated/pipeline'
+import { Route as AuthenticatedPlanejamentoRouteImport } from './routes/_authenticated/planejamento'
 import { Route as AuthenticatedPlanosRouteImport } from './routes/_authenticated/planos'
 import { Route as AuthenticatedProjetosRouteImport } from './routes/_authenticated/projetos'
 import { Route as AuthenticatedPropostasRouteImport } from './routes/_authenticated/propostas'
@@ -146,6 +148,12 @@ const AuthenticatedDesempenhoRoute = AuthenticatedDesempenhoRouteImport.update({
   path: '/desempenho',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedDesempenhoFinanceiroRoute =
+  AuthenticatedDesempenhoFinanceiroRouteImport.update({
+    id: '/desempenho-financeiro',
+    path: '/desempenho-financeiro',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDesempenhoMensalRoute =
   AuthenticatedDesempenhoMensalRouteImport.update({
     id: '/desempenho-mensal',
@@ -233,6 +241,12 @@ const AuthenticatedPipelineRoute = AuthenticatedPipelineRouteImport.update({
   path: '/pipeline',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPlanejamentoRoute =
+  AuthenticatedPlanejamentoRouteImport.update({
+    id: '/planejamento',
+    path: '/planejamento',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedPlanosRoute = AuthenticatedPlanosRouteImport.update({
   id: '/planos',
   path: '/planos',
@@ -293,6 +307,7 @@ export interface FileRoutesByFullPath {
   '/crm': typeof AuthenticatedCrmRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/desempenho': typeof AuthenticatedDesempenhoRoute
+  '/desempenho-financeiro': typeof AuthenticatedDesempenhoFinanceiroRoute
   '/desempenho-mensal': typeof AuthenticatedDesempenhoMensalRoute
   '/despesas': typeof AuthenticatedDespesasRoute
   '/entregaveis': typeof AuthenticatedEntregaveisRoute
@@ -309,6 +324,7 @@ export interface FileRoutesByFullPath {
   '/minhas-metas': typeof AuthenticatedMinhasMetasRoute
   '/pagamentos': typeof AuthenticatedPagamentosRoute
   '/pipeline': typeof AuthenticatedPipelineRoute
+  '/planejamento': typeof AuthenticatedPlanejamentoRoute
   '/planos': typeof AuthenticatedPlanosRoute
   '/projetos': typeof AuthenticatedProjetosRoute
   '/propostas': typeof AuthenticatedPropostasRoute
@@ -336,6 +352,7 @@ export interface FileRoutesByTo {
   '/crm': typeof AuthenticatedCrmRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/desempenho': typeof AuthenticatedDesempenhoRoute
+  '/desempenho-financeiro': typeof AuthenticatedDesempenhoFinanceiroRoute
   '/desempenho-mensal': typeof AuthenticatedDesempenhoMensalRoute
   '/despesas': typeof AuthenticatedDespesasRoute
   '/entregaveis': typeof AuthenticatedEntregaveisRoute
@@ -352,6 +369,7 @@ export interface FileRoutesByTo {
   '/minhas-metas': typeof AuthenticatedMinhasMetasRoute
   '/pagamentos': typeof AuthenticatedPagamentosRoute
   '/pipeline': typeof AuthenticatedPipelineRoute
+  '/planejamento': typeof AuthenticatedPlanejamentoRoute
   '/planos': typeof AuthenticatedPlanosRoute
   '/projetos': typeof AuthenticatedProjetosRoute
   '/propostas': typeof AuthenticatedPropostasRoute
@@ -381,6 +399,7 @@ export interface FileRoutesById {
   '/_authenticated/crm': typeof AuthenticatedCrmRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/desempenho': typeof AuthenticatedDesempenhoRoute
+  '/_authenticated/desempenho-financeiro': typeof AuthenticatedDesempenhoFinanceiroRoute
   '/_authenticated/desempenho-mensal': typeof AuthenticatedDesempenhoMensalRoute
   '/_authenticated/despesas': typeof AuthenticatedDespesasRoute
   '/_authenticated/entregaveis': typeof AuthenticatedEntregaveisRoute
@@ -397,6 +416,7 @@ export interface FileRoutesById {
   '/_authenticated/minhas-metas': typeof AuthenticatedMinhasMetasRoute
   '/_authenticated/pagamentos': typeof AuthenticatedPagamentosRoute
   '/_authenticated/pipeline': typeof AuthenticatedPipelineRoute
+  '/_authenticated/planejamento': typeof AuthenticatedPlanejamentoRoute
   '/_authenticated/planos': typeof AuthenticatedPlanosRoute
   '/_authenticated/projetos': typeof AuthenticatedProjetosRoute
   '/_authenticated/propostas': typeof AuthenticatedPropostasRoute
@@ -426,6 +446,7 @@ export interface FileRouteTypes {
     | '/crm'
     | '/dashboard'
     | '/desempenho'
+    | '/desempenho-financeiro'
     | '/desempenho-mensal'
     | '/despesas'
     | '/entregaveis'
@@ -442,6 +463,7 @@ export interface FileRouteTypes {
     | '/minhas-metas'
     | '/pagamentos'
     | '/pipeline'
+    | '/planejamento'
     | '/planos'
     | '/projetos'
     | '/propostas'
@@ -469,6 +491,7 @@ export interface FileRouteTypes {
     | '/crm'
     | '/dashboard'
     | '/desempenho'
+    | '/desempenho-financeiro'
     | '/desempenho-mensal'
     | '/despesas'
     | '/entregaveis'
@@ -485,6 +508,7 @@ export interface FileRouteTypes {
     | '/minhas-metas'
     | '/pagamentos'
     | '/pipeline'
+    | '/planejamento'
     | '/planos'
     | '/projetos'
     | '/propostas'
@@ -513,6 +537,7 @@ export interface FileRouteTypes {
     | '/_authenticated/crm'
     | '/_authenticated/dashboard'
     | '/_authenticated/desempenho'
+    | '/_authenticated/desempenho-financeiro'
     | '/_authenticated/desempenho-mensal'
     | '/_authenticated/despesas'
     | '/_authenticated/entregaveis'
@@ -529,6 +554,7 @@ export interface FileRouteTypes {
     | '/_authenticated/minhas-metas'
     | '/_authenticated/pagamentos'
     | '/_authenticated/pipeline'
+    | '/_authenticated/planejamento'
     | '/_authenticated/planos'
     | '/_authenticated/projetos'
     | '/_authenticated/propostas'
@@ -674,6 +700,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDesempenhoRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/desempenho-financeiro': {
+      id: '/_authenticated/desempenho-financeiro'
+      path: '/desempenho-financeiro'
+      fullPath: '/desempenho-financeiro'
+      preLoaderRoute: typeof AuthenticatedDesempenhoFinanceiroRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/desempenho-mensal': {
       id: '/_authenticated/desempenho-mensal'
       path: '/desempenho-mensal'
@@ -786,6 +819,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPipelineRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/planejamento': {
+      id: '/_authenticated/planejamento'
+      path: '/planejamento'
+      fullPath: '/planejamento'
+      preLoaderRoute: typeof AuthenticatedPlanejamentoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/planos': {
       id: '/_authenticated/planos'
       path: '/planos'
@@ -860,6 +900,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedCrmRoute: typeof AuthenticatedCrmRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedDesempenhoRoute: typeof AuthenticatedDesempenhoRoute
+  AuthenticatedDesempenhoFinanceiroRoute: typeof AuthenticatedDesempenhoFinanceiroRoute
   AuthenticatedDesempenhoMensalRoute: typeof AuthenticatedDesempenhoMensalRoute
   AuthenticatedDespesasRoute: typeof AuthenticatedDespesasRoute
   AuthenticatedEntregaveisRoute: typeof AuthenticatedEntregaveisRoute
@@ -876,6 +917,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedMinhasMetasRoute: typeof AuthenticatedMinhasMetasRoute
   AuthenticatedPagamentosRoute: typeof AuthenticatedPagamentosRoute
   AuthenticatedPipelineRoute: typeof AuthenticatedPipelineRoute
+  AuthenticatedPlanejamentoRoute: typeof AuthenticatedPlanejamentoRoute
   AuthenticatedPlanosRoute: typeof AuthenticatedPlanosRoute
   AuthenticatedProjetosRoute: typeof AuthenticatedProjetosRoute
   AuthenticatedPropostasRoute: typeof AuthenticatedPropostasRoute
@@ -901,6 +943,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCrmRoute: AuthenticatedCrmRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedDesempenhoRoute: AuthenticatedDesempenhoRoute,
+  AuthenticatedDesempenhoFinanceiroRoute:
+    AuthenticatedDesempenhoFinanceiroRoute,
   AuthenticatedDesempenhoMensalRoute: AuthenticatedDesempenhoMensalRoute,
   AuthenticatedDespesasRoute: AuthenticatedDespesasRoute,
   AuthenticatedEntregaveisRoute: AuthenticatedEntregaveisRoute,
@@ -917,6 +961,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedMinhasMetasRoute: AuthenticatedMinhasMetasRoute,
   AuthenticatedPagamentosRoute: AuthenticatedPagamentosRoute,
   AuthenticatedPipelineRoute: AuthenticatedPipelineRoute,
+  AuthenticatedPlanejamentoRoute: AuthenticatedPlanejamentoRoute,
   AuthenticatedPlanosRoute: AuthenticatedPlanosRoute,
   AuthenticatedProjetosRoute: AuthenticatedProjetosRoute,
   AuthenticatedPropostasRoute: AuthenticatedPropostasRoute,

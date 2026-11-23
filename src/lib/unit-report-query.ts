@@ -40,10 +40,11 @@ export function useUnitReport(manager = false, operations = false) {
         const [goals, leads, tasks, projects, deliverables, project_goals] = await Promise.all([read("goals"), read("leads"), read("tasks"), read("projects"), read("deliverables"), read("project_goals")]);
         return { ...emptyUnitData, goals, leads, tasks, projects, deliverables, project_goals };
       }
-      const [payments, payable_payments, receivables, payables, commissions, goals, leads, tasks, projects, time_entries, deliverables, project_goals] = await Promise.all([
+      const [financial_plans, payments, payable_payments, receivables, payables, commissions, goals, leads, tasks, projects, time_entries, deliverables, project_goals] = await Promise.all([
+        read("financial_plans"),
         read("payments"), read("payable_payments"), read("receivables"), read("payables"), read("commissions"), read("goals"), read("leads"), read("tasks"), read("projects"), read("time_entries"), read("deliverables"), read("project_goals"),
       ]);
-      return { payments, payable_payments, receivables, payables, commissions, goals, leads, tasks, projects, time_entries, deliverables, project_goals };
+      return { financial_plans, payments, payable_payments, receivables, payables, commissions, goals, leads, tasks, projects, time_entries, deliverables, project_goals };
     },
   });
   return { ...query, units, data: query.data ?? emptyUnitData };

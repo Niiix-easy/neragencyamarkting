@@ -3,11 +3,12 @@ import { financeSummary } from "./finance";
 import { monthKpis, projectBalance } from "./ops";
 
 export type UnitData = {
+  financial_plans: Row<"financial_plans">[];
   payments: Row<"payments">[]; payable_payments: Row<"payable_payments">[]; receivables: Row<"receivables">[]; payables: Row<"payables">[];
   commissions: Row<"commissions">[]; goals: Row<"goals">[]; leads: Row<"leads">[];
   tasks: Row<"tasks">[]; projects: Row<"projects">[]; time_entries: Row<"time_entries">[]; deliverables: Row<"deliverables">[]; project_goals: Row<"project_goals">[];
 };
-export const emptyUnitData: UnitData = { payments: [], payable_payments: [], receivables: [], payables: [], commissions: [], goals: [], leads: [], tasks: [], projects: [], time_entries: [], deliverables: [], project_goals: [] };
+export const emptyUnitData: UnitData = { financial_plans: [], payments: [], payable_payments: [], receivables: [], payables: [], commissions: [], goals: [], leads: [], tasks: [], projects: [], time_entries: [], deliverables: [], project_goals: [] };
 export function monthlyRevenue(year: string, units: { id: string; name: string }[], payments: Pick<Row<"payments">, "organization_id" | "paid_at" | "amount">[], goals: Pick<Row<"goals">, "organization_id" | "month" | "revenue_target">[] = []) {
   return Array.from({ length: 12 }, (_, i) => {
     const month = `${year}-${String(i + 1).padStart(2, "0")}`;

@@ -1,4 +1,5 @@
 # Roadmap — migração NER AGENCY OS
+- [x] Planejamento mensal por unidade (12 meses), desempenho financeiro separado e alertas de lucro/caixa com limite de 20%; salvamento, releitura e atualização automática em desempenho conferidos no navegador; P&L integrado, celular sem overflow, planos temporários removidos.
 - [x] Desempenho por mês: receita, custos, lucro e saldo em caixa com gráfico e tabela mês a mês; filtros mês/unidade. Novembro conferido no navegador: receita 36.523, custos 9.283, lucro 27.240, saldo 41.240; 61 testes passam.
 - [x] Caixa mensal: tela dedicada com saldo, entradas, saídas e previsão por unidade; gráfico compartilhado com home, navegação e celular conferidos.
 - [x] Recebimento temporário 123 e pagamento 23 no navegador: home e Caixa mensal Matriz 32.590 → 32.713 → 32.690 sem recarregar; gráfico mudou, previsão não duplicou obrigações pagas, P&L e KPIs conferidos. Lançamentos temporários removidos; dados anteriores preservados. 59 testes passam.

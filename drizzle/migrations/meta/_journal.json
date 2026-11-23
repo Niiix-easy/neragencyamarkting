@@ -64,6 +64,13 @@
       "when": 1795389752193,
       "tag": "0008_project_monthly_goals",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795396547162,
+      "tag": "0009_monthly_financial_planning",
+      "breakpoints": true
     }
   ]
 }

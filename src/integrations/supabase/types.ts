@@ -425,6 +425,38 @@ export type Database = {
           },
         ]
       }
+      financial_plans: {
+        Row: {
+          costs: number
+          id: string
+          month: string
+          organization_id: string
+          revenue: number
+        }
+        Insert: {
+          costs?: number
+          id?: string
+          month: string
+          organization_id: string
+          revenue?: number
+        }
+        Update: {
+          costs?: number
+          id?: string
+          month?: string
+          organization_id?: string
+          revenue?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "financial_plans_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       goals: {
         Row: {
           created_at: string
