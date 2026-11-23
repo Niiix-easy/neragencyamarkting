@@ -78,6 +78,13 @@
       "when": 1795398681192,
       "tag": "0010_itemized_expense_planning",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1795399477424,
+      "tag": "0011_restrict_commercial_plan_reads",
+      "breakpoints": true
     }
   ]
 }
