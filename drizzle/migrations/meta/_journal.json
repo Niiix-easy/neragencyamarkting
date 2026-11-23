@@ -71,6 +71,13 @@
       "when": 1795396547162,
       "tag": "0009_monthly_financial_planning",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795398681192,
+      "tag": "0010_itemized_expense_planning",
+      "breakpoints": true
     }
   ]
 }

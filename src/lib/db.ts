@@ -35,6 +35,7 @@ export function useSave(table: TableName) {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: [table] });
+      if (table === "expense_plans") void qc.invalidateQueries({ queryKey: ["unit-report"] });
       toast.success("Salvo com sucesso");
     },
     onError: (e: Error) => toast.error(e.message.includes("row-level") ? "Seu perfil não tem permissão para isso." : e.message),
@@ -51,6 +52,7 @@ export function useRemove(table: TableName) {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: [table] });
+      if (table === "expense_plans") void qc.invalidateQueries({ queryKey: ["unit-report"] });
       toast.success("Removido");
     },
     onError: (e: Error) => toast.error(e.message),

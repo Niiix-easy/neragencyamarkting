@@ -45,6 +45,8 @@ import { Route as AuthenticatedMinhasMetasRouteImport } from './routes/_authenti
 import { Route as AuthenticatedPagamentosRouteImport } from './routes/_authenticated/pagamentos'
 import { Route as AuthenticatedPipelineRouteImport } from './routes/_authenticated/pipeline'
 import { Route as AuthenticatedPlanejamentoRouteImport } from './routes/_authenticated/planejamento'
+import { Route as AuthenticatedPlanejamentoDespesasRouteImport } from './routes/_authenticated/planejamento-despesas'
+import { Route as AuthenticatedPlanejamentoMetasRouteImport } from './routes/_authenticated/planejamento-metas'
 import { Route as AuthenticatedPlanosRouteImport } from './routes/_authenticated/planos'
 import { Route as AuthenticatedProjetosRouteImport } from './routes/_authenticated/projetos'
 import { Route as AuthenticatedPropostasRouteImport } from './routes/_authenticated/propostas'
@@ -247,6 +249,18 @@ const AuthenticatedPlanejamentoRoute =
     path: '/planejamento',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedPlanejamentoDespesasRoute =
+  AuthenticatedPlanejamentoDespesasRouteImport.update({
+    id: '/planejamento-despesas',
+    path: '/planejamento-despesas',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPlanejamentoMetasRoute =
+  AuthenticatedPlanejamentoMetasRouteImport.update({
+    id: '/planejamento-metas',
+    path: '/planejamento-metas',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedPlanosRoute = AuthenticatedPlanosRouteImport.update({
   id: '/planos',
   path: '/planos',
@@ -325,6 +339,8 @@ export interface FileRoutesByFullPath {
   '/pagamentos': typeof AuthenticatedPagamentosRoute
   '/pipeline': typeof AuthenticatedPipelineRoute
   '/planejamento': typeof AuthenticatedPlanejamentoRoute
+  '/planejamento-despesas': typeof AuthenticatedPlanejamentoDespesasRoute
+  '/planejamento-metas': typeof AuthenticatedPlanejamentoMetasRoute
   '/planos': typeof AuthenticatedPlanosRoute
   '/projetos': typeof AuthenticatedProjetosRoute
   '/propostas': typeof AuthenticatedPropostasRoute
@@ -370,6 +386,8 @@ export interface FileRoutesByTo {
   '/pagamentos': typeof AuthenticatedPagamentosRoute
   '/pipeline': typeof AuthenticatedPipelineRoute
   '/planejamento': typeof AuthenticatedPlanejamentoRoute
+  '/planejamento-despesas': typeof AuthenticatedPlanejamentoDespesasRoute
+  '/planejamento-metas': typeof AuthenticatedPlanejamentoMetasRoute
   '/planos': typeof AuthenticatedPlanosRoute
   '/projetos': typeof AuthenticatedProjetosRoute
   '/propostas': typeof AuthenticatedPropostasRoute
@@ -417,6 +435,8 @@ export interface FileRoutesById {
   '/_authenticated/pagamentos': typeof AuthenticatedPagamentosRoute
   '/_authenticated/pipeline': typeof AuthenticatedPipelineRoute
   '/_authenticated/planejamento': typeof AuthenticatedPlanejamentoRoute
+  '/_authenticated/planejamento-despesas': typeof AuthenticatedPlanejamentoDespesasRoute
+  '/_authenticated/planejamento-metas': typeof AuthenticatedPlanejamentoMetasRoute
   '/_authenticated/planos': typeof AuthenticatedPlanosRoute
   '/_authenticated/projetos': typeof AuthenticatedProjetosRoute
   '/_authenticated/propostas': typeof AuthenticatedPropostasRoute
@@ -464,6 +484,8 @@ export interface FileRouteTypes {
     | '/pagamentos'
     | '/pipeline'
     | '/planejamento'
+    | '/planejamento-despesas'
+    | '/planejamento-metas'
     | '/planos'
     | '/projetos'
     | '/propostas'
@@ -509,6 +531,8 @@ export interface FileRouteTypes {
     | '/pagamentos'
     | '/pipeline'
     | '/planejamento'
+    | '/planejamento-despesas'
+    | '/planejamento-metas'
     | '/planos'
     | '/projetos'
     | '/propostas'
@@ -555,6 +579,8 @@ export interface FileRouteTypes {
     | '/_authenticated/pagamentos'
     | '/_authenticated/pipeline'
     | '/_authenticated/planejamento'
+    | '/_authenticated/planejamento-despesas'
+    | '/_authenticated/planejamento-metas'
     | '/_authenticated/planos'
     | '/_authenticated/projetos'
     | '/_authenticated/propostas'
@@ -826,6 +852,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPlanejamentoRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/planejamento-despesas': {
+      id: '/_authenticated/planejamento-despesas'
+      path: '/planejamento-despesas'
+      fullPath: '/planejamento-despesas'
+      preLoaderRoute: typeof AuthenticatedPlanejamentoDespesasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/planejamento-metas': {
+      id: '/_authenticated/planejamento-metas'
+      path: '/planejamento-metas'
+      fullPath: '/planejamento-metas'
+      preLoaderRoute: typeof AuthenticatedPlanejamentoMetasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/planos': {
       id: '/_authenticated/planos'
       path: '/planos'
@@ -918,6 +958,8 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedPagamentosRoute: typeof AuthenticatedPagamentosRoute
   AuthenticatedPipelineRoute: typeof AuthenticatedPipelineRoute
   AuthenticatedPlanejamentoRoute: typeof AuthenticatedPlanejamentoRoute
+  AuthenticatedPlanejamentoDespesasRoute: typeof AuthenticatedPlanejamentoDespesasRoute
+  AuthenticatedPlanejamentoMetasRoute: typeof AuthenticatedPlanejamentoMetasRoute
   AuthenticatedPlanosRoute: typeof AuthenticatedPlanosRoute
   AuthenticatedProjetosRoute: typeof AuthenticatedProjetosRoute
   AuthenticatedPropostasRoute: typeof AuthenticatedPropostasRoute
@@ -962,6 +1004,9 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedPagamentosRoute: AuthenticatedPagamentosRoute,
   AuthenticatedPipelineRoute: AuthenticatedPipelineRoute,
   AuthenticatedPlanejamentoRoute: AuthenticatedPlanejamentoRoute,
+  AuthenticatedPlanejamentoDespesasRoute:
+    AuthenticatedPlanejamentoDespesasRoute,
+  AuthenticatedPlanejamentoMetasRoute: AuthenticatedPlanejamentoMetasRoute,
   AuthenticatedPlanosRoute: AuthenticatedPlanosRoute,
   AuthenticatedProjetosRoute: AuthenticatedProjetosRoute,
   AuthenticatedPropostasRoute: AuthenticatedPropostasRoute,

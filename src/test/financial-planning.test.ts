@@ -1,8 +1,29 @@
 import { describe, expect, it } from "vitest";
 import { emptyUnitData } from "@/lib/unit-report";
-import { financialDeviation, planAmount, plannedPerformance } from "@/lib/financial-planning";
+import { expensePlanTotal, financialDeviation, planAmount, plannedPerformance } from "@/lib/financial-planning";
 
 describe("planejamento financeiro", () => {
+  const expense = { id: "e", organization_id: "a", description: "Software", category: "Software", amount: 200, due_date: "2026-11-25", status: "Planejado", created_at: "" };
+  it("soma despesas por unidade e mês de vencimento, excluindo canceladas", () => {
+    expect(expensePlanTotal("a", "2026-11", [expense, { ...expense, id: "b", organization_id: "b", amount: 900 }, { ...expense, id: "c", status: "Cancelado", amount: 700 }, { ...expense, id: "d", due_date: "2026-12-01", amount: 500 }])).toBe(200);
+  });
+  it("despesas detalhadas alteram o previsto sem alterar custos pagos, lucro ou saldo real", () => {
+    const data = { ...emptyUnitData, expense_plans: [expense], financial_plans: [{ id: "p", organization_id: "a", month: "2026-11", revenue: 1000, costs: 300 }] };
+    const row = plannedPerformance("2026", [{ id: "a", name: "Matriz" }], data, "2026-11-23").find(r => r.month === "2026-11");
+    expect(row?.plannedCosts).toBe(500);
+    expect(row?.plannedProfit).toBe(500);
+    expect(row?.plannedBalance).toBe(500);
+    expect(row?.costs).toBe(0);
+    expect(row?.profit).toBe(0);
+    expect(row?.balance).toBe(0);
+  });
+  it("não inventa receita nem lucro quando só há despesas previstas sem plano mensal", () => {
+    const row = plannedPerformance("2026", [{ id: "a", name: "Matriz" }], { ...emptyUnitData, expense_plans: [expense] }, "2026-11-23").find(r => r.month === "2026-11");
+    expect(row?.plannedCosts).toBe(200);
+    expect(row?.plannedRevenue).toBeNull();
+    expect(row?.plannedProfit).toBeNull();
+    expect(row?.plannedBalance).toBeNull();
+  });
   it("alerta a partir de 20% em ambas as direções, inclusive previsão negativa ou zero", () => {
     expect(financialDeviation(80, 100)?.alert).toBe(true);
     expect(financialDeviation(120, 100)?.alert).toBe(true);

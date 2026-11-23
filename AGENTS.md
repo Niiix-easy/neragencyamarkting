@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## NER AGENCY OS (migrated from github.com/Niiix-easy/Ner-agencia)
+- Expense plans add due-month costs to base plans, never cash; goal planning shares the goals editor to avoid drift.
 - Financial plans stay separate from payments and goals; closing uses actual opening plus planned profit, carrying future plans until a missing month. Current-month alerts use elapsed UTC days and a 20% threshold. Why: compare like periods without inventing cash.
 - MonthlyCashComparison is shared by the home and monthly cash route; detailed rows isolate each unit, and home balances use the same UTC payment cutoff. Why: forecasts and live balances must agree across views.
 - Cash projections anchor to actual payments through today's UTC date and add non-canceled unpaid obligations by due month, carrying overdue items into the current outlook; past forecasts and future actuals are null. Why: never fabricate a historical budget or count obligations as paid cash.

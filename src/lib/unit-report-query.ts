@@ -15,7 +15,7 @@ export function useUnitReport(manager = false, operations = false) {
     if (!unitKey) return;
     const channel = supabase.channel(`unit-report-${Math.random().toString(36).slice(2)}`);
     for (const id of unitKey.split(",")) {
-      for (const table of (operations ? ["goals", "leads", "tasks", "projects", "deliverables", "project_goals"] : ["payments", "payable_payments", "receivables", "payables", "goals", "leads", "tasks", "projects", "time_entries", "deliverables", "project_goals"])) {
+      for (const table of (operations ? ["goals", "leads", "tasks", "projects", "deliverables", "project_goals"] : ["financial_plans", "expense_plans", "payments", "payable_payments", "receivables", "payables", "goals", "leads", "tasks", "projects", "time_entries", "deliverables", "project_goals"])) {
         channel.on("postgres_changes", { event: "*", schema: "public", table, filter: `organization_id=eq.${id}` }, () => { void qc.invalidateQueries({ queryKey: ["unit-report"] }); });
       }
     }
@@ -40,11 +40,12 @@ export function useUnitReport(manager = false, operations = false) {
         const [goals, leads, tasks, projects, deliverables, project_goals] = await Promise.all([read("goals"), read("leads"), read("tasks"), read("projects"), read("deliverables"), read("project_goals")]);
         return { ...emptyUnitData, goals, leads, tasks, projects, deliverables, project_goals };
       }
-      const [financial_plans, payments, payable_payments, receivables, payables, commissions, goals, leads, tasks, projects, time_entries, deliverables, project_goals] = await Promise.all([
+      const [expense_plans, financial_plans, payments, payable_payments, receivables, payables, commissions, goals, leads, tasks, projects, time_entries, deliverables, project_goals] = await Promise.all([
+        read("expense_plans"),
         read("financial_plans"),
         read("payments"), read("payable_payments"), read("receivables"), read("payables"), read("commissions"), read("goals"), read("leads"), read("tasks"), read("projects"), read("time_entries"), read("deliverables"), read("project_goals"),
       ]);
-      return { financial_plans, payments, payable_payments, receivables, payables, commissions, goals, leads, tasks, projects, time_entries, deliverables, project_goals };
+      return { expense_plans, financial_plans, payments, payable_payments, receivables, payables, commissions, goals, leads, tasks, projects, time_entries, deliverables, project_goals };
     },
   });
   return { ...query, units, data: query.data ?? emptyUnitData };

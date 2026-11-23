@@ -32,9 +32,10 @@ type Props = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   transform?: (v: any) => Record<string, unknown>;
   addLabel?: string;
+  filterRows?: (rows: Record<string, unknown>[]) => Record<string, unknown>[];
 };
 
-export function ResourcePage({ title, subtitle, table, columns, fields, canWrite, defaults = {}, searchKeys = ["name"], transform, addLabel = "Novo" }: Props) {
+export function ResourcePage({ title, subtitle, table, columns, fields, canWrite, defaults = {}, searchKeys = ["name"], transform, addLabel = "Novo", filterRows }: Props) {
   const { org } = useOrg();
   const { data = [], isLoading, error } = useOrgTable(table, org?.id);
   const save = useSave(table);
@@ -45,10 +46,11 @@ export function ResourcePage({ title, subtitle, table, columns, fields, canWrite
 
   const rows = useMemo(() => {
     const s = q.trim().toLowerCase();
-    if (!s) return data;
+    const filtered = filterRows ? filterRows(data) : data;
+    if (!s) return filtered;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    return data.filter((r: any) => searchKeys.some((k) => String(r[k] ?? "").toLowerCase().includes(s)));
-  }, [data, q, searchKeys]);
+    return filtered.filter((r: any) => searchKeys.some((k) => String(r[k] ?? "").toLowerCase().includes(s)));
+  }, [data, q, searchKeys, filterRows]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();

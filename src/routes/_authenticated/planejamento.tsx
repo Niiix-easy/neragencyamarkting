@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Save, Trash2 } from "lucide-react";
@@ -11,7 +11,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { useUnitReport } from "@/lib/unit-report-query";
 import { roleCan, useOrg } from "@/lib/org";
 import { supabase } from "@/integrations/supabase/client";
-import { planAmount } from "@/lib/financial-planning";
+import { PlannedPerformance } from "@/components/ner/PlannedPerformance";
+import { UnitPlanningLines } from "@/components/ner/UnitPlanningLines";
+import { planAmount, expensePlanTotal } from "@/lib/financial-planning";
 import type { Row } from "@/lib/db";
 import { brl } from "@/lib/format";
 
@@ -27,10 +29,13 @@ function Page() {
   const units = q.units.filter(u => unit === "all" || unit === u.id);
   if (!q.units.length) return <p>Seu perfil não tem acesso ao planejamento financeiro.</p>;
   return <div><PageHeader title="Planejamento financeiro" subtitle="Receitas e custos previstos · por mês e unidade" actions={<div className="flex flex-wrap gap-2"><Input aria-label="Ano do planejamento" type="number" min="1900" max="9999" className="w-28" value={year} onChange={e => setYear(e.target.value)}/><Select value={unit} onValueChange={setUnit}><SelectTrigger className="w-56" aria-label="Unidade do planejamento"><SelectValue/></SelectTrigger><SelectContent><SelectItem value="all">Todas as unidades</SelectItem>{q.units.map(u => <SelectItem key={u.id} value={u.id}>{u.name}</SelectItem>)}</SelectContent></Select></div>}/>
-    {q.isError ? <p role="alert">Não foi possível carregar o planejamento.</p> : q.isLoading ? <p role="status">Carregando planejamento…</p> : /^\d{4}$/.test(year) && units.map(u => <section key={u.id} className="mb-8"><h2 className="mb-4 text-lg font-semibold">{u.name}</h2><Table><TableHeader><TableRow>{["Mês", "Receita prevista (R$)", "Custos previstos (R$)", "Lucro previsto", "Situação", ""].map((h, i) => <TableHead key={i}>{h}</TableHead>)}</TableRow></TableHeader><TableBody>{Array.from({ length: 12 }, (_, i) => { const month = `${year}-${String(i + 1).padStart(2, "0")}`; const plan = q.data.financial_plans.find(p => p.organization_id === u.id && p.month === month); return <PlanRow key={`${month}-${plan?.revenue}-${plan?.costs}`} month={month} org={u.id} name={u.name} plan={plan} canWrite={roleCan(u.role, o.isSuperAdmin, "finance.write")}/>; })}</TableBody></Table></section>)}
+    {/^[0-9]{4}$/.test(year) && !q.isLoading && !q.isError && <UnitPlanningLines year={year} units={units} data={q.data}/>}
+    {q.isError ? <p role="alert">Não foi possível carregar o planejamento.</p> : q.isLoading ? <p role="status">Carregando planejamento…</p> : /^\d{4}$/.test(year) && units.map(u => <section key={u.id} className="mb-8"><h2 className="mb-4 text-lg font-semibold">{u.name}</h2><Table><TableHeader><TableRow>{["Mês", "Receita prevista (R$)", "Custos-base previstos (R$)", "Despesas detalhadas", "Lucro previsto", "Situação", ""].map((h, i) => <TableHead key={i}>{h}</TableHead>)}</TableRow></TableHeader><TableBody>{Array.from({ length: 12 }, (_, i) => { const month = `${year}-${String(i + 1).padStart(2, "0")}`; const plan = q.data.financial_plans.find(p => p.organization_id === u.id && p.month === month); return <PlanRow key={`${month}-${plan?.revenue}-${plan?.costs}`} month={month} org={u.id} name={u.name} plan={plan} itemized={expensePlanTotal(u.id, month, q.data.expense_plans)} canWrite={roleCan(u.role, o.isSuperAdmin, "finance.write")}/>; })}</TableBody></Table></section>)}
+    <div className="mb-6 flex flex-wrap gap-2"><Button asChild variant="outline"><Link to="/planejamento-despesas">Planejar despesas</Link></Button><Button asChild variant="outline"><Link to="/planejamento-metas">Planejar metas</Link></Button></div>
+    {/^[0-9]{4}$/.test(year) && !q.isLoading && !q.isError && <PlannedPerformance data={q.data} units={units} month={`${year}-${new Date().toISOString().slice(5, 7)}`} annual/>}
   </div>;
 }
-function PlanRow({ month, org, name, plan, canWrite }: { month: string; org: string; name: string; plan: Row<"financial_plans"> | undefined; canWrite: boolean }) {
+function PlanRow({ month, org, name, plan, itemized, canWrite }: { month: string; org: string; name: string; plan: Row<"financial_plans"> | undefined; itemized: number; canWrite: boolean }) {
   const [revenue, setRevenue] = useState(plan ? String(plan.revenue) : "");
   const [costs, setCosts] = useState(plan ? String(plan.costs) : "");
   const [busy, setBusy] = useState(false);
@@ -54,5 +59,5 @@ function PlanRow({ month, org, name, plan, canWrite }: { month: string; org: str
     await qc.invalidateQueries({ queryKey: ["unit-report"] });
     toast.success("Planejamento removido.");
   };
-  return <TableRow><TableCell className="whitespace-nowrap font-medium">{month}</TableCell><TableCell><Input aria-label={`Receita prevista ${name} ${month}`} type="number" min="0" step="0.01" className="w-40" value={revenue} onChange={e => setRevenue(e.target.value)} disabled={!canWrite || busy}/></TableCell><TableCell><Input aria-label={`Custos previstos ${name} ${month}`} type="number" min="0" step="0.01" className="w-40" value={costs} onChange={e => setCosts(e.target.value)} disabled={!canWrite || busy}/></TableCell><TableCell className="whitespace-nowrap font-mono">{revenue.trim() && costs.trim() ? brl(Number(revenue) - Number(costs)) : "—"}</TableCell><TableCell className="whitespace-nowrap text-muted-foreground">{plan ? "Salvo" : "Sem plano"}</TableCell><TableCell><div className="flex gap-1"><Button variant="outline" size="icon" aria-label={`Salvar ${name} ${month}`} title="Salvar planejamento" disabled={!canWrite || busy} onClick={() => void save()}><Save className="size-4"/></Button>{plan && canWrite && <Button variant="ghost" size="icon" aria-label={`Remover ${name} ${month}`} title="Remover planejamento" disabled={busy} onClick={() => void remove()}><Trash2 className="size-4"/></Button>}</div></TableCell></TableRow>;
+  return <TableRow><TableCell className="whitespace-nowrap font-medium">{month}</TableCell><TableCell><Input aria-label={`Receita prevista ${name} ${month}`} type="number" min="0" step="0.01" className="w-40" value={revenue} onChange={e => setRevenue(e.target.value)} disabled={!canWrite || busy}/></TableCell><TableCell><Input aria-label={`Custos previstos ${name} ${month}`} type="number" min="0" step="0.01" className="w-40" value={costs} onChange={e => setCosts(e.target.value)} disabled={!canWrite || busy}/></TableCell><TableCell className="whitespace-nowrap font-mono">{brl(itemized)}</TableCell><TableCell className="whitespace-nowrap font-mono">{revenue.trim() && costs.trim() ? brl(Number(revenue) - Number(costs) - itemized) : "—"}</TableCell><TableCell className="whitespace-nowrap text-muted-foreground">{plan ? "Salvo" : "Sem plano"}</TableCell><TableCell><div className="flex gap-1"><Button variant="outline" size="icon" aria-label={`Salvar ${name} ${month}`} title="Salvar planejamento" disabled={!canWrite || busy} onClick={() => void save()}><Save className="size-4"/></Button>{plan && canWrite && <Button variant="ghost" size="icon" aria-label={`Remover ${name} ${month}`} title="Remover planejamento" disabled={busy} onClick={() => void remove()}><Trash2 className="size-4"/></Button>}</div></TableCell></TableRow>;
 }

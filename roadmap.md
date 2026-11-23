@@ -1,4 +1,6 @@
 # Roadmap — migração NER AGENCY OS
+- [x] Comparação mensal previsto × real por unidade com linhas próprias, despesas adicionais por categoria/vencimento e planejamento de metas compartilhando metas de unidade/projeto; previstos integrados ao P&L e desempenho, sem registrar caixa fictício.
+- [x] Conferência no navegador: base 300 + despesa 200 = custo previsto 500, sem alterar real; metas salvas e relidas. Recebimento temporário 123 e pagamento 23: custos 5.433 → 5.456, lucro 23.090 → 23.190, caixa 32.590 → 32.690 sem recarregar. Dados temporários removidos, metas originais restauradas; computador/celular sem overflow, 68 testes passam.
 - [x] Planejamento mensal por unidade (12 meses), desempenho financeiro separado e alertas de lucro/caixa com limite de 20%; salvamento, releitura e atualização automática em desempenho conferidos no navegador; P&L integrado, celular sem overflow, planos temporários removidos.
 - [x] Desempenho por mês: receita, custos, lucro e saldo em caixa com gráfico e tabela mês a mês; filtros mês/unidade. Novembro conferido no navegador: receita 36.523, custos 9.283, lucro 27.240, saldo 41.240; 61 testes passam.
 - [x] Caixa mensal: tela dedicada com saldo, entradas, saídas e previsão por unidade; gráfico compartilhado com home, navegação e celular conferidos.
