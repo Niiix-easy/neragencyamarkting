@@ -34,7 +34,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { to: "/pipeline", label: "Pipeline Comercial", icon: Target, area: "crm" },
       { to: "/qualificacao", label: "Qualificação & Planos", icon: ClipboardCheck, area: "crm" },
       { to: "/planos", label: "Planos Digital Studio", icon: Layers, staffOnly: true },
-      { to: "/propostas", label: "Propostas", icon: FileText },
+      { to: "/propostas", label: "Propostas", icon: FileText, staffOnly: true },
       { to: "/contratos", label: "Contratos", icon: FileCheck },
       { to: "/financeiro", label: "Financeiro & P&L", icon: DollarSign, area: "finance" },
       { to: "/lancamentos", label: "Lançamentos", icon: Receipt, area: "finance" },
@@ -42,9 +42,10 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { to: "/kpis-mensais", label: "KPIs mensais", icon: Gauge, area: "finance" },
       { to: "/desempenho-mensal", label: "Desempenho por mês", icon: BarChart3, area: "finance" },
       { to: "/desempenho-financeiro", label: "Desempenho financeiro por unidade", icon: Building2, area: "finance" },
+      { to: "/desempenho-categorias", label: "Desempenho por categoria", icon: BarChart3, area: "finance" },
       { to: "/planejamento", label: "Planejamento financeiro", icon: FileEdit, area: "finance" },
       { to: "/planejamento-despesas", label: "Planejamento de despesas", icon: Receipt, area: "finance" },
-      { to: "/planejamento-metas", label: "Planejamento de metas", icon: Target, area: "ops" },
+      { to: "/planejamento-metas", label: "Planejamento de metas", icon: Target, area: "goals" },
       { to: "/fluxo-de-caixa", label: "Fluxo de caixa", icon: DollarSign, area: "finance" },
       { to: "/caixa-mensal", label: "Caixa mensal", icon: BarChart3, area: "finance" },
       { to: "/historico-de-caixa", label: "Histórico de caixa", icon: History, area: "finance" },
@@ -54,7 +55,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { to: "/alertas", label: "Alertas de metas e despesas", icon: BellRing, area: "finance" },
       { to: "/pagamentos", label: "Cobranças & Pagamentos", icon: CreditCard, area: "finance" },
       { to: "/contas-a-pagar", label: "Contas a pagar", icon: Receipt, area: "finance" },
-      { to: "/metas", label: "Metas por unidade", icon: Gauge, area: "ops" },
+      { to: "/metas", label: "Metas por unidade", icon: Gauge, area: "goals" },
     ],
   },
   {
@@ -77,6 +78,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { to: "/clientes", label: "Gestão de Clientes", icon: UserCheck, area: "clients" },
       { to: "/clientes-internos", label: "Clientes internos & acesso", icon: KeyRound, area: "clients" },
       { to: "/equipe", label: "Usuários & Perfis", icon: Users, area: "team" },
+      { to: "/permissoes", label: "Permissões por usuário", icon: KeyRound, area: "team" },
       { to: "/auditoria", label: "Logs de Auditoria", icon: History, area: "audit" },
     ],
   },
@@ -100,6 +102,8 @@ function Shell() {
   if (!o.org) return <Onboarding onSignOut={signOut} />;
 
   const visible = (i: NavItem) => (i.staffOnly ? !o.isClient : i.area ? o.can(i.area) : true);
+  const currentItem = NAV.flatMap(group => group.items).find(item => item.to === path);
+  const pageAllowed = !currentItem || visible(currentItem);
 
   return (
     <div className="flex min-h-screen bg-background">
@@ -160,7 +164,7 @@ function Shell() {
             <Button variant="ghost" size="icon" onClick={signOut} aria-label="Sair" title="Sair"><LogOut className="text-destructive" /></Button>
           </div>
         </header>
-        <main className="flex-1 px-4 py-6 md:px-8 md:py-8"><Outlet /></main>
+        <main className="flex-1 px-4 py-6 md:px-8 md:py-8">{pageAllowed ? <Outlet /> : <p role="alert">Sem permissão para acessar esta página na unidade selecionada.</p>}</main>
       </div>
     </div>
   );

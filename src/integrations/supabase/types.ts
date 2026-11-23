@@ -696,6 +696,45 @@ export type Database = {
           },
         ]
       }
+      member_permissions: {
+        Row: {
+          access: string
+          id: string
+          module: string
+          organization_id: string
+          user_id: string
+        }
+        Insert: {
+          access: string
+          id?: string
+          module: string
+          organization_id: string
+          user_id: string
+        }
+        Update: {
+          access?: string
+          id?: string
+          module?: string
+          organization_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "member_permissions_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "member_permissions_organization_id_user_id_fkey"
+            columns: ["organization_id", "user_id"]
+            isOneToOne: false
+            referencedRelation: "organization_members"
+            referencedColumns: ["organization_id", "user_id"]
+          },
+        ]
+      }
       opportunities: {
         Row: {
           client_id: string | null
@@ -1614,6 +1653,10 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }[]
+      }
+      module_access: {
+        Args: { _module: string; _org: string; _write?: boolean }
+        Returns: boolean
       }
       org_role: {
         Args: { _org: string; _uid: string }

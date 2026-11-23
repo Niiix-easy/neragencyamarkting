@@ -11,12 +11,13 @@ export const Route = createFileRoute("/_authenticated/clientes")({
 
 function Page() {
   const { can } = useOrg();
+  if (!can("clients")) return <p role="alert">Sem acesso aos clientes desta unidade.</p>;
   return (
     <ResourcePage
       title="Gestão de Clientes"
       subtitle="Carteira ativa, MRR e saúde de cada conta."
       table="clients"
-      canWrite={can("clients")}
+      canWrite={can("clients.write")}
       addLabel="Novo cliente"
       searchKeys={["name", "legal_name", "document", "email", "segment"]}
       defaults={{ status: "Ativo", health: "Bom" }}

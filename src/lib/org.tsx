@@ -1,10 +1,11 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { moduleAllowed, type Overrides } from "./access";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 
 export type AppRole = Database["public"]["Enums"]["app_role"];
-export type OrgSummary = { id: string; name: string; role: AppRole; clientId: string | null };
+export type OrgSummary = { id: string; name: string; role: AppRole; clientId: string | null; permissions?: Overrides };
 
 type OrgCtx = {
   userId: string;
@@ -17,31 +18,28 @@ type OrgCtx = {
   role: AppRole | null;
   isClient: boolean;
   can: (area: Area) => boolean;
+  canInOrg: (id: string, area: Area) => boolean;
   refetch: () => void;
   loading: boolean;
 };
 
-export type Area = "crm" | "finance" | "finance.write" | "team" | "audit" | "plans.write" | "clients" | "ops" | "approve" | "clients.admin" | "portal";
+export type Area = "crm" | "finance" | "finance.write" | "team" | "audit" | "plans.write" | "clients" | "clients.write" | "goals" | "goals.write" | "ops" | "approve" | "clients.admin" | "portal";
 
-const FINANCE_READ: AppRole[] = ["Super Admin", "Administrador", "Financeiro", "Comercial"];
-const FINANCE_WRITE: AppRole[] = ["Super Admin", "Administrador", "Financeiro"];
 const ADMIN: AppRole[] = ["Super Admin", "Administrador"];
 
 /** Mirrors the database policies so the menu only shows what the user can actually open. */
-export function roleCan(role: AppRole | null, superAdmin: boolean, area: Area): boolean {
+export function roleCan(role: AppRole | null, superAdmin: boolean, area: Area, permissions: Overrides = {}): boolean {
+  if (area === "clients" || area === "clients.write") return moduleAllowed(role, superAdmin, "clients", area === "clients.write", permissions);
+  if (area === "finance" || area === "finance.write") return moduleAllowed(role, superAdmin, "finance", area === "finance.write", permissions);
+  if (area === "goals" || area === "goals.write") return moduleAllowed(role, superAdmin, "goals", area === "goals.write", permissions);
   if (superAdmin) return true;
   if (!role) return false;
   switch (area) {
     case "portal":
       return role === "Cliente";
     case "crm":
-    case "clients":
     case "ops":
       return role !== "Cliente";
-    case "finance":
-      return FINANCE_READ.includes(role);
-    case "finance.write":
-      return FINANCE_WRITE.includes(role);
     case "team":
     case "audit":
     case "approve":
@@ -56,26 +54,40 @@ const Ctx = createContext<OrgCtx | null>(null);
 const KEY = "ner_active_org";
 
 export function OrgProvider({ children }: { children: ReactNode }) {
+  const qc = useQueryClient();
   const q = useQuery({
     queryKey: ["me"],
+    refetchInterval: 5000,
     queryFn: async () => {
       const { data: u } = await supabase.auth.getUser();
       const user = u.user;
       if (!user) throw new Error("no user");
-      const [{ data: roles }, { data: members }, { data: profile }] = await Promise.all([
+      const [{ data: roles }, { data: members }, { data: profile }, permissionsResult] = await Promise.all([
         supabase.from("user_roles").select("role").eq("user_id", user.id),
         supabase.from("organization_members").select("organization_id, role, client_id").eq("user_id", user.id),
         supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle(),
+        supabase.from("member_permissions").select("organization_id,module,access").eq("user_id", user.id),
       ]);
+      if (permissionsResult.error) throw permissionsResult.error;
       const isSuperAdmin = (roles ?? []).some((r) => r.role === "Super Admin");
       const { data: orgRows } = await supabase.from("organizations").select("id, name").order("name");
       const orgs: OrgSummary[] = (orgRows ?? []).map((o) => {
         const m = (members ?? []).find((x) => x.organization_id === o.id);
-        return { id: o.id, name: o.name, role: isSuperAdmin ? "Super Admin" : (m?.role ?? "Operação"), clientId: m?.client_id ?? null };
+        const permissions: Overrides = {};
+        for (const p of permissionsResult.data) {
+          if (p.organization_id !== o.id) continue;
+          if ((p.module === "clients" || p.module === "finance" || p.module === "goals") && (p.access === "none" || p.access === "read" || p.access === "write")) permissions[p.module] = p.access;
+        }
+        return { id: o.id, name: o.name, role: isSuperAdmin ? "Super Admin" : (m?.role ?? "Operação"), clientId: m?.client_id ?? null, permissions };
       });
       return { userId: user.id, email: user.email ?? "", fullName: profile?.full_name ?? user.email ?? "", isSuperAdmin, orgs };
     },
   });
+  const accessSignature = JSON.stringify(q.data?.orgs.map(o => [o.id, o.role, o.permissions]));
+  useEffect(() => {
+    void qc.cancelQueries({ predicate: query => query.queryKey[0] !== "me" });
+    qc.removeQueries({ predicate: query => query.queryKey[0] !== "me" });
+  }, [accessSignature, qc]);
 
   const [orgId, setOrgIdState] = useState<string | null>(null);
   useEffect(() => {
@@ -102,7 +114,8 @@ export function OrgProvider({ children }: { children: ReactNode }) {
       setOrgId,
       role,
       isClient: role === "Cliente",
-      can: (a) => roleCan(role, isSuperAdmin, a),
+      can: (a) => roleCan(role, isSuperAdmin, a, org?.permissions),
+      canInOrg: (id, a) => { const unit = orgs.find(u => u.id === id); return roleCan(unit?.role ?? null, isSuperAdmin, a, unit?.permissions); },
       refetch: () => void q.refetch(),
       loading: q.isLoading,
     };

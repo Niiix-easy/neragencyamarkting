@@ -1,13 +1,13 @@
 import { useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { roleCan, useOrg } from "./org";
+import { useOrg } from "./org";
 import type { Row } from "./db";
 import { emptyUnitData, type UnitData } from "./unit-report";
 
 export function useUnitReport(manager = false, operations = false) {
   const o = useOrg();
-  const units = o.orgs.filter(u => roleCan(u.role, o.isSuperAdmin, operations ? "ops" : manager ? "approve" : "finance"));
+  const units = o.orgs.filter(u => o.canInOrg(u.id, operations ? "ops" : manager ? "approve" : "finance"));
   const ids = units.map(u => u.id).sort();
   const qc = useQueryClient();
   const unitKey = ids.join(",");
@@ -23,13 +23,15 @@ export function useUnitReport(manager = false, operations = false) {
     return () => { void supabase.removeChannel(channel); };
   }, [unitKey, qc, operations]);
   const query = useQuery({
-    queryKey: ["unit-report", o.userId, manager, operations, ...ids], enabled: ids.length > 0,
+    queryKey: ["unit-report", o.userId, manager, operations, JSON.stringify(units.map(u => u.permissions)), ...ids], enabled: ids.length > 0,
     refetchInterval: 15000,
     queryFn: async (): Promise<UnitData> => {
       async function read<T extends keyof UnitData>(table: T): Promise<Row<T>[]> {
+        const allowedIds = ids.filter(id => o.canInOrg(id, table === "goals" || table === "project_goals" ? "goals" : operations ? "ops" : "finance"));
+        if (!allowedIds.length) return [];
         const rows: Row<T>[] = [];
         for (let offset = 0; ; offset += 1000) {
-          const { data, error } = await supabase.from(table).select("*").filter("organization_id", "in", `(${ids.map(id => JSON.stringify(id)).join(",")})`).order("id").range(offset, offset + 999);
+          const { data, error } = await supabase.from(table).select("*").filter("organization_id", "in", `(${allowedIds.map(id => JSON.stringify(id)).join(",")})`).order("id").range(offset, offset + 999);
           if (error) throw error;
           const batch = data as unknown as Row<T>[];
           rows.push(...batch);

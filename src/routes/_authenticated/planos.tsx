@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { PageHeader } from "@/components/ner/PageHeader";
 import { brl } from "@/lib/format";
+import { useOrg } from "@/lib/org";
 
 export const Route = createFileRoute("/_authenticated/planos")({
   head: () => ({ meta: [{ title: "Planos Digital Studio — NER AGENCY OS" }, { name: "description", content: "Catálogo de planos comerciais." }, { property: "og:title", content: "Planos Digital Studio — NER AGENCY OS" }, { property: "og:description", content: "Catálogo de planos comerciais." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
@@ -11,6 +12,7 @@ export const Route = createFileRoute("/_authenticated/planos")({
 });
 
 function Page() {
+  const { isClient } = useOrg();
   const { data = [], isLoading } = useQuery({
     queryKey: ["commercial_plans"],
     queryFn: async () => {
@@ -19,6 +21,7 @@ function Page() {
       return data;
     },
   });
+  if (isClient) return <p role="alert">Planos comerciais são reservados à equipe.</p>;
   return (
     <div>
       <PageHeader title="Planos Digital Studio" subtitle="Catálogo oficial usado em propostas e contratos." />

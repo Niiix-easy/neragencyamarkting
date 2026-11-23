@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { roleCan, useOrg } from "@/lib/org";
+import { useOrg } from "@/lib/org";
 import { brl } from "@/lib/format";
 import { buildCsv, buildSummary, inPeriod, type ExportData } from "@/lib/finance-export";
 
@@ -20,7 +20,7 @@ function downloadBlob(blob: Blob, filename: string) {
 
 export function FinanceExport() {
   const o = useOrg();
-  const orgs = o.orgs.filter((x) => roleCan(x.role, o.isSuperAdmin, "finance"));
+  const orgs = o.orgs.filter((x) => o.canInOrg(x.id, "finance"));
   const [open, setOpen] = useState(false);
   const [orgId, setOrgId] = useState<string>(o.org?.id ?? "all");
   const [from, setFrom] = useState(() => new Date(new Date().getFullYear(), 0, 1).toISOString().slice(0, 10));
@@ -31,7 +31,8 @@ export function FinanceExport() {
   const prepare = async () => {
     setBusy(true); setReady(null);
     try {
-      const ids = orgId === "all" ? orgs.map((x) => x.id) : [orgId];
+      const ids = orgs.filter(x => orgId === "all" || x.id === orgId).map(x => x.id);
+      if (!ids.length) throw new Error("Sem permissão para exportar esta unidade.");
       const [r, p, c, cl] = await Promise.all([
         supabase.from("receivables").select("*").in("organization_id", ids).order("due_date"),
         supabase.from("payables").select("*").in("organization_id", ids).order("due_date"),

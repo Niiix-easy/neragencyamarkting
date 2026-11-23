@@ -22,7 +22,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 export function GoalPlanning({ planning = false }: { planning?: boolean }) {
   const { org, orgs, setOrgId, can } = useOrg();
   const projectData = useUnitReport(false, true);
-  const admin = can("approve");
+  const admin = can("goals.write");
   const [month, setMonth] = useState(() => new Date().toISOString().slice(0, 7));
   useLiveTables(["payments", "leads", "tasks", "goals", "project_goals", "deliverables"], org?.id);
   const payments = useOrgTable("payments", org?.id);
@@ -57,6 +57,7 @@ export function GoalPlanning({ planning = false }: { planning?: boolean }) {
 
   return (
     <div>
+      {!can("goals") ? <p role="alert">Sem acesso às metas desta unidade.</p> : <>
       <PageHeader title={planning ? "Planejamento de metas por unidade" : "Metas de unidades e projetos"} subtitle={org?.name ?? ""}
         actions={<div className="flex flex-wrap items-center gap-2">
           <Select value={org?.id ?? ""} onValueChange={id => { setOrgId(id); setEdit(null); setProjectEdit(null); }}><SelectTrigger aria-label="Unidade das metas" className="w-48"><SelectValue/></SelectTrigger><SelectContent>{orgs.filter(u => u.role !== "Cliente").map(u => <SelectItem key={u.id} value={u.id}>{u.name}</SelectItem>)}</SelectContent></Select>
@@ -78,6 +79,7 @@ export function GoalPlanning({ planning = false }: { planning?: boolean }) {
         {admin && <div className="mt-4 flex flex-wrap gap-2"><Button variant="outline" disabled={!projects.length} onClick={() => { const project = projects[0]?.id ?? ""; const g = projectData.data.project_goals.find(g => g.project_id === project && g.organization_id === org?.id && g.month === month); setProjectEdit({ project, tasks: String(g?.tasks_done_target ?? 0), deliveries: String(g?.deliverables_target ?? 0) }); }}><Target/> Definir metas de projeto</Button>{projectData.data.project_goals.filter(g => g.organization_id === org?.id && g.month === month).map(g => <Button key={g.id} variant="outline" className="h-auto whitespace-normal py-2 text-left" onClick={() => setProjectEdit({ project: g.project_id, tasks: String(g.tasks_done_target), deliveries: String(g.deliverables_target) })}>Editar · {projects.find(p => p.id === g.project_id)?.name ?? "Projeto"}</Button>)}</div>}
       </>}
       {projectEdit && <form aria-label="Metas do projeto" className="mt-5 grid max-w-3xl gap-4 sm:grid-cols-2" onSubmit={e => { e.preventDefault(); projectSave.mutate(); }}><div className="space-y-1 sm:col-span-2"><Label>Projeto</Label><Select value={projectEdit.project} onValueChange={id => { const g = projectData.data.project_goals.find(g => g.project_id === id && g.organization_id === org?.id && g.month === month); setProjectEdit({ project: id, tasks: String(g?.tasks_done_target ?? 0), deliveries: String(g?.deliverables_target ?? 0) }); }}><SelectTrigger aria-label="Projeto da meta"><SelectValue/></SelectTrigger><SelectContent>{projects.map(p => <SelectItem key={p.id} value={p.id}>{p.name}</SelectItem>)}</SelectContent></Select></div><div className="space-y-1"><Label htmlFor="pg-tasks">Tarefas concluídas no mês</Label><Input id="pg-tasks" type="number" min="0" step="1" required value={projectEdit.tasks} onChange={e => setProjectEdit({ ...projectEdit, tasks: e.target.value })}/></div><div className="space-y-1"><Label htmlFor="pg-deliveries">Entregas com prazo no mês</Label><Input id="pg-deliveries" type="number" min="0" step="1" required value={projectEdit.deliveries} onChange={e => setProjectEdit({ ...projectEdit, deliveries: e.target.value })}/></div><div className="flex gap-2 sm:col-span-2"><Button type="submit" disabled={projectSave.isPending}>Salvar metas do projeto</Button><Button type="button" variant="ghost" onClick={() => setProjectEdit(null)}>Cancelar</Button></div></form>}
+      </>}
     </div>
   );
 }

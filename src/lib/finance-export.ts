@@ -15,7 +15,11 @@ export function inPeriod(date: string | null, from: string, to: string) {
 }
 
 const money = (v: number | string) => Number(v || 0).toFixed(2).replace(".", ",");
-const cell = (v: string) => (/[;"\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+export function csvCell(value: string) {
+  const numeric = /^-?\d+(?:,\d+)?$/.test(value);
+  const safe = !numeric && (/^[\s\u0000-\u001f]*[=+\-@]/.test(value) || /^[\t\r\n]/.test(value)) ? `'${value}` : value;
+  return /[;"\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+}
 
 export function buildSummary(d: ExportData) {
   return financeSummary(d.receivables, d.payables, d.commissions);
@@ -46,5 +50,5 @@ export function buildCsv(d: ExportData): string {
     ...(d.payments ?? []).map((p) => [org(p.organization_id), p.charge, p.paid_at, p.method ?? "", p.reference ?? "", money(p.amount)]),
     ["Total de pagamentos", "", "", "", "", money((d.payments ?? []).reduce((t, p) => t + Number(p.amount || 0), 0))],
   ];
-  return "\uFEFF" + lines.map((l) => l.map((v) => cell(String(v))).join(";")).join("\r\n");
+  return "\uFEFF" + lines.map((l) => l.map((v) => csvCell(String(v))).join(";")).join("\r\n");
 }

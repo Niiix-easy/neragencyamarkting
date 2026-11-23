@@ -14,6 +14,7 @@ function Page() {
   const { isClient } = useOrg();
   const clients = useClientOptions();
   const plans = usePlanOptions();
+  if (isClient) return <p role="alert">Propostas comerciais são reservadas à equipe.</p>;
   return (
     <ResourcePage
       title="Propostas"

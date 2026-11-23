@@ -1,0 +1,1 @@
+CREATE POLICY staff_only_proposal_read ON public.proposals AS RESTRICTIVE FOR SELECT TO authenticated USING(public.is_org_staff(auth.uid(),organization_id));
