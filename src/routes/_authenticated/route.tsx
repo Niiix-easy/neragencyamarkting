@@ -40,6 +40,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { to: "/lancamentos", label: "Lançamentos", icon: Receipt, area: "finance" },
       { to: "/receita", label: "Receita & P&L mensal", icon: BarChart3, area: "finance" },
       { to: "/kpis-mensais", label: "KPIs mensais", icon: Gauge, area: "finance" },
+      { to: "/desempenho-mensal", label: "Desempenho por mês", icon: BarChart3, area: "finance" },
       { to: "/fluxo-de-caixa", label: "Fluxo de caixa", icon: DollarSign, area: "finance" },
       { to: "/caixa-mensal", label: "Caixa mensal", icon: BarChart3, area: "finance" },
       { to: "/historico-de-caixa", label: "Histórico de caixa", icon: History, area: "finance" },

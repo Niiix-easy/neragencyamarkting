@@ -27,6 +27,7 @@ import { Route as AuthenticatedContratosRouteImport } from './routes/_authentica
 import { Route as AuthenticatedCrmRouteImport } from './routes/_authenticated/crm'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedDesempenhoRouteImport } from './routes/_authenticated/desempenho'
+import { Route as AuthenticatedDesempenhoMensalRouteImport } from './routes/_authenticated/desempenho-mensal'
 import { Route as AuthenticatedDespesasRouteImport } from './routes/_authenticated/despesas'
 import { Route as AuthenticatedEntregaveisRouteImport } from './routes/_authenticated/entregaveis'
 import { Route as AuthenticatedEquipeRouteImport } from './routes/_authenticated/equipe'
@@ -145,6 +146,12 @@ const AuthenticatedDesempenhoRoute = AuthenticatedDesempenhoRouteImport.update({
   path: '/desempenho',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedDesempenhoMensalRoute =
+  AuthenticatedDesempenhoMensalRouteImport.update({
+    id: '/desempenho-mensal',
+    path: '/desempenho-mensal',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDespesasRoute = AuthenticatedDespesasRouteImport.update({
   id: '/despesas',
   path: '/despesas',
@@ -286,6 +293,7 @@ export interface FileRoutesByFullPath {
   '/crm': typeof AuthenticatedCrmRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/desempenho': typeof AuthenticatedDesempenhoRoute
+  '/desempenho-mensal': typeof AuthenticatedDesempenhoMensalRoute
   '/despesas': typeof AuthenticatedDespesasRoute
   '/entregaveis': typeof AuthenticatedEntregaveisRoute
   '/equipe': typeof AuthenticatedEquipeRoute
@@ -328,6 +336,7 @@ export interface FileRoutesByTo {
   '/crm': typeof AuthenticatedCrmRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/desempenho': typeof AuthenticatedDesempenhoRoute
+  '/desempenho-mensal': typeof AuthenticatedDesempenhoMensalRoute
   '/despesas': typeof AuthenticatedDespesasRoute
   '/entregaveis': typeof AuthenticatedEntregaveisRoute
   '/equipe': typeof AuthenticatedEquipeRoute
@@ -372,6 +381,7 @@ export interface FileRoutesById {
   '/_authenticated/crm': typeof AuthenticatedCrmRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/desempenho': typeof AuthenticatedDesempenhoRoute
+  '/_authenticated/desempenho-mensal': typeof AuthenticatedDesempenhoMensalRoute
   '/_authenticated/despesas': typeof AuthenticatedDespesasRoute
   '/_authenticated/entregaveis': typeof AuthenticatedEntregaveisRoute
   '/_authenticated/equipe': typeof AuthenticatedEquipeRoute
@@ -416,6 +426,7 @@ export interface FileRouteTypes {
     | '/crm'
     | '/dashboard'
     | '/desempenho'
+    | '/desempenho-mensal'
     | '/despesas'
     | '/entregaveis'
     | '/equipe'
@@ -458,6 +469,7 @@ export interface FileRouteTypes {
     | '/crm'
     | '/dashboard'
     | '/desempenho'
+    | '/desempenho-mensal'
     | '/despesas'
     | '/entregaveis'
     | '/equipe'
@@ -501,6 +513,7 @@ export interface FileRouteTypes {
     | '/_authenticated/crm'
     | '/_authenticated/dashboard'
     | '/_authenticated/desempenho'
+    | '/_authenticated/desempenho-mensal'
     | '/_authenticated/despesas'
     | '/_authenticated/entregaveis'
     | '/_authenticated/equipe'
@@ -659,6 +672,13 @@ declare module '@tanstack/react-router' {
       path: '/desempenho'
       fullPath: '/desempenho'
       preLoaderRoute: typeof AuthenticatedDesempenhoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/desempenho-mensal': {
+      id: '/_authenticated/desempenho-mensal'
+      path: '/desempenho-mensal'
+      fullPath: '/desempenho-mensal'
+      preLoaderRoute: typeof AuthenticatedDesempenhoMensalRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/despesas': {
@@ -840,6 +860,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedCrmRoute: typeof AuthenticatedCrmRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedDesempenhoRoute: typeof AuthenticatedDesempenhoRoute
+  AuthenticatedDesempenhoMensalRoute: typeof AuthenticatedDesempenhoMensalRoute
   AuthenticatedDespesasRoute: typeof AuthenticatedDespesasRoute
   AuthenticatedEntregaveisRoute: typeof AuthenticatedEntregaveisRoute
   AuthenticatedEquipeRoute: typeof AuthenticatedEquipeRoute
@@ -880,6 +901,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCrmRoute: AuthenticatedCrmRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedDesempenhoRoute: AuthenticatedDesempenhoRoute,
+  AuthenticatedDesempenhoMensalRoute: AuthenticatedDesempenhoMensalRoute,
   AuthenticatedDespesasRoute: AuthenticatedDespesasRoute,
   AuthenticatedEntregaveisRoute: AuthenticatedEntregaveisRoute,
   AuthenticatedEquipeRoute: AuthenticatedEquipeRoute,
